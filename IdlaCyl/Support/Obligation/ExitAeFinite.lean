@@ -1,5 +1,5 @@
 import IdlaCyl.Support.Idla
-import LatticeProb.Prob.InfinitePiSplit
+import LatticeProb.Prob.ProductMeasuresAndResampling.InfinitePiSplit
 import IdlaCyl.Support.Recurrence.BoundedHarmonic
 
 /-!

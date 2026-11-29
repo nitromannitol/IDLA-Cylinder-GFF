@@ -11,7 +11,7 @@ proxy `B²` would be forced to `0`, incompatible with `bernstein_one_sided`'s
 the event is `P`-null since `∫ Xᵢ = 1` forces `Xᵢ =ᵐ 1`.
 -/
 import IdlaCyl.External.Basic
-import LatticeProb.Prob.Bernstein
+import LatticeProb.Prob.BernsteinMomentBounds.Bernstein
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

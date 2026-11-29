@@ -9,7 +9,7 @@ monotonicity of `ENNReal.ofReal`.  The extra `Integrable` binder in
 `External.Freedman` is unused by the underlying theorem and is simply ignored.
 -/
 import IdlaCyl.External.Basic
-import LatticeProb.Prob.Freedman
+import LatticeProb.Prob.BernsteinMomentBounds.Freedman
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

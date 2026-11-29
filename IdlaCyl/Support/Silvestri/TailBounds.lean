@@ -1,4 +1,4 @@
-import LatticeProb.Prob.SubGaussianMaximal
+import LatticeProb.Prob.BrownianExcursions.SubGaussianMaximal
 import IdlaCyl.Support.Silvestri.DrivenTypes
 import Mathlib
 

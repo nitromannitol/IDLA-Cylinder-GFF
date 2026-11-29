@@ -14,7 +14,7 @@ and `0 < B`:
   the event is then `P`-null and the bound is `0 ≤ RHS`.
 -/
 import IdlaCyl.External.Basic
-import LatticeProb.Prob.Bernstein
+import LatticeProb.Prob.BernsteinMomentBounds.Bernstein
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

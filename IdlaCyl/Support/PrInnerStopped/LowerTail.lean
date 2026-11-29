@@ -7,7 +7,7 @@ library theorem `LatticeProb.freedman` gives `exp(-r²/(2(v + b r/3)))`; for `r 
 `v = T/N` this is at most `exp(-r² N/(4T))`, which is the paper's bound on `0 ≤ ℓ ≤ T/(2N)`.
 -/
 import IdlaCyl.Support.PrInnerStopped.Martingale
-import LatticeProb.Prob.Freedman
+import LatticeProb.Prob.BernsteinMomentBounds.Freedman
 
 namespace IdlaCyl
 
