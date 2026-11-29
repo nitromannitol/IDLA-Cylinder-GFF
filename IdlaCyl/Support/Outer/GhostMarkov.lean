@@ -69,7 +69,7 @@ theorem walkPathLaw_restrict_pathCyl_splice (B : Base) (p : Site B) (k : ℕ)
   have hmap : Measurable (fun Y => ghostSplicePath B f Y k) :=
     (measurable_ghostSplicePath B).comp
       ((measurable_const.prodMk measurable_id).prodMk measurable_const)
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       ((walkPathLaw B p (pathCyl B k f)) •
         (walkPathLaw B (f k)).map (fun Y => ghostSplicePath B f Y k)) :=
     Measure.smul_finite _ (measure_ne_top _ _)
@@ -85,7 +85,7 @@ theorem walkPathLaw_restrict_pathCyl_splice (B : Base) (p : Site B) (k : ℕ)
         exact (hX i (hi.trans hb)).trans (hc i hi)
       have hright : (fun Y => ghostSplicePath B f Y k) ⁻¹' pathCyl B b g = Set.univ := by
         ext Y
-        simp only [Set.mem_preimage, pathCyl, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+        simp only [Set.mem_preimage, pathCyl, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
         intro i hi
         exact (ite_eq_left (hi.trans hb)).trans (hc i hi)
       rw [hleft, hright, measure_univ, mul_one]
@@ -277,7 +277,7 @@ theorem walkPathLaw_eq_sum_ghostStoppedPrefix (B : Base) (p : Site B) (S : Set (
     obtain ⟨hd, hdt⟩ := hEc d hXd
     rcases c with ⟨k, f⟩
     rcases d with ⟨l, g⟩
-    have hkl : k = l := ENat.coe_inj.mp (hct.symm.trans hdt)
+    have hkl : k = l := ENat.natCast_inj.mp (hct.symm.trans hdt)
     subst l
     apply hcd
     congr 1

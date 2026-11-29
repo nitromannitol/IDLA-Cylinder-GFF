@@ -163,7 +163,8 @@ theorem layerLawAt_map_outerShift (B : Base) (k h : ℤ) :
   rw [Measure.map_sum (measurable_of_countable (outerShift B h)).aemeasurable]
   congr 1
   funext x
-  rw [Measure.map_smul, Measure.map_dirac' (measurable_of_countable (outerShift B h))]
+  rw [Measure.map_smul _ (measurable_of_countable (outerShift B h)).aemeasurable,
+    Measure.map_dirac' (measurable_of_countable (outerShift B h))]
   rfl
 
 /-- Pushing a measure forward and then binding is binding the composite kernel. -/

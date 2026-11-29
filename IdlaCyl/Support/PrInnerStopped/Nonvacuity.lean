@@ -48,7 +48,7 @@ theorem K2_measure_hitProb_pos (k : ℕ) :
     rw [ae_iff]
     refine measure_mono_null ?_ hzero
     intro ω hω
-    simp only [Set.mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     exact lt_of_le_of_ne (hitProb_nonneg _ _ _) (Ne.symm hω)
   have hint0 : ∫ ω, hitProb K2 K2Stop (stoppedSettleSite K2 1 ω k) ∂(idlaMeasure K2) = 0 :=
     integral_eq_zero_of_ae hae

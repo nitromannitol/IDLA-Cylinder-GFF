@@ -324,7 +324,7 @@ theorem measurable_resume_kernel (B : Base) (h : ℤ) (T : ℕ) :
   let κ : Kernel (TrajSeq B) (TrajSeq B) :=
     { toFun := fun ω => prescribedMeasure B (pausedStart B h T ω)
       measurable' := (measurable_prescribedMeasure B).comp (measurable_pausedStart B h T) }
-  haveI : IsMarkovKernel κ := ⟨fun ω => prescribedMeasure_isProbability B (pausedStart B h T ω)⟩
+  have : IsMarkovKernel κ := ⟨fun ω => prescribedMeasure_isProbability B (pausedStart B h T ω)⟩
   have heq : (fun ω : TrajSeq B =>
       (prescribedMeasure B (pausedStart B h T ω)).map (fun η => (ω, η))) =
         fun ω => (Kernel.id.prod κ) ω := by
@@ -400,7 +400,7 @@ theorem measurableSet_outerFill (B : Base) (h : ℤ) (T : ℕ) :
   have hset : outerFill B h T = ⋂ z : ↥(outerInterior B h),
       {ω : TrajSeq B | z.val ∈ stoppedCluster B h ω T} := by
     ext ω
-    simp only [Set.mem_iInter, Set.mem_setOf_eq, outerFill_iff]
+    simp only [Set.mem_iInter, Set.mem_ofPred_eq, outerFill_iff]
     exact ⟨fun H z => H z.val z.property, fun H p hp => H ⟨p, hp⟩⟩
   rw [hset]
   apply MeasurableSet.iInter

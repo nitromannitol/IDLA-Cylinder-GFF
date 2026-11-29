@@ -26,7 +26,7 @@ def outerStackLaw (B : Base) : Measure (OuterStacks B) := by
   exact Measure.infinitePi (fun e : Site B × ℕ => cylMeasure B e.1)
 
 instance outerStackLaw_isProbability (B : Base) : IsProbabilityMeasure (outerStackLaw B) := by
-  letI : ∀ e : Site B × ℕ, IsProbabilityMeasure (cylMeasure B e.1) :=
+  let : ∀ e : Site B × ℕ, IsProbabilityMeasure (cylMeasure B e.1) :=
     fun e => cylMeasure_isProbability B e.1
   unfold outerStackLaw
   infer_instance
@@ -81,7 +81,7 @@ private theorem outerStackState_count (B : Base) (p : Site B) (r : OuterStacks B
   | succ n ih =>
       simp only [outerStackState, List.count_cons, outerVisits, ← ih, outerStackWalk,
         beq_iff_eq]
-      split_ifs <;> omega
+      rfl
 
 /-- The deterministic one-step explorer equation uses the visit count, not the time. -/
 theorem outerStackWalk_succ (B : Base) (p : Site B) (r : OuterStacks B) (n : ℕ) :
@@ -163,14 +163,14 @@ theorem outerStack_coordinate_injective (B : Base) (f : ℕ → Site B) :
 /-- A fixed arrow has the required row law. -/
 theorem outerStackLaw_map_eval (B : Base) (e : Site B × ℕ) :
     (outerStackLaw B).map (fun r => r e) = cylMeasure B e.1 := by
-  letI : ∀ e : Site B × ℕ, IsProbabilityMeasure (cylMeasure B e.1) :=
+  let : ∀ e : Site B × ℕ, IsProbabilityMeasure (cylMeasure B e.1) :=
     fun e => cylMeasure_isProbability B e.1
   exact Measure.infinitePi_map_eval (fun e : Site B × ℕ => cylMeasure B e.1) e
 
 /-- Distinct site/departure coordinates are independent. -/
 theorem outerStackLaw_iIndepFun (B : Base) :
     iIndepFun (fun e (r : OuterStacks B) => r e) (outerStackLaw B) := by
-  letI : ∀ e : Site B × ℕ, IsProbabilityMeasure (cylMeasure B e.1) :=
+  let : ∀ e : Site B × ℕ, IsProbabilityMeasure (cylMeasure B e.1) :=
     fun e => cylMeasure_isProbability B e.1
   exact iIndepFun_infinitePi (P := fun e : Site B × ℕ => cylMeasure B e.1)
     (X := fun _ => (id : Site B → Site B)) (fun _ => measurable_id)
@@ -184,7 +184,7 @@ theorem outerStackWalk_pathCyl (B : Base) (p : Site B) (n : ℕ) (f : ℕ → Si
         ⋂ i ∈ Finset.range n, {r : OuterStacks B |
           r (f i, outerVisits B f i (f i)) = f (i + 1)} := by
       ext r
-      simp only [Set.mem_preimage, pathCyl, Set.mem_setOf_eq, Set.mem_iInter,
+      simp only [Set.mem_preimage, pathCyl, Set.mem_ofPred_eq, Set.mem_iInter,
         Finset.mem_range]
       exact (outerStackWalk_prefix_iff B p r n f).trans (and_iff_right hp)
     rw [heq, ite_eq_left hp, one_mul]
@@ -210,7 +210,7 @@ theorem outerStackWalk_pathCyl (B : Base) (p : Site B) (n : ℕ) (f : ℕ → Si
 /-- The complete trajectory read from fresh site stacks has the cylinder-walk law. -/
 theorem outerStackWalk_law (B : Base) (p : Site B) :
     (outerStackLaw B).map (outerStackWalk B p) = walkPathLaw B p := by
-  haveI : IsProbabilityMeasure ((outerStackLaw B).map (outerStackWalk B p)) :=
+  have : IsProbabilityMeasure ((outerStackLaw B).map (outerStackWalk B p)) :=
     (Measure.isProbabilityMeasure_map_iff (measurable_outerStackWalk B p).aemeasurable).2 inferInstance
   apply measure_ext_of_pathCyl B
   intro n f
@@ -271,7 +271,7 @@ example (B : Base) (p : Site B) :
     outerStackLaw B {r | outerStackWalk B p r 0 = p} = 1 := by
   have heq : {r : OuterStacks B | outerStackWalk B p r 0 = p} = Set.univ := by
     ext r
-    simp only [outerStackWalk, outerStackState, Set.mem_setOf_eq, Set.mem_univ]
+    simp only [outerStackWalk, outerStackState, Set.mem_ofPred_eq, Set.mem_univ]
   rw [heq, measure_univ]
 
 example (B : Base) (A : Set (Site B)) (p : Site B) :

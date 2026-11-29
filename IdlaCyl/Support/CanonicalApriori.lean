@@ -51,7 +51,7 @@ theorem idlaMeasure_not_subset_le_tsum (B : Base) (T : ℕ) (h : ℝ) :
       = ⋃ m : ℤ, ({ω : TrajSeq B | h < (m : ℝ)}
           ∩ {ω : TrajSeq B | ∃ x : B.V, (x, m) ∈ clusterTraj B ω T}) := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_ofPred_eq]
     constructor
     · intro hnot
       obtain ⟨p, hp, hp2⟩ := Set.not_subset.mp hnot

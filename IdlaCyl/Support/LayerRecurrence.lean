@@ -116,7 +116,7 @@ theorem layerCount_succ_sub (B : Base) (ω : TrajSeq B) (t : ℕ) (M : ℤ)
       = ∑ x : B.V, (if ((x, M) : Site B) = settleSite B ω t then (1 : ℝ) else 0) from by
     refine Finset.sum_congr rfl fun x _ => ?_
     rw [Set.indicator_apply, Set.indicator_apply]
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     by_cases hs : ((x, M) : Site B) = settleSite B ω t
     · have hmem : ((x, M) : Site B) ∈ clusterTraj B ω t ∪ {settleSite B ω t} :=
         Set.mem_union_right _ hs

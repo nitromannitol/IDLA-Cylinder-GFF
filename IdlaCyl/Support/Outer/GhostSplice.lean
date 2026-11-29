@@ -396,7 +396,7 @@ theorem outerGhostMeasure_ae_count (B : Base) (h : ℤ) (hh : 1 ≤ h) (T : ℕ)
         aliveCount B h T p.1 x = frozenCount B h T p.1 x + ghostCount B h p.2 x} := by
     have hAll : MeasurableSet {p : TrajSeq B × GhostDriver B h | ∀ x : B.V,
         aliveCount B h T p.1 x = frozenCount B h T p.1 x + ghostCount B h p.2 x} := by
-      rw [Set.setOf_forall]
+      rw [Set.ofPred_forall]
       apply MeasurableSet.iInter
       intro x
       exact measurableSet_eq_fun ((measurable_aliveCount B h T x).comp measurable_fst)

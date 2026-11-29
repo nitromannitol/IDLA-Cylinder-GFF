@@ -322,7 +322,7 @@ theorem stoppedScoreOf_lower_tail_sharp (h : ℤ) (hh : 1 ≤ h) (ζ : Site B) (
       ⊆ {x : TrajSeq B | Real.exp (a * u)
         ≤ Real.exp (-a * stoppedScoreOf B h (fun p => hitProb B ζ p - 1 / (B.card : ℝ)) T x)} := by
     intro ω hω
-    simp only [Set.mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     apply Real.exp_le_exp.2
     nlinarith [mul_nonneg ha (by linarith : (0 : ℝ) ≤ -u -
       stoppedScoreOf B h (fun p => hitProb B ζ p - 1 / (B.card : ℝ)) T ω)]

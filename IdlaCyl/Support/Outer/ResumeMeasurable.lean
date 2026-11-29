@@ -18,7 +18,7 @@ theorem measurableSet_mem_seed (B : Base) {Ω : Type*} [MeasurableSpace Ω]
     MeasurableSet {ω | p ω ∈ A ω} := by
   have heq : {ω | p ω ∈ A ω} = ⋃ z : Site B, p ⁻¹' {z} ∩ {ω | z ∈ A ω} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_preimage,
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_preimage,
       Set.mem_singleton_iff]
     exact ⟨fun h => ⟨p ω, rfl, h⟩, by rintro ⟨z, rfl, h⟩; exact h⟩
   rw [heq]
@@ -39,7 +39,7 @@ theorem measurable_exitTime'_seed (B : Base) {Ω : Type*} [MeasurableSpace Ω]
           {ω | X ω n ∉ A ω} ∩ ⋂ j : Fin n, {ω | X ω j ∈ A ω} := by
         ext ω
         simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_inter_iff,
-          Set.mem_setOf_eq, Set.mem_iInter]
+          Set.mem_ofPred_eq, Set.mem_iInter]
         rw [exitTime'_eq_coe_iff]
         exact and_congr_right (fun _ => ⟨fun h j => h j j.2,
           fun h j hj => h ⟨j, hj⟩⟩)
@@ -50,7 +50,7 @@ theorem measurable_exitTime'_seed (B : Base) {Ω : Type*} [MeasurableSpace Ω]
           ⋂ n : ℕ, {ω | X ω n ∈ A ω} := by
         ext ω
         simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iInter,
-          Set.mem_setOf_eq]
+          Set.mem_ofPred_eq]
         constructor
         · intro h n
           exact not_not.mp (hittingAfter_eq_top_iff.mp h n (Nat.zero_le n))
@@ -90,7 +90,7 @@ theorem measurableSet_mem_clusterFrom_seed (B : Base) {Ω : Type*} [MeasurableSp
           {s | z ∈ clusterFrom B (A s) (ω s) n} ∪
             (fun s => exitSite' B (clusterFrom B (A s) (ω s) n) (ω s n)) ⁻¹' {z} := by
         ext s
-        simp only [clusterFrom_succ, Set.mem_setOf_eq, Set.mem_union,
+        simp only [clusterFrom_succ, Set.mem_ofPred_eq, Set.mem_union,
           Set.mem_singleton_iff, Set.mem_preimage, eq_comm]
       rw [heq]
       exact (ih z).union (hexit (measurableSet_singleton z))
@@ -100,7 +100,10 @@ theorem measurable_clusterCode_clusterTraj (B : Base) (T : ℕ) :
     Measurable (fun ω : TrajSeq B => clusterCode B (clusterTraj B ω T)) := by
   apply measurable_pi_iff.mpr
   intro z
-  exact Measurable.ite (measurableSet_mem_clusterTraj B T z) measurable_const measurable_const
+  refine measurable_to_bool ?_
+  convert measurableSet_mem_clusterTraj B T z using 1
+  ext X
+  simp [clusterCode]
 
 /-- The first-stage paused seed has measurable membership coordinates. -/
 theorem measurableSet_mem_pausedCluster (B : Base) (h : ℤ) (T : ℕ) (z : Site B) :
@@ -128,13 +131,16 @@ theorem measurable_clusterCode_resumedCluster (B : Base) (h : ℤ) (T : ℕ) :
         {p | z ∈ clusterFrom B (pausedCluster B h p.1 T) p.2 n} := by
     ext p
     simp only [Set.mem_iUnion, Set.mem_inter_iff, Set.mem_preimage,
-      Set.mem_singleton_iff, Set.mem_setOf_eq, resumedCluster]
+      Set.mem_singleton_iff, Set.mem_ofPred_eq, resumedCluster]
     exact ⟨fun hp => ⟨_, rfl, hp⟩, by rintro ⟨n, rfl, hp⟩; exact hp⟩
   have hmem : MeasurableSet {p : TrajSeq B × TrajSeq B |
       z ∈ resumedCluster B h T p.1 p.2} := by
     rw [heq]
     exact MeasurableSet.iUnion (fun n => (hn (measurableSet_singleton n)).inter (hfixed n z))
-  exact Measurable.ite hmem measurable_const measurable_const
+  refine measurable_to_bool ?_
+  convert hmem using 1
+  ext X
+  simp [clusterCode]
 
 /-- All four probability/measurability clauses of the task-7 contract. -/
 theorem resumedCluster_law_interfaces (B : Base) (h : ℤ) (T : ℕ) :

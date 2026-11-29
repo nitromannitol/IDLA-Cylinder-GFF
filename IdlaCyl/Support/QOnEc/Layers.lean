@@ -20,7 +20,7 @@ theorem measurableSet_aboveHeight (B : Base) (T h : ℕ) :
   have heq : aboveHeight B T h =
       ⋃ p : Site B, {ω : TrajSeq B | p ∈ clusterTraj B ω T ∧ p ∉ R B (h : ℝ)} := by
     ext ω
-    simp only [aboveHeight, Set.mem_setOf_eq, Set.mem_iUnion, Set.not_subset]
+    simp only [aboveHeight, Set.mem_ofPred_eq, Set.mem_iUnion, Set.not_subset]
   rw [heq]
   exact MeasurableSet.iUnion fun p =>
     (measurableSet_mem_clusterTraj B T p).inter (MeasurableSet.const _)

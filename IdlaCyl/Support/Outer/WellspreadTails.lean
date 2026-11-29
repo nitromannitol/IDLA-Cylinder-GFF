@@ -50,7 +50,7 @@ theorem wellspread_alive_tail (B : Base) (h : ℤ) (T : ℕ) (x : B.V) (ε : ℝ
       ENNReal.ofReal (2 * Real.exp (-(ε ^ 2 / 2) / ((T : ℝ) / (B.card : ℝ) + ε / 3))) := by
   have hrec := External.lazyRwRecurrent_holds
   have hprob : IsProbabilityMeasure (walkLawUniform B) := walkLawUniformAt_isProbability B 0
-  haveI : ∀ _ : ℕ, IsProbabilityMeasure (walkLawUniform B) := fun _ => hprob
+  have : ∀ _ : ℕ, IsProbabilityMeasure (walkLawUniform B) := fun _ => hprob
   set S : Set (ℕ → Site B) := {X | firstHitSite B h X = (x, h)} with hSdef
   have hS : MeasurableSet S := measurableSet_firstHit B (x, h)
   have hm : Measurable (S.indicator (1 : (ℕ → Site B) → ℝ)) := measurable_one.indicator hS
@@ -193,13 +193,13 @@ theorem wellspread_measurableSet_outerFill (B : Base) (h : ℤ) (T : ℕ) :
   · have hset : {ω : TrajSeq B | p ∈ R B ((h - 1 : ℤ) : ℝ) → p ∈ stoppedCluster B h ω T} =
         {ω : TrajSeq B | p ∈ stoppedCluster B h ω T} := by
       ext ω
-      simp only [Set.mem_setOf_eq, hp, true_implies]
+      simp only [Set.mem_ofPred_eq, hp, true_implies]
     rw [hset]
     exact hmem p
   · have hset : {ω : TrajSeq B | p ∈ R B ((h - 1 : ℤ) : ℝ) → p ∈ stoppedCluster B h ω T} =
         Set.univ := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_univ, hp, false_implies]
+      simp only [Set.mem_ofPred_eq, Set.mem_univ, hp, false_implies]
     rw [hset]
     exact MeasurableSet.univ
 

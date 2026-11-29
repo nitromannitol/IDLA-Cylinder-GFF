@@ -135,7 +135,8 @@ theorem walkPathLaw_restrict_map_resumeRecord_tail (B : Base) (p : Site B)
   have hsplice : Measurable (fun Y => ghostSplicePath B f Y k) :=
     (measurable_ghostSplicePath B).comp
       ((measurable_const.prodMk measurable_id).prodMk measurable_const)
-  rw [walkPathLaw_restrict_pathCyl_splice, Measure.map_smul, Measure.map_map hj hsplice]
+  rw [walkPathLaw_restrict_pathCyl_splice, Measure.map_smul _ hj.aemeasurable,
+    Measure.map_map hj hsplice]
   congr 1
   apply Measure.map_congr
   filter_upwards [walkPathLaw_ae_start B (f k)] with Y hY

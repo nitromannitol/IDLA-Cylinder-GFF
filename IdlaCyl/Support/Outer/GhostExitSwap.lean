@@ -119,7 +119,8 @@ private theorem ghostExitSwap_prefix_law (B : Base) (h : ℤ) (S : Set (Site B))
       rw [Measure.map_id] at H
       exact H
     rw [walkPathLaw_restrict_pathCyl_splice B p k f, Measure.prod_smul_left, hprod,
-      Measure.map_smul, Measure.map_map (measurable_ghostExitSwap B h S) hP]
+      Measure.map_smul _ (measurable_ghostExitSwap B h S).aemeasurable,
+      Measure.map_map (measurable_ghostExitSwap B h S) hP]
     congr 1
     have heq : ghostExitSwap B h S ∘ P =ᵐ[(walkPathLaw B (f k)).prod (ghostLaw B h)]
         P ∘ ghostCoordinateSwap z := by

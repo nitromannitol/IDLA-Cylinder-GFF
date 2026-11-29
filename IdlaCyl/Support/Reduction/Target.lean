@@ -55,7 +55,7 @@ theorem measurableSet_cluster_eq_shift (B : Base) (T T' k : ℕ) :
         (q ∈ clusterTraj B p.1 T) ↔
           ((q.1, q.2 - (k : ℤ)) ∈ clusterTraj B p.2 T')} := by
     ext p
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.ext_iff, mem_shiftCluster]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.ext_iff, mem_shiftCluster]
   rw [hE]
   apply MeasurableSet.iInter
   intro q
@@ -94,7 +94,7 @@ theorem diagonal_coupling (B : Base) (T : ℕ) :
         {p : TrajSeq B × TrajSeq B |
           clusterTraj B p.1 T = shiftCluster B 0 (clusterTraj B p.2 T)} = Set.univ := by
       ext ω
-      simp only [Set.mem_preimage, Set.mem_setOf_eq, shiftCluster_zero, Set.mem_univ]
+      simp only [Set.mem_preimage, Set.mem_ofPred_eq, shiftCluster_zero, Set.mem_univ]
     rw [hpre, measure_univ]
 
 /-- A positive-time instance of the full-law coupling conclusion. -/

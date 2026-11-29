@@ -62,7 +62,7 @@ theorem measurableSet_mem_clusterPlusFinset (T : ℕ) (p : Site B) :
     exact mem_clusterPlusFinset_iff_cluster B ω T hp
   · have he : {ω : TrajSeq B | p ∈ clusterPlusFinset B ω T} = ∅ := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       exact fun h => hp ((mem_clusterPlusFinset_iff B ω T p).mp h).2
     rw [he]
     exact MeasurableSet.empty
@@ -77,7 +77,7 @@ theorem measurableSet_mem_swapSites (T j : ℕ) (p : Site B) :
   convert h₁.symmDiff h₂ using 1
   ext z
   simp only [swapSites, Finset.mem_symmDiff, Set.mem_symmDiff,
-    Set.mem_preimage, Set.mem_setOf_eq]
+    Set.mem_preimage, Set.mem_ofPred_eq]
 
 /-- Horizontal transport of a resampling pair. -/
 noncomputable def transportPair (σ : B.graph ≃g B.graph)
@@ -141,7 +141,7 @@ theorem swapSites_layer_constancy (T j : ℕ) (x x' : B.V) (y : ℤ) :
       transportPair B σ ⁻¹' {z | (x', y) ∈ swapSites B T j z} := by
     ext z
     have hp : horIso B σ (x, y) = (x', y) := Prod.ext hσ rfl
-    simpa only [Set.mem_setOf_eq, Set.mem_preimage, hp] using
+    simpa only [Set.mem_ofPred_eq, Set.mem_preimage, hp] using
       (mem_swapSites_transportPair B σ T j z (x, y)).symm
   unfold Measure.real
   congr 1

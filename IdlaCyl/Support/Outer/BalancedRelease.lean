@@ -156,7 +156,7 @@ theorem measurableSet_balancedCluster_not_subset (B : Base) (m : ℕ) (r : ℝ) 
       ⋃ p : Site B, {ω : BalancedDriver B m |
         p ∈ balancedCluster B m ω ∧ p ∉ R B r} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.not_subset]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.not_subset]
   rw [hset]
   apply MeasurableSet.iUnion
   intro p
@@ -261,7 +261,7 @@ theorem outerStartCount_exists_lower_tail (B : Base) (m : ℕ) :
   have hset : {s : ℕ → Site B | ∃ x : B.V, outerStartCount B (4 * m * B.card) s x < m} =
       ⋃ x : B.V, {s : ℕ → Site B | outerStartCount B (4 * m * B.card) s x < m} := by
     ext s
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
   rw [hset]
   calc
     outerStartLaw B (⋃ x : B.V, {s : ℕ → Site B | outerStartCount B (4 * m * B.card) s x < m}) ≤

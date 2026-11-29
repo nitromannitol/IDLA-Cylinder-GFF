@@ -27,7 +27,7 @@ theorem measurable_outerUnused (B : Base) (u : Site B → ℕ) :
 /-- Deterministic stack shifts preserve the full independent arrow law. -/
 theorem outerUnused_law (B : Base) (u : Site B → ℕ) :
     (outerStackLaw B).map (outerUnused B u) = outerStackLaw B := by
-  letI : ∀ e : Site B × ℕ, IsProbabilityMeasure (cylMeasure B e.1) :=
+  let : ∀ e : Site B × ℕ, IsProbabilityMeasure (cylMeasure B e.1) :=
     fun e => cylMeasure_isProbability B e.1
   have hinj : Function.Injective (fun e : Site B × ℕ => (e.1, u e.1 + e.2)) := by
     rintro ⟨x, i⟩ ⟨y, j⟩ h

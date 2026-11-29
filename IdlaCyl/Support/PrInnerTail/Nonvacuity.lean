@@ -20,7 +20,7 @@ def completeBase (N : ℕ) (hN : 2 ≤ N) : Base where
   V := Fin N
   graph := SimpleGraph.completeGraph (Fin N)
   connected := by
-    haveI : Nonempty (Fin N) := ⟨⟨0, by omega⟩⟩
+    have : Nonempty (Fin N) := ⟨⟨0, by omega⟩⟩
     exact SimpleGraph.connected_top
   vertexTransitive := fun x y => ⟨
     { toEquiv := Equiv.swap x y

@@ -23,11 +23,14 @@ theorem measurable_clusterCode_addWalk (B : Base) (A : Set (Site B)) :
     have heq : {X : ℕ → Site B | z ∈ addWalk B A X} =
         {X : ℕ → Site B | z ∈ A} ∪ (exitSite' B A) ⁻¹' {z} := by
       ext X
-      simp only [addWalk, Set.mem_setOf_eq, Set.mem_union, Set.mem_singleton_iff,
+      simp only [addWalk, Set.mem_ofPred_eq, Set.mem_union, Set.mem_singleton_iff,
         Set.mem_preimage, eq_comm]
     rw [heq]
     exact (MeasurableSet.const _).union ((measurable_exitSite' B A) (measurableSet_singleton z))
-  exact Measurable.ite hmem measurable_const measurable_const
+  refine measurable_to_bool ?_
+  convert hmem using 1
+  ext X
+  simp [clusterCode]
 
 /-- The second exit is measurable jointly in the first settled site and the fresh walk. -/
 theorem measurable_exitSite'_union_singleton (B : Base) (A : Set (Site B)) :
@@ -58,12 +61,15 @@ theorem measurable_addWalk_orders (B : Base) (A : Set (Site B)) :
           (fun XY => exitSite' B A XY.1) ⁻¹' {z} ∪
           (fun XY => exitSite' B (A ∪ {exitSite' B A XY.1}) XY.2) ⁻¹' {z} := by
         ext XY
-        simp only [addWalk, Set.mem_setOf_eq, Set.mem_union, Set.mem_singleton_iff,
+        simp only [addWalk, Set.mem_ofPred_eq, Set.mem_union, Set.mem_singleton_iff,
           Set.mem_preimage, eq_comm]
       rw [heq]
       exact ((MeasurableSet.const _).union (hfirst (measurableSet_singleton z))).union
         (hsecond (measurableSet_singleton z))
-    exact Measurable.ite hmem measurable_const measurable_const
+    refine measurable_to_bool ?_
+    convert hmem using 1
+    ext X
+    simp [clusterCode]
   exact ⟨hf, hf.comp measurable_swap⟩
 
 /-- The measurable part of the exact task-6 contract. -/
@@ -79,7 +85,7 @@ example (B : Base) (a : ℤ) (F : Finset (Site B)) (p : Site B) :
     IsProbabilityMeasure (((walkPathLaw B p).prod (walkPathLaw B p)).map
       (fun XY => clusterCode B
         (addWalk B (addWalk B (R B (a : ℝ) ∪ (F : Set (Site B))) XY.1) XY.2))) :=
-  (Measure.isProbabilityMeasure_map_iff (addWalk_commute_measurable B a F)).2 inferInstance.1.aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (addWalk_commute_measurable B a F).1.aemeasurable).2 inferInstance
 
 end
 end IdlaCyl

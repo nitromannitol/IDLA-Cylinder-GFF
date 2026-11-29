@@ -14,7 +14,8 @@ theorem layerLawAt_map_shift (B : Base) (h k : ℤ) :
     (layerLawAt B h).map (outerShift B k) = layerLawAt B (h + k) := by
   unfold layerLawAt
   rw [Measure.map_sum (measurable_of_countable (outerShift B k)).aemeasurable]
-  simp only [Measure.map_smul, Measure.map_dirac' (measurable_of_countable (outerShift B k))]
+  simp only [Measure.map_smul _ (measurable_of_countable (outerShift B k)).aemeasurable,
+    Measure.map_dirac' (measurable_of_countable (outerShift B k))]
   rfl
 
 /-- Translating a whole stationary walk translates its starting layer. -/

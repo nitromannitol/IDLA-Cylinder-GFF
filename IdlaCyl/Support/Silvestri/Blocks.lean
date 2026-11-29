@@ -143,7 +143,7 @@ theorem below_subset_R (ℓ : ℤ) : below B ℓ ⊆ R B ((ℓ : ℝ) - 1) := by
   intro q hq
   have h1 : q.2 + 1 ≤ ℓ := by
     have := hq
-    simp only [below, Set.mem_setOf_eq] at this
+    simp only [below, Set.mem_ofPred_eq] at this
     omega
   have h2 : ((q.2 + 1 : ℤ) : ℝ) ≤ (ℓ : ℝ) := by exact_mod_cast h1
   rw [mem_R]
@@ -196,18 +196,28 @@ theorem walkPathLaw_eq_bind_blockLaw (ℓ : ℤ) (p : Site B) :
 theorem blockPath_length (p : Site B) (c : Block B) :
     blockPath B p c (c : List (Site B)).length = blockEnd B p c := by
   unfold blockPath blockEnd
-  simp [List.getD_eq_getElem?_getD, List.getLastD_eq_getLast?, List.getLast?_eq_getElem?]
+  have key : ∀ l : List (Site B), (p :: l).getD l.length ((p :: l).getLastD p) = (p :: l).getLastD p := by
+    intro l
+    simp [List.getD_eq_getElem?_getD, List.getLastD_eq_getLast?, List.getLast?_eq_getElem?]
+  exact key c
 
 /-- The block path at the initial position is the start. -/
 theorem blockPath_zero (p : Site B) (c : Block B) : blockPath B p c 0 = p := by
   unfold blockPath
-  simp
+  have key : ∀ (l : List (Site B)) (d : Site B), (p :: l).getD 0 d = p := by
+    intro l d
+    simp [List.getD_eq_getElem?_getD]
+  exact key c _
 
 /-- The block path steps along the entries of the block. -/
 theorem blockPath_succ (p : Site B) (c : Block B) (i : ℕ) (hi : i < (c : List (Site B)).length) :
     blockPath B p c (i + 1) = (show List (Site B) from c)[i]'hi := by
   unfold blockPath
-  simp [List.getD_eq_getElem?_getD, hi]
+  have key : ∀ (l : List (Site B)) (d : Site B) (i : ℕ) (hi : i < l.length),
+      (p :: l).getD (i + 1) d = l[i] := by
+    intro l d i hi
+    simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi]
+  exact key c _ i hi
 
 /-- Almost every first block of a walk started below the level is valid. -/
 theorem blockLaw_ae_valid (ℓ : ℤ) (p : Site B) (hp : p.2 < ℓ) :
@@ -257,7 +267,7 @@ theorem blockLaw_singleton (ℓ : ℤ) (p : Site B) (c : Block B) (hc : ValidBlo
   rw [Measure.map_apply (measurable_firstBlock B ℓ) (measurableSet_singleton c)]
   have hae : firstBlock B ℓ ⁻¹' {c} =ᵐ[walkPathLaw B p]
       pathCyl B (c : List (Site B)).length (blockPath B p c) := by
-    rw [Filter.eventuallyEq_set]
+    rw [Filter.eventuallyEqSet_iff]
     filter_upwards [walkPathLaw_ae_start B p, exitTime_ae_ne_top B ℓ p] with X hX0 hfin
     obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.mp hfin
     have hτ : WithTop.untopA (exitTime' B (below B ℓ) X) = m := by

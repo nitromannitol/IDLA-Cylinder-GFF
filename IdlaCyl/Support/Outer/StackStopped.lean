@@ -27,7 +27,7 @@ theorem measurable_exitTime'_outer (B : Base) (A : Set (Site B)) :
       have heq : (exitTime' B A) ⁻¹' {⊤} =
           ⋂ n : ℕ, {X : ℕ → Site B | X n ∈ A} := by
         ext X
-        simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iInter, Set.mem_setOf_eq]
+        simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iInter, Set.mem_ofPred_eq]
         constructor
         · intro h n
           exact not_not.mp ((hittingAfter_eq_top_iff.mp h) n (Nat.zero_le _))
@@ -91,7 +91,7 @@ private theorem outerExitCell_disjoint (B : Base) (A : Set (Site B)) (p : Site B
   intro t s hts
   apply Set.disjoint_left.mpr
   rintro r ⟨ht, htf⟩ ⟨hs, hsf⟩
-  have hn : t.1 = s.1 := ENat.coe_inj.mp (ht.symm.trans hs)
+  have hn : t.1 = s.1 := ENat.natCast_inj.mp (ht.symm.trans hs)
   obtain ⟨n, z⟩ := t
   obtain ⟨m, w⟩ := s
   dsimp only at hn
@@ -169,9 +169,9 @@ theorem outerStack_exit_remainder_law (B : Base) (a : ℤ) (F : Finset (Site B))
   let rem : OuterStacks B → OuterStacks B := outerStackRemainder B A p
   have hloc : Measurable loc := (measurable_exitSite' B A).comp (measurable_outerStackWalk B p)
   have hrem : Measurable rem := measurable_outerStackRemainder B A p
-  haveI : IsProbabilityMeasure ((outerStackLaw B).map (fun r => (loc r, rem r))) :=
+  have : IsProbabilityMeasure ((outerStackLaw B).map (fun r => (loc r, rem r))) :=
     (Measure.isProbabilityMeasure_map_iff (hloc.prodMk hrem).aemeasurable).2 inferInstance
-  haveI : IsProbabilityMeasure ((walkPathLaw B p).map (exitSite' B A)) :=
+  have : IsProbabilityMeasure ((walkPathLaw B p).map (exitSite' B A)) :=
     (Measure.isProbabilityMeasure_map_iff (measurable_exitSite' B A).aemeasurable).2 inferInstance
   apply Measure.ext_prod
   intro S U hS hU
@@ -260,10 +260,14 @@ def outerStackPair (B : Base) (A : Set (Site B)) (p q : Site B) (r : OuterStacks
 
 /-- Measurability of the output of the common-stack two-release explorer. -/
 theorem measurable_outerStackPair (B : Base) (A : Set (Site B)) (p q : Site B) :
-    Measurable (fun r => clusterCode B (outerStackPair B A p q r)) :=
-  (measurable_addWalk_orders B A).1.comp
-    ((measurable_outerStackWalk B p).prodMk
-      ((measurable_outerStackWalk B q).comp (measurable_outerStackRemainder B A p)))
+    Measurable (fun r => clusterCode B (outerStackPair B A p q r)) := by
+  have h1 : Measurable (fun r => (outerStackWalk B p r,
+      outerStackWalk B q (outerStackRemainder B A p r))) :=
+    (measurable_outerStackWalk B p).prodMk
+      ((measurable_outerStackWalk B q).comp (measurable_outerStackRemainder B A p))
+  have h2 := (measurable_addWalk_orders B A).1.comp h1
+  unfold outerStackPair
+  exact h2
 
 /-- The common-stack sequential explorer has exactly the two-independent-walk release law. -/
 theorem outerStackPair_law (B : Base) (a : ℤ) (F : Finset (Site B)) (p q : Site B) :
