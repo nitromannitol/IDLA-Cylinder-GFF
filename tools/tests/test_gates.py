@@ -118,7 +118,7 @@ def patch_checker_root(stack: ExitStack, root: Path) -> None:
 
 def trace_record(module: str, source: Path, warning: str | None = None) -> dict:
     inputs = [
-        [f"{module}:deps", [["deps", []]]],
+        ["deps", [["imports", []]]],
         ["Lean 4.32.0, commit fixture", "0123456789abcdef"],
         [str(source), "0123456789abcdef"],
         ["options", []],
@@ -296,9 +296,7 @@ class ProductionMutationTests(unittest.TestCase):
                     status = check_warnings.main()
                 self.assertEqual(status, 1)
                 self.assertIn("rebuild required", stderr.getvalue())
-                if mutation == "module":
-                    self.assertIn("module identity", stderr.getvalue())
-                elif mutation == "module_hash":
+                if mutation in ("module", "module_hash"):
                     self.assertIn("Module.name identity/hash", stderr.getvalue())
                 elif mutation in ("input_path", "same_path_spelling"):
                     self.assertIn("source input", stderr.getvalue())

@@ -460,15 +460,17 @@ def trace_identity_errors(
     if not isinstance(inputs, list):
         errors.append(f"{rel_trace}: Lake trace has no input list")
         return errors
+    # Lake of Lean v4.35 records the imports of a module as one nested ["deps", [...]] input; the
+    # module itself is identified by its "Module.name: <module>" input, checked below.
     dependency_roots = [
-        item[0] for item in inputs
+        item for item in inputs
         if isinstance(item, list) and len(item) == 2
-        and isinstance(item[0], str) and item[0].endswith(":deps")
+        and item[0] == "deps" and isinstance(item[1], list)
     ]
-    if dependency_roots != [f"{module}:deps"]:
+    if len(dependency_roots) != 1:
         errors.append(
-            f"{rel_trace}: input module identity {dependency_roots!r} "
-            f"does not match {module}"
+            f"{rel_trace}: expected exactly one dependency input of {module}, "
+            f"found {len(dependency_roots)}"
         )
     module_inputs = [
         item
