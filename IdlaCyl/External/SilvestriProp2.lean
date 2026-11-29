@@ -44,6 +44,7 @@ Encoding choices:
 * This is only a `def ... : Prop`; no theorem asserts this citation, and
   consumers must bind `(hsil : External.silvestri_prop2)` explicitly.
 -/
+import IdlaCyl.Support.MeasureCompat
 import IdlaCyl.Support.Outer.ResumeGrowth
 import IdlaCyl.Support.CylGraph
 import IdlaCyl.Support.Obligation.MixingContraction
