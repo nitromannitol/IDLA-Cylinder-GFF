@@ -170,7 +170,7 @@ theorem pr_reduction_of_round
   have hT : 0 < T := Nat.cast_pos.mp (lt_of_lt_of_le (reduction_sharp_pos B) hlow)
   obtain ⟨T', k, hT', hscale, hvol, hcouple⟩ := hc B hN T hT hhigh
   obtain ⟨μ, hf, hs, he⟩ := lift_cluster_coupling B T T' k _ hcouple
-  haveI : IsProbabilityMeasure μ := coupling_isProbability B μ hf
+  have : IsProbabilityMeasure μ := coupling_isProbability B μ hf
   refine ⟨T', k, hT', by simpa only [one_mul] using hscale, hvol, μ, hf, hs, ?_⟩
   let E := {p : TrajSeq B × TrajSeq B | clusterTraj B p.1 T =
     shiftCluster B k (clusterTraj B p.2 T')}

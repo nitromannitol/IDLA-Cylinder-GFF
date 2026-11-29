@@ -43,7 +43,7 @@ theorem future_coupling_of_cluster (B : Base) (T T' k : ℕ) (ε : ℝ) (hε : 0
         μ {p | ∀ s : ℕ, clusterTraj B p.1 (T + s) =
           shiftCluster B k (clusterTraj B p.2 (T' + s))} := by
   obtain ⟨μ, hf, hs, he⟩ := lift_cluster_coupling_future B T T' k ε hc
-  haveI : IsProbabilityMeasure μ := coupling_isProbability B μ hf
+  have : IsProbabilityMeasure μ := coupling_isProbability B μ hf
   exact ⟨μ, hf, hs, ofReal_one_sub_le_of_compl μ _ ε hε he⟩
 
 /-- The round of the quantitative reduction, in the form taken by `Block/QuantAssemble.lean`. -/

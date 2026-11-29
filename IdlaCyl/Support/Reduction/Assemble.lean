@@ -22,7 +22,7 @@ theorem pr_reduction_alpha_of_silvestri
     exact_mod_cast hh
   obtain ⟨T', k, hT', hscale, hvol, hcouple⟩ := hc B hN T hT hhigh
   obtain ⟨μ, hf, hs, he⟩ := lift_cluster_coupling B T T' k _ hcouple
-  haveI : IsProbabilityMeasure μ := coupling_isProbability B μ hf
+  have : IsProbabilityMeasure μ := coupling_isProbability B μ hf
   refine ⟨T', k, hT', hscale, hvol, μ, hf, hs, ?_⟩
   let E := {p : TrajSeq B × TrajSeq B | clusterTraj B p.1 T =
     shiftCluster B k (clusterTraj B p.2 T')}

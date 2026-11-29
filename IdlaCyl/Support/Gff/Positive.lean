@@ -62,7 +62,7 @@ theorem maximum_tendstoInMeasure (U : Setup) (y₀ : ℝ) (hy₀ : 0 < y₀)
       (fun k => |increment U K α y₀ (n + N₀) k ω|) - 0‖} ⊆
       {ω : Space U | ε ^ 2 ≤ maxSq U K α y₀ (n + N₀) (time U y₀ (n + N₀)) (ω (n + N₀))} := by
     intro ω hω
-    simp only [Set.mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     have hn : 0 ≤ (Finset.range (time U y₀ (n + N₀))).sup'
         (Finset.nonempty_range_iff.mpr (ht n).ne')
         (fun k => |increment U K α y₀ (n + N₀) k ω|) :=

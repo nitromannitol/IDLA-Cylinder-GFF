@@ -54,7 +54,7 @@ theorem sums_tendstoInMeasure_zero (U : SequenceSetup) (y₀ : ℝ) (hy₀ : 0 <
       {ω : Space U | ε ^ 2 ≤
         (∑ k ∈ Finset.range (SequenceSetup.time U y₀ N), increment U K α y₀ N k ω) ^ 2} := by
     intro ω hω
-    simp only [Set.mem_setOf_eq, sub_zero, Real.norm_eq_abs] at hω ⊢
+    simp only [Set.mem_ofPred_eq, sub_zero, Real.norm_eq_abs] at hω ⊢
     nlinarith [sq_abs (∑ k ∈ Finset.range (SequenceSetup.time U y₀ N), increment U K α y₀ N k ω)]
   exact (measureReal_mono hsubset).trans ((le_div_iff₀ (sq_pos_of_pos hε)).mpr (by
     simpa only [mul_comm] using hmark))
