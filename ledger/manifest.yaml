@@ -9,6 +9,16 @@
 #         CONDITIONAL (proved from External hypotheses),
 #         PROVED / SEALED (proved, axiom closure clean).
 
+#
+# Known audit-surface warnings (Lean v4.35.0-rc2 port).  The vocabulary block of each
+# IdlaCylAudit/{MaxFluct,GFF,Cycle,Torus}/Challenge.lean and its byte-identical copy in
+# IdlaCylAudit/SolutionBasic.lean uses `haveI`/`letI` in term mode; the style linter now asks for
+# `have`/`let` ("Try this").  In term mode that replacement changes the elaborated definitions that the
+# comparator certifies, so these files stay byte-identical and tools/check_audit.py allows exactly these
+# ten warnings, by file, line and column (14 warnings in all with the four intentional challenge sorries):
+#   SolutionBasic.lean 139:4, 683:2;  MaxFluct/Challenge.lean 151:4, 695:2;  GFF/Challenge.lean 151:4, 695:2;
+#   Cycle/Challenge.lean 150:4, 694:2;  Torus/Challenge.lean 150:4, 694:2.
+# The default target IdlaCyl builds with 0 warnings.
 version: 1
 source_pin:
   file: paper/idla-cylinder-gff.tex

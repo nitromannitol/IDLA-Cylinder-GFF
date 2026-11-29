@@ -16,7 +16,9 @@ For each pair `IdlaCylAudit/<Pair>/`:
      exactly `propext`, `Quot.sound` and `Classical.choice`, and enables the NanoDa replay.
 
 With a build log of `lake build IdlaCylAudit`, it also checks that the only warnings are the
-four intentional `declaration uses 'sorry'` warnings of the challenges.  The comparator itself
+four intentional `declaration uses 'sorry'` warnings of the challenges and the ten known
+`Try this: haveI/letI` style warnings of the vocabulary block (KNOWN_STYLE_WARNINGS below: each by
+file, line and column, with the exact total of fourteen).  The comparator itself
 (`scripts/run_comparators.sh`) checks the statements and their dependency closures.
 """
 from __future__ import annotations
@@ -132,18 +134,45 @@ def check() -> list[str]:
     return fails
 
 
+# The vocabulary block of every Challenge.lean, and its byte-identical copy in SolutionBasic.lean, uses
+# `haveI`/`letI` in term mode.  On Lean v4.35 the style linter asks for `have`/`let` ("Try this: haveI"); the
+# replacement would change the elaborated definitions that the comparator certifies, so the files stay
+# byte-identical (decision of 2026-11-29) and these ten warnings are known.  Nothing else is allowed.
+KNOWN_STYLE_WARNINGS = frozenset({
+    ("IdlaCylAudit/SolutionBasic.lean", 139, 4), ("IdlaCylAudit/SolutionBasic.lean", 683, 2),
+    ("IdlaCylAudit/MaxFluct/Challenge.lean", 151, 4), ("IdlaCylAudit/MaxFluct/Challenge.lean", 695, 2),
+    ("IdlaCylAudit/GFF/Challenge.lean", 151, 4), ("IdlaCylAudit/GFF/Challenge.lean", 695, 2),
+    ("IdlaCylAudit/Cycle/Challenge.lean", 150, 4), ("IdlaCylAudit/Cycle/Challenge.lean", 694, 2),
+    ("IdlaCylAudit/Torus/Challenge.lean", 150, 4), ("IdlaCylAudit/Torus/Challenge.lean", 694, 2),
+})
+STYLE_RE = re.compile(r"^warning: (IdlaCylAudit/[A-Za-z/]+\.lean):(\d+):(\d+): Try this:\s*$")
+
+
 def check_log(log: str) -> list[str]:
     fails: list[str] = []
     warnings = [line for line in log.splitlines() if re.search(r"(^|\s)warning:", line)]
     allowed = re.compile(
         r"IdlaCylAudit/(MaxFluct|GFF|Cycle|Torus)/Challenge\.lean:\d+:\d+: "
         r"declaration uses ['`]sorry['`]")
-    unexpected = [line for line in warnings if not allowed.search(line)]
-    pairs = {m.group(1) for line in warnings if (m := allowed.search(line))}
+    style = []
+    for line in warnings:
+        m = STYLE_RE.match(line.strip())
+        if m and (m.group(1), int(m.group(2)), int(m.group(3))) in KNOWN_STYLE_WARNINGS:
+            style.append((m.group(1), int(m.group(2)), int(m.group(3))))
+    sorry_lines = [line for line in warnings if allowed.search(line)]
+    unexpected = [line for line in warnings if not allowed.search(line)
+                  and not ((m := STYLE_RE.match(line.strip()))
+                           and (m.group(1), int(m.group(2)), int(m.group(3))) in KNOWN_STYLE_WARNINGS)]
+    pairs = {m.group(1) for line in sorry_lines if (m := allowed.search(line))}
     if unexpected:
         fails.extend(f"unexpected warning: {line.strip()}" for line in unexpected)
-    if pairs != set(PAIRS) or len(warnings) != len(PAIRS):
-        fails.append(f"expected one sorry warning per challenge, found {len(warnings)} warnings")
+    if pairs != set(PAIRS) or len(sorry_lines) != len(PAIRS):
+        fails.append(f"expected one sorry warning per challenge, found {len(sorry_lines)} sorry warnings")
+    if len(style) != len(KNOWN_STYLE_WARNINGS) or set(style) != KNOWN_STYLE_WARNINGS:
+        fails.append(f"expected exactly the {len(KNOWN_STYLE_WARNINGS)} known style warnings, "
+                     f"found {len(style)}")
+    if len(warnings) != len(PAIRS) + len(KNOWN_STYLE_WARNINGS):
+        fails.append(f"expected {len(PAIRS) + len(KNOWN_STYLE_WARNINGS)} warnings in all, found {len(warnings)}")
     if "error:" in log:
         fails.append("the audit build reported an error")
     return fails
