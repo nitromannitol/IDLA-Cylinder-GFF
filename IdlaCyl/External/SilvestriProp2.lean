@@ -121,7 +121,7 @@ noncomputable def silvestriProcessLaw (B : Base) (T : ℕ) (F : ResumeFinite B)
 
 instance silvestriProcessLaw_isProbability (B : Base) (T : ℕ) (F : ResumeFinite B)
     (s : Fin T → Site B) : IsProbabilityMeasure (silvestriProcessLaw B T F s) :=
-  Measure.isProbabilityMeasure_map (measurable_silvestriHistory B T F).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (measurable_silvestriHistory B T F).aemeasurable).2 inferInstance
 
 /-- A family chosen before the confidence parameter, as in the printed proposition. -/
 abbrev SilvestriCouplings := ∀ (B : Base) (T : ℕ), ResumeFinite B →

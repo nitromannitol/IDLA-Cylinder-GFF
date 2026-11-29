@@ -63,7 +63,7 @@ theorem chernoff_of_latticeProb : Chernoff := by
       have hsub : {ω | (∑ i, X i ω) < (1 - δ) * ((n : ℝ) * 1)} ⊆
           {ω | ¬ ∀ i, X i ω = 1} := by
         intro ω hω hcon
-        simp only [Set.mem_setOf_eq] at hω
+        simp only [Set.mem_ofPred_eq] at hω
         have heqsum : (∑ i : Fin n, X i ω) = (n : ℝ) := by
           have hc : (∑ i : Fin n, X i ω) = ∑ _i : Fin n, (1 : ℝ) :=
             Finset.sum_congr rfl (fun i _ => hcon i)
@@ -128,7 +128,7 @@ theorem chernoff_of_latticeProb : Chernoff := by
       have hsub : {ω | (∑ i, X i ω) < (1 - δ) * ((n : ℝ) * p)} ⊆
           {ω | t ≤ ∑ i, (p - X i ω)} := by
         intro ω hω
-        simp only [Set.mem_setOf_eq] at hω ⊢
+        simp only [Set.mem_ofPred_eq] at hω ⊢
         have hsum : ∑ i : Fin n, (p - X i ω) = (n : ℝ) * p - ∑ i : Fin n, X i ω := by
           rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
         have hexpand : (1 - δ) * ((n : ℝ) * p) = (n : ℝ) * p - δ * (n : ℝ) * p := by ring

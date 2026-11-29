@@ -149,7 +149,7 @@ theorem bernstein_of_latticeProb_of_measurable
       have hsubset : {ω | ε ≤ |(∑ i, X i ω) - ∑ i, p i|} ⊆
           {ω | ¬ ∀ i, X i ω = p i} := by
         intro ω hω hcon
-        simp only [Set.mem_setOf_eq] at hω
+        simp only [Set.mem_ofPred_eq] at hω
         have heq : (∑ i, X i ω) = ∑ i, p i :=
           Finset.sum_congr rfl (fun i _ => hcon i)
         rw [heq, sub_self, abs_zero] at hω
@@ -178,7 +178,7 @@ theorem bernstein_of_latticeProb_of_measurable
       have hset : {ω | ε ≤ |(∑ i, X i ω) - ∑ i, p i|}
           = {ω | ε ≤ |∑ i, (X i ω - p i)|} := by
         ext ω
-        simp only [Set.mem_setOf_eq, Finset.sum_sub_distrib]
+        simp only [Set.mem_ofPred_eq, Finset.sum_sub_distrib]
       rw [hset]
       refine le_trans hbern ?_
       apply ENNReal.ofReal_le_ofReal

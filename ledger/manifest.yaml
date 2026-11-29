@@ -337,7 +337,8 @@ nodes:
     source: idla-cylinder-gff.tex:1314-1320
     file: IdlaCyl/External/Discharge/Bernstein.lean
     state: FROZEN
-    frozen_sha256: 3fa8eac2c41fe7ece8d3f9c0481bc94019016d0af1abbb9737bfc1170fcb8f4e
+    frozen_sha256: a974e828cc0c2ab9031285c4d661840481e113a7969db70b6aee0993e0ef651d
+    hash_reason: "Lean v4.35.0-rc2 port: Set.mem_setOf_eq (deprecated) renamed Set.mem_ofPred_eq in two simp calls of the proof; statement unchanged"
     decls:
       - bernstein_of_latticeProb_of_measurable
 
@@ -346,7 +347,8 @@ nodes:
     source: unknown
     file: IdlaCyl/External/Discharge/Chernoff.lean
     state: FROZEN
-    frozen_sha256: 1846bf9899edc9294fc7b0b96e74a7bda75358433329238f6b238252dfdc808a
+    frozen_sha256: 54585aa91b333b5bdb513b0b38ef251e363d7055d98bc65aa37e14e5b6d70a1b
+    hash_reason: "Lean v4.35.0-rc2 port: Set.mem_setOf_eq (deprecated) renamed Set.mem_ofPred_eq in two simp calls of the proof; statement unchanged"
     decls:
       - chernoff_of_latticeProb
 
@@ -391,7 +393,8 @@ nodes:
     source: idla-cylinder-gff.tex:1451-1452
     file: IdlaCyl/External/SilvestriProp2.lean
     state: FROZEN
-    frozen_sha256: d443d336dab66e18da99fe235ffaa52fe60ba0548e8f472f83c74005c289016f
+    frozen_sha256: db57942d817eabe5e077d8616bc4618cdf894da865d3597a4b1d0437da673722
+    hash_reason: "Lean v4.35.0-rc2 port: Measure.isProbabilityMeasure_map (removed from Mathlib) replaced by (Measure.isProbabilityMeasure_map_iff h).2 inferInstance in the body of silvestriProcessLaw_isProbability; statement unchanged"
     decls:
       - silvestriTV
       - silvestriTV_le
