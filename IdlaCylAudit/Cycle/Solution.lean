@@ -57,7 +57,8 @@ theorem term_eq (N : ℕ) (S : SpectralData (CycleSpectrum.indexedBase N))
         g (c * IdlaCyl.pairingTraj (IdlaCyl.CycleSpectrum.indexedBase N) ω t
           (IdlaCyl.Defs.testAt (IdlaCyl.CycleSpectrum.indexedBase N) (spectralAt N S) a K α))
           ∂IdlaCyl.idlaMeasure (IdlaCyl.CycleSpectrum.indexedBase N) := by
-  simp only [Bridge.idlaMeasure_eq, Bridge.pairingTraj_eq, testFun_eq]
+  simp only [Bridge.pairingTraj_eq]
+  simp only [Bridge.idlaMeasure_eq, testFun_eq]
   exact integral_transport (Bridge.indexedBase_eq N) (Bridge.spectralData S) g c a t K α
 
 /-- The Gaussian limit of Theorem 1.3 on the cycles `ℤ_N`, with `a_N = N` and

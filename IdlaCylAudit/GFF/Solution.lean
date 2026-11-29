@@ -34,8 +34,10 @@ theorem gff
   have h := IdlaCyl.Frozen.gff_v3 (Bridge.setup U) y₀ hy₀ K hK α
     ((Bridge.regular_iff α K y₀).1 hα) γ
     ((Bridge.spectralAssumption_iff U γ K).1 hspec) ((Bridge.growthCondition_iff U).1 hgrowth) g
-  simp only [Bridge.setup_B, Bridge.setup_a, ← Bridge.pairingTraj_eq,
-    ← Bridge.idlaMeasure_eq] at h
-  exact h
+  simp only [Bridge.setup_B, Bridge.setup_a] at h
+  refine Tendsto.congr (fun N => ?_) h
+  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun ω => ?_)
+  exact congrArg (fun x => g ((Real.sqrt ((N : ℝ) * U.a N))⁻¹ * x))
+    (Bridge.pairingTraj_eq (U.B N) ω (N * Nat.floor (y₀ * U.a N)) _).symm
 
 end IdlaCylAudit
