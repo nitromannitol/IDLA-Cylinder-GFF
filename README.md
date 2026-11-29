@@ -225,13 +225,13 @@ lake build IdlaCylAudit            # the comparator challenges and solutions
 ./tools/gate.sh                    # manifest, build, axiom and warning checks
 ```
 
-The toolchain is Lean `v4.32.0`. Lattice-Probability has no prebuilt cache, so the first build
+The toolchain is Lean `v4.35.0-rc2`. Lattice-Probability has no prebuilt cache, so the first build
 compiles it as well as this library. The dependencies are public repositories, pinned in
 [`lake-manifest.json`](lake-manifest.json):
 
-- mathlib at `81a5d257c8e410db227a6665ed08f64fea08e997`;
+- mathlib at `065356127b1dc0016f66b7283ce0ce2c4055aa55`;
 - Lattice-Probability: `https://github.com/nitromannitol/Lattice-Probability` at
-  `fcfd4332bc9051cf5a6bbabe73e334df3bf28e76`.
+  `4813e841be22ce80bb1ad2d24ba606a63eb98b8a`.
 
 `import IdlaCyl` loads the model, the four main results, Proposition 5.8 and its three stronger
 forms. To build the paper, run `latexmk -pdf idla-cylinder-gff.tex` in [`paper/`](paper/).
