@@ -58,7 +58,7 @@ theorem wellspread_alive_tail (B : Base) (h : ℤ) (T : ℕ) (x : B.V) (ε : ℝ
     have h1 := congrArg (fun m : Measure (Site B) => m {(x, h)})
       (unif_first_hit B 0 h hrec)
     rw [Measure.map_apply (measurable_firstHitSite B h) (measurableSet_singleton _),
-      layerLawAt_singleton, if_pos rfl] at h1
+      layerLawAt_singleton, ite_eq_left rfl] at h1
     exact h1
   have hreal : (walkLawUniform B).real S = (B.card : ℝ)⁻¹ := by
     rw [measureReal_def, hmarg, ENNReal.toReal_inv, ENNReal.toReal_natCast]
@@ -134,7 +134,7 @@ theorem wellspread_ghost_tail (B : Base) (h : ℤ) (hh : 1 ≤ h) (x : B.V) (ε 
             (fun U : GhostDriver B h => U z)) :=
           (integral_map (measurable_pi_apply z).aemeasurable hm.aestronglyMeasurable).symm
       _ = hitProb B (x, h) z.val := by
-          rw [hpush, integral_indicator_one hS, hitProb, if_neg hcond, measureReal_def]
+          rw [hpush, integral_indicator_one hS, hitProb, ite_eq_right hcond, measureReal_def]
   have hp0 : ∀ z : ↥(outerInterior B h), 0 ≤ hitProb B (x, h) z.val := by
     intro z
     unfold hitProb

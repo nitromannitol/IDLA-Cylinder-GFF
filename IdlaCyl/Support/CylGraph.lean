@@ -155,19 +155,19 @@ theorem cylGraph_adj_of_cylKernel_pos {B : Base} {p q : Site B} (h : 0 < cylKern
   unfold cylKernel at h
   by_cases h1 : p.1 = q.1 ∧ (p.2 - q.2).natAbs = 1
   · exact Or.inl h1
-  · rw [if_neg h1] at h
+  · rw [ite_eq_right h1] at h
     by_cases h2 : p.2 = q.2
-    · rw [if_pos h2] at h
+    · rw [ite_eq_left h2] at h
       have hP : 0 < B.P p.1 q.1 := by linarith
       unfold Base.P at hP
       by_cases ha : B.graph.Adj p.1 q.1
       · exact Or.inr ⟨h2, ha⟩
-      · rw [if_neg ha] at hP
+      · rw [ite_eq_right ha] at hP
         by_cases hx : p.1 = q.1
         · exact absurd (Prod.ext hx h2) hne
-        · rw [if_neg hx] at hP
+        · rw [ite_eq_right hx] at hP
           exact absurd hP (lt_irrefl 0)
-    · rw [if_neg h2] at h
+    · rw [ite_eq_right h2] at h
       exact absurd h (lt_irrefl 0)
 
 end IdlaCyl

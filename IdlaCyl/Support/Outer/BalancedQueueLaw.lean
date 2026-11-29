@@ -35,7 +35,7 @@ theorem outerPrescribed_map_balancedExtract (B : Base) (m : ℕ) :
   congr 1
   funext i
   have hj := ((balancedIndex B m).symm i).isLt
-  simp only [outerQueueStart, outerBalancedQueue, List.length_ofFn, dif_pos hj,
+  simp only [outerQueueStart, outerBalancedQueue, List.length_ofFn, dite_eq_left hj,
     List.getElem_ofFn]
   change walkPathLaw B (((balancedIndex B m) ((balancedIndex B m).symm i)).1, 0) = _
   rw [Equiv.apply_symm_apply]
@@ -77,7 +77,7 @@ theorem outerBalancedQueue_law (B : Base) (h : ℤ) (m : ℕ) (F : ResumeFinite 
   apply congrArg List.ofFn
   funext i
   simp only [start, outerQueueStart, outerBalancedQueue, List.length_ofFn,
-    dif_pos i.isLt, List.getElem_ofFn, outerShift, Equiv.coe_fn_mk, zero_add]
+    dite_eq_left i.isLt, List.getElem_ofFn, outerShift, Equiv.coe_fn_mk, zero_add]
 
 example : (balancedLaw PrInnerTail.K2 0).map (fun η =>
     resumeGrow PrInnerTail.K2 (resumeEmpty PrInnerTail.K2)

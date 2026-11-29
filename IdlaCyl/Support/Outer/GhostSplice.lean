@@ -80,9 +80,9 @@ private theorem measurable_ghostSelect (B : Base) (h : ℤ) :
   intro z
   dsimp only
   by_cases hz : z ∈ outerInterior B h
-  · simpa only [dif_pos hz] using
+  · simpa only [dite_eq_left hz] using
       (measurable_pi_apply (⟨z, hz⟩ : ↥(outerInterior B h)))
-  · simpa only [dif_neg hz] using
+  · simpa only [dite_eq_right hz] using
       (measurable_const : Measurable (fun _ : GhostDriver B h => fun _ : ℕ => z))
 
 /-- The full forward splice is a measurable map of the independent inputs. -/
@@ -106,18 +106,17 @@ theorem measurable_ghostSpliceTraj (B : Base) (h : ℤ) (T : ℕ) :
               p.2 ⟨stoppedSettleSite B h p.1 j, hz⟩ else fun _ => stoppedSettleSite B h p.1 j)
             (ghostSpliceIndex B h p.1 j) else p.1 j := by
       funext p
-      dsimp only [ghostSpliceTraj, if_pos hj]
+      dsimp only [ghostSpliceTraj, ite_eq_left hj]
       split_ifs <;> rfl
     rw [heq]
     exact Measurable.ite (hz (Set.to_countable (outerInterior B h : Set (Site B))).measurableSet) hs hX
-  · simp only [ghostSpliceTraj, if_neg hj]
+  · simp only [ghostSpliceTraj, ite_eq_right hj]
     exact (measurable_pi_apply j).comp measurable_fst
 
 /-- The forward coupling has total mass one; its map cannot take the zero branch. -/
 instance outerGhostMeasure_isProbability (B : Base) (h : ℤ) (T : ℕ) :
     IsProbabilityMeasure (outerGhostMeasure B h T) :=
-  Measure.isProbabilityMeasure_map
-    ((measurable_ghostSpliceTraj B h T).prodMk measurable_snd).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff ((measurable_ghostSpliceTraj B h T).prodMk measurable_snd).aemeasurable).2 inferInstance
 
 /-- Every stopped prefix is retained through its exit index, on every input. -/
 theorem ghostSpliceTraj_prefix (B : Base) (h : ℤ) (T : ℕ)
@@ -125,7 +124,7 @@ theorem ghostSpliceTraj_prefix (B : Base) (h : ℤ) (T : ℕ)
     (hn : n ≤ ghostSpliceIndex B h ω j) :
     ghostSpliceTraj B h T ω U j n = ω j n := by
   unfold ghostSpliceTraj
-  split_ifs <;> simp only [ghostSplicePath, if_pos hn]
+  split_ifs <;> simp only [ghostSplicePath, ite_eq_left hn]
 
 private theorem ghostSpliceIndex_spec (B : Base) (h : ℤ) (ω : TrajSeq B) (j : ℕ)
     (hfin : exitTime' B (stoppedCluster B h ω j ∩ R B ((h : ℝ) - 1)) (ω j) ≠ ⊤) :
@@ -133,7 +132,7 @@ private theorem ghostSpliceIndex_spec (B : Base) (h : ℤ) (ω : TrajSeq B) (j :
       (ghostSpliceIndex B h ω j : ℕ∞) := by
   unfold ghostSpliceIndex
   rw [untopA_eq_toNat hfin]
-  exact (ENat.coe_toNat hfin).symm
+  exact (ENat.natCast_toNat hfin).symm
 
 private theorem exitSite'_eq_of_prefix (B : Base) (S : Set (Site B))
     (X Y : ℕ → Site B) (k : ℕ) (hk : exitTime' B S X = (k : ℕ∞))
@@ -232,7 +231,7 @@ private theorem ghostSplicePath_firstHit (B : Base) (h : ℤ) (X Y : ℕ → Sit
     (hY : hitLevel B h Y ≠ ⊤) :
     firstHitSite B h (ghostSplicePath B X Y k) = firstHitSite B h Y := by
   let m := (hitLevel B h Y).toNat
-  have hm : hitLevel B h Y = (m : ℕ∞) := (ENat.coe_toNat hY).symm
+  have hm : hitLevel B h Y = (m : ℕ∞) := (ENat.natCast_toNat hY).symm
   have hspec := (hitLevel_eq_coe_iff B h Y m).mp hm
   have hmpos : 0 < m := by
     by_contra hn
@@ -242,15 +241,15 @@ private theorem ghostSplicePath_firstHit (B : Base) (h : ℤ) (X Y : ℕ → Sit
   have hhit : hitLevel B h (ghostSplicePath B X Y k) = ((k + m : ℕ) : ℕ∞) := by
     apply (hitLevel_eq_coe_iff B h _ _).mpr
     constructor
-    · simpa only [ghostSplicePath, if_neg (by omega : ¬ k + m ≤ k), Nat.add_sub_cancel_left]
+    · simpa only [ghostSplicePath, ite_eq_right (by omega : ¬ k + m ≤ k), Nat.add_sub_cancel_left]
         using hspec.1
     · intro n hn
       by_cases hnk : n ≤ k
-      · simpa only [ghostSplicePath, if_pos hnk] using ne_of_lt (hX n hnk)
-      · simpa only [ghostSplicePath, if_neg hnk] using hspec.2 (n - k) (by omega)
+      · simpa only [ghostSplicePath, ite_eq_left hnk] using ne_of_lt (hX n hnk)
+      · simpa only [ghostSplicePath, ite_eq_right hnk] using hspec.2 (n - k) (by omega)
   rw [firstHitSite_eq_of_hitLevel_eq B h _ _ hhit,
     firstHitSite_eq_of_hitLevel_eq B h Y m hm]
-  simp only [ghostSplicePath, if_neg (by omega : ¬ k + m ≤ k), Nat.add_sub_cancel_left]
+  simp only [ghostSplicePath, ite_eq_right (by omega : ¬ k + m ≤ k), Nat.add_sub_cancel_left]
 
 /-- An interior-settled particle's spliced first hit is its site's ghost first hit. -/
 theorem ghostSpliceTraj_firstHit_interior (B : Base) (h : ℤ) (T : ℕ)
@@ -268,7 +267,7 @@ theorem ghostSpliceTraj_firstHit_interior (B : Base) (h : ℤ) (T : ℕ)
   have hk := ghostSpliceIndex_spec B h ω j hfin
   have hspec := (exitTime'_eq_coe_iff B _ (ω j) _).mp hk
   have hsite : ω j (ghostSpliceIndex B h ω j) = stoppedSettleSite B h ω j := rfl
-  rw [ghostSpliceTraj, if_pos hj, dif_pos hz]
+  rw [ghostSpliceTraj, ite_eq_left hj, dite_eq_left hz]
   apply ghostSplicePath_firstHit B h
   · intro n hn
     rcases lt_or_eq_of_le hn with hlt | rfl
@@ -431,18 +430,18 @@ theorem ghostSpliceTraj_succ (B : Base) (h : ℤ) (T : ℕ) (ω : TrajSeq B) (U 
       ghostSpliceTraj B h (T + 1) ω U j = ghostSpliceTraj B h T ω U j := by
     unfold ghostSpliceTraj
     by_cases hjT : j < T
-    · rw [if_pos (by omega : j < T + 1), if_pos hjT]
-    · rw [if_neg (by omega : ¬ j < T + 1), if_neg hjT]
+    · rw [ite_eq_left (by omega : j < T + 1), ite_eq_left hjT]
+    · rw [ite_eq_right (by omega : ¬ j < T + 1), ite_eq_right hjT]
   funext j
   by_cases hj : j = T
   · subst j
     by_cases hz : stoppedSettleSite B h ω T ∈ outerInterior B h
-    · rw [dif_pos hz, Function.update_self]
+    · rw [dite_eq_left hz, Function.update_self]
       unfold ghostSpliceTraj
-      rw [if_pos (Nat.lt_succ_self T), dif_pos hz]
-    · rw [dif_neg hz]
+      rw [ite_eq_left (Nat.lt_succ_self T), dite_eq_left hz]
+    · rw [dite_eq_right hz]
       unfold ghostSpliceTraj
-      rw [if_pos (Nat.lt_succ_self T), dif_neg hz, if_neg (lt_irrefl T)]
+      rw [ite_eq_left (Nat.lt_succ_self T), dite_eq_right hz, ite_eq_right (lt_irrefl T)]
   · split_ifs with hz
     · rw [Function.update_of_ne hj]
       exact hne j hj
@@ -600,7 +599,7 @@ private theorem ghostSwapIter_splice_invariant (B : Base) (h : ℤ)
   | zero =>
     constructor
     · funext j
-      simp only [ghostSwapIter, id_eq, ghostSpliceTraj, not_lt_zero, if_false]
+      simp only [ghostSwapIter, id_eq, ghostSpliceTraj, not_lt_zero, ite_false]
     · intro z _
       rfl
   | succ T ih =>
@@ -609,7 +608,7 @@ private theorem ghostSwapIter_splice_invariant (B : Base) (h : ℤ)
     have hpath : q.1 T = ω T := by
       rw [hq]
       unfold ghostSpliceTraj
-      rw [if_neg (lt_irrefl T)]
+      rw [ite_eq_right (lt_irrefl T)]
     have hc : stoppedCluster B h q.1 T = stoppedCluster B h ω T := by
       rw [hq]
       exact stoppedCluster_ghostSpliceTraj B h T ω U hfin T

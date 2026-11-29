@@ -71,7 +71,7 @@ theorem sum_sq_eigen_le_card (B : Base) (S : SpectralData B) (K : â„•) (hK : K â
       intro j hj
       rw [Finset.sum_eq_single_of_mem j hj
         (fun k _ hkj => by simp [Ne.symm hkj])]
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       ring
     simp only [expand]
     rw [Finset.sum_comm, Finset.mul_sum]

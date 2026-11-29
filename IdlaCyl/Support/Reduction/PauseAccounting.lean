@@ -20,7 +20,7 @@ theorem freezeCoupon_mass (B : Base) (s : ResumeState B) (z : Site B) :
     omega
   · have hz0 : z ∉ R B 0 := fun h => hz (Or.inl h)
     have hzF : z ∉ s.1.val := fun h => hz (Or.inr h)
-    simp only [resumeInsert, dif_neg hz0, Finset.card_insert_of_notMem hzF]
+    simp only [resumeInsert, dite_eq_right hz0, Finset.card_insert_of_notMem hzF]
     omega
 
 /-- Exactly M particles have been added at the end of a batch, on every input path. -/

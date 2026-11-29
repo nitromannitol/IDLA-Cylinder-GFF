@@ -83,7 +83,7 @@ theorem measurable_resumeStep_output (B : Base) (F : ResumeFinite B) :
 
 instance resumeStep_isProbability (B : Base) (p : Site B) (F : ResumeFinite B) :
     IsProbabilityMeasure (resumeStep B p F) :=
-  Measure.isProbabilityMeasure_map (measurable_resumeStep_output B F).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (measurable_resumeStep_output B F).aemeasurable).2 inferInstance
 
 /-- Push a measurable map through a measurable bind. -/
 theorem resume_map_bind {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β]

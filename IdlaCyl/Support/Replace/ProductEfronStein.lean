@@ -37,7 +37,7 @@ instance law_isProbability (μ : ℕ → Measure α) [∀ i, IsProbabilityMeasur
   induction n generalizing μ with
   | zero => exact inferInstanceAs (IsProbabilityMeasure (Measure.dirac PUnit.unit))
   | succ n ih =>
-    letI := ih (fun i => μ (i + 1))
+    let := ih (fun i => μ (i + 1))
     exact inferInstanceAs (IsProbabilityMeasure ((μ 0).prod (law (fun i => μ (i + 1)) n)))
 
 /-- The sum of the mean squared changes under independent resampling of each

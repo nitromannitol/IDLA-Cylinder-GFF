@@ -101,8 +101,8 @@ theorem untopA_natCast (n : ℕ) : (WithTop.untopA ((n : ℕ) : ℕ∞)) = n := 
 This is the only bridge needed between `stoppedValue`'s junk-tolerant reader and
 the `toNat` form in which truncation arguments are phrased. -/
 theorem untopA_eq_toNat {t : ℕ∞} (h : t ≠ ⊤) : WithTop.untopA t = t.toNat := by
-  obtain ⟨n, rfl⟩ : ∃ n : ℕ, t = ((n : ℕ) : ℕ∞) := ⟨t.toNat, (ENat.coe_toNat h).symm⟩
-  rw [ENat.toNat_coe]
+  obtain ⟨n, rfl⟩ : ∃ n : ℕ, t = ((n : ℕ) : ℕ∞) := ⟨t.toNat, (ENat.natCast_toNat h).symm⟩
+  rw [ENat.toNat_natCast]
   exact untopA_natCast n
 
 /-- The `n = 0` case of `hittingAfter`, in the form used throughout: the hitting
@@ -114,12 +114,12 @@ theorem hittingAfter_zero_eq_coe_iff {Ω β : Type*} {u : ℕ → Ω → β} {s 
   · intro h
     refine ⟨?_, fun j hj => ?_⟩
     · have hne : MeasureTheory.hittingAfter u s 0 ω ≠ ⊤ := by
-        rw [h]; exact ENat.coe_ne_top n
+        rw [h]; exact ENat.natCast_ne_top n
       have hmem := MeasureTheory.hittingAfter_mem_set_of_ne_top hne
       rwa [h, untopA_natCast] at hmem
     · refine MeasureTheory.notMem_of_lt_hittingAfter ?_ (Nat.zero_le j)
       rw [h]
-      exact ENat.coe_lt_coe.mpr hj
+      exact ENat.natCast_lt_natCast.mpr hj
   · rintro ⟨h1, h2⟩
     refine le_antisymm (MeasureTheory.hittingAfter_le_of_mem (Nat.zero_le n) h1) ?_
     by_contra hlt
@@ -147,7 +147,7 @@ theorem pathWeight_succ (B : Base) (b : ℕ) (f : ℕ → Site B) :
 theorem pathCyl_succ (B : Base) (b : ℕ) (f : ℕ → Site B) :
     pathCyl B (b + 1) f = pathCyl B b f ∩ {X : ℕ → Site B | X (b + 1) = f (b + 1)} := by
   ext X
-  simp only [pathCyl, Set.mem_inter_iff, Set.mem_setOf_eq]
+  simp only [pathCyl, Set.mem_inter_iff, Set.mem_ofPred_eq]
   constructor
   · intro h
     exact ⟨fun i hi => h i (hi.trans (Nat.le_succ b)), h (b + 1) le_rfl⟩
@@ -161,7 +161,7 @@ theorem measurableSet_pathCyl (B : Base) (b : ℕ) (f : ℕ → Site B) :
   have hs : pathCyl B b f
       = ⋂ i ∈ Set.Iic b, ((fun X : ℕ → Site B => X i) ⁻¹' {f i}) := by
     ext X
-    simp only [pathCyl, Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage,
+    simp only [pathCyl, Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage,
       Set.mem_singleton_iff, Set.mem_Iic]
   rw [hs]
   exact MeasurableSet.biInter (Set.to_countable _) fun i _ =>
@@ -174,7 +174,7 @@ def prefixSet (B : Base) (b : ℕ) (f : ℕ → Site B) : Set (Π _ : Finset.Iic
 theorem prefixSet_eq_singleton (B : Base) (b : ℕ) (f : ℕ → Site B) :
     prefixSet B b f = ({Preorder.frestrictLe b f} : Set (Π _ : Finset.Iic b, Site B)) := by
   ext z
-  simp only [prefixSet, Set.mem_setOf_eq, Set.mem_singleton_iff, funext_iff,
+  simp only [prefixSet, Set.mem_ofPred_eq, Set.mem_singleton_iff, funext_iff,
     Preorder.frestrictLe_apply]
 
 theorem measurableSet_prefixSet (B : Base) (b : ℕ) (f : ℕ → Site B) :
@@ -185,7 +185,7 @@ theorem measurableSet_prefixSet (B : Base) (b : ℕ) (f : ℕ → Site B) :
 theorem preimage_frestrictLe_prefixSet (B : Base) (b : ℕ) (f : ℕ → Site B) :
     (Preorder.frestrictLe b) ⁻¹' (prefixSet B b f) = pathCyl B b f := by
   ext X
-  simp only [Set.mem_preimage, prefixSet, Set.mem_setOf_eq, pathCyl,
+  simp only [Set.mem_preimage, prefixSet, Set.mem_ofPred_eq, pathCyl,
     Preorder.frestrictLe_apply]
   exact ⟨fun h i hi => h ⟨i, Finset.mem_Iic.mpr hi⟩,
          fun h i => h (i : ℕ) (Finset.mem_Iic.mp i.2)⟩
@@ -283,7 +283,7 @@ theorem walkPathLaw_pathCyl (B : Base) (p : Site B) (b : ℕ) (f : ℕ → Site 
   | zero =>
     have hset : pathCyl B 0 f = (fun X : ℕ → Site B => X 0) ⁻¹' {f 0} := by
       ext X
-      simp only [pathCyl, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff]
+      simp only [pathCyl, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff]
       exact ⟨fun h => h 0 le_rfl, fun h i hi => by rw [Nat.le_zero.mp hi]; exact h⟩
     rw [hset, ← Measure.map_apply (measurable_pi_apply 0) (measurableSet_singleton (f 0)),
       walkPathLaw_map_zero, Measure.dirac_apply' _ (measurableSet_singleton (f 0))]
@@ -294,15 +294,15 @@ theorem walkPathLaw_pathCyl (B : Base) (p : Site B) (b : ℕ) (f : ℕ → Site 
     · rw [Set.indicator_of_notMem (by simpa [eq_comm] using h)]
       simp [h]
   | succ b ih =>
-    haveI : IsProbabilityMeasure ((walkPathLaw B p).map (Preorder.frestrictLe b)) :=
-      Measure.isProbabilityMeasure_map (Preorder.measurable_frestrictLe b).aemeasurable
+    have : IsProbabilityMeasure ((walkPathLaw B p).map (Preorder.frestrictLe b)) :=
+      (Measure.isProbabilityMeasure_map_iff (Preorder.measurable_frestrictLe b).aemeasurable).2 inferInstance
     have hmeas : Measurable (fun X : ℕ → Site B => (Preorder.frestrictLe b X, X (b + 1))) :=
       (Preorder.measurable_frestrictLe b).prodMk (measurable_pi_apply (b + 1))
     have hpre : (fun X : ℕ → Site B => (Preorder.frestrictLe b X, X (b + 1))) ⁻¹'
         (prefixSet B b f ×ˢ ({f (b + 1)} : Set (Site B))) = pathCyl B (b + 1) f := by
       ext X
       simp only [Set.mem_preimage, Set.mem_prod, Set.mem_singleton_iff, prefixSet,
-        Set.mem_setOf_eq, pathCyl, Preorder.frestrictLe_apply]
+        Set.mem_ofPred_eq, pathCyl, Preorder.frestrictLe_apply]
       constructor
       · rintro ⟨h1, h2⟩ i hi
         rcases Nat.eq_or_lt_of_le hi with h | h
@@ -347,7 +347,7 @@ theorem measure_ext_of_pathCyl (B : Base) {μ ν : Measure (ℕ → Site B)}
     refine Measure.ext_of_singleton fun z => ?_
     have hz : prefixSet B n (ofPrefix B n z) = {z} := by
       ext w
-      simp only [prefixSet, Set.mem_setOf_eq, Set.mem_singleton_iff, funext_iff,
+      simp only [prefixSet, Set.mem_ofPred_eq, Set.mem_singleton_iff, funext_iff,
         ofPrefix_apply_coe]
     rw [Measure.map_apply (Preorder.measurable_frestrictLe n) (measurableSet_singleton z),
       Measure.map_apply (Preorder.measurable_frestrictLe n) (measurableSet_singleton z),
@@ -377,7 +377,7 @@ theorem measure_ext_of_pathCyl (B : Base) {μ ν : Measure (ℕ → Site B)}
 def pathShift (B : Base) (X : ℕ → Site B) : ℕ → Site B := fun n => X (n + 1)
 
 theorem measurable_pathShift (B : Base) : Measurable (pathShift B) :=
-  measurable_pi_lambda _ fun n => measurable_pi_apply (n + 1)
+  Measurable.of_eval fun n => measurable_pi_apply (n + 1)
 
 /-- Prepending a site to a prefix. -/
 def consPath (B : Base) (q : Site B) (f : ℕ → Site B) : ℕ → Site B
@@ -392,7 +392,7 @@ def consPath (B : Base) (q : Site B) (f : ℕ → Site B) : ℕ → Site B
 
 theorem isProbabilityMeasure_bind_walkPathLaw (B : Base) (p : Site B) :
     IsProbabilityMeasure ((cylMeasure B p).bind (walkPathLaw B)) := by
-  haveI := cylMeasure_isProbability B p
+  have := cylMeasure_isProbability B p
   constructor
   rw [Measure.bind_apply MeasurableSet.univ (measurable_of_countable _).aemeasurable]
   simp
@@ -406,14 +406,14 @@ theorem bind_walkPathLaw_apply (B : Base) (p : Site B) {A : Set (ℕ → Site B)
 /-- **The one-step Markov property of the cylinder walk.** -/
 theorem walkPathLaw_map_pathShift (B : Base) (p : Site B) :
     (walkPathLaw B p).map (pathShift B) = (cylMeasure B p).bind (walkPathLaw B) := by
-  haveI : IsProbabilityMeasure ((walkPathLaw B p).map (pathShift B)) :=
-    Measure.isProbabilityMeasure_map (measurable_pathShift B).aemeasurable
-  haveI := isProbabilityMeasure_bind_walkPathLaw B p
+  have : IsProbabilityMeasure ((walkPathLaw B p).map (pathShift B)) :=
+    (Measure.isProbabilityMeasure_map_iff (measurable_pathShift B).aemeasurable).2 inferInstance
+  have := isProbabilityMeasure_bind_walkPathLaw B p
   refine measure_ext_of_pathCyl B (fun b f => ?_)
   have hpre : (pathShift B) ⁻¹' (pathCyl B b f)
       = ⋃ q : Site B, pathCyl B (b + 1) (consPath B q f) := by
     ext X
-    simp only [Set.mem_preimage, pathCyl, Set.mem_setOf_eq, Set.mem_iUnion, pathShift]
+    simp only [Set.mem_preimage, pathCyl, Set.mem_ofPred_eq, Set.mem_iUnion, pathShift]
     constructor
     · intro h
       refine ⟨X 0, fun i hi => ?_⟩
@@ -439,9 +439,9 @@ theorem walkPathLaw_map_pathShift (B : Base) (p : Site B) :
     measure_iUnion hdisj (fun q => measurableSet_pathCyl B (b + 1) (consPath B q f))]
   rw [bind_walkPathLaw_apply B p (measurableSet_pathCyl B b f)]
   simp only [walkPathLaw_pathCyl, consPath_zero, hw]
-  rw [tsum_eq_single p (fun q hq => by rw [if_neg hq, zero_mul]),
-    tsum_eq_single (f 0) (fun q hq => by rw [if_neg (Ne.symm hq), zero_mul, mul_zero])]
-  rw [if_pos rfl, if_pos rfl]
+  rw [tsum_eq_single p (fun q hq => by simp only [hq, ↓reduceIte, zero_mul]),
+    tsum_eq_single (f 0) (fun q hq => by simp only [Ne.symm hq, ↓reduceIte, zero_mul, mul_zero])]
+  simp only [eq_self, ↓reduceIte]
   ring
 
 /-! ### Equivariance -/
@@ -452,15 +452,15 @@ theorem walkPathLaw_map_siteEquiv (B : Base) (e : Site B ≃ Site B)
     (walkPathLaw B p).map (fun X : ℕ → Site B => fun n => e (X n))
       = walkPathLaw B (e p) := by
   have hmeas : Measurable (fun (X : ℕ → Site B) (n : ℕ) => e (X n)) :=
-    measurable_pi_lambda _ fun n => (measurable_of_countable e).comp (measurable_pi_apply n)
-  haveI : IsProbabilityMeasure
+    Measurable.of_eval fun n => (measurable_of_countable e).comp (measurable_pi_apply n)
+  have : IsProbabilityMeasure
       ((walkPathLaw B p).map (fun X : ℕ → Site B => fun n => e (X n))) :=
-    Measure.isProbabilityMeasure_map hmeas.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hmeas.aemeasurable).2 inferInstance
   refine measure_ext_of_pathCyl B (fun b f => ?_)
   have hpre : (fun (X : ℕ → Site B) (n : ℕ) => e (X n)) ⁻¹' (pathCyl B b f)
       = pathCyl B b (fun i => e.symm (f i)) := by
     ext X
-    simp only [Set.mem_preimage, pathCyl, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, pathCyl, Set.mem_ofPred_eq]
     refine forall_congr' fun i => forall_congr' fun _ => ?_
     constructor
     · intro h; rw [← h, Equiv.symm_apply_apply]
@@ -469,9 +469,9 @@ theorem walkPathLaw_map_siteEquiv (B : Base) (e : Site B ≃ Site B)
     walkPathLaw_pathCyl, walkPathLaw_pathCyl]
   congr 1
   · by_cases h : f 0 = e p
-    · rw [if_pos h, if_pos (show e.symm (f 0) = p by rw [h, Equiv.symm_apply_apply])]
-    · rw [if_neg h]
-      refine if_neg ?_
+    · rw [ite_eq_left h, ite_eq_left (show e.symm (f 0) = p by rw [h, Equiv.symm_apply_apply])]
+    · rw [ite_eq_right h]
+      refine ite_eq_right ?_
       intro hc
       exact h (by rw [← hc, Equiv.apply_symm_apply])
   · simp only [pathWeight]
@@ -521,11 +521,11 @@ theorem P_horIso (B : Base) (σ : B.graph ≃g B.graph) (x x' : B.V) :
     · intro h; rw [h]
   unfold Base.P
   by_cases h : B.graph.Adj x x'
-  · rw [if_pos (hadj.mpr h), if_pos h]
-  · rw [if_neg (fun hc => h (hadj.mp hc)), if_neg h]
+  · rw [ite_eq_left (hadj.mpr h), ite_eq_left h]
+  · rw [ite_eq_right (fun hc => h (hadj.mp hc)), ite_eq_right h]
     by_cases h2 : x = x'
-    · rw [if_pos (heq.mpr h2), if_pos h2]
-    · rw [if_neg (fun hc => h2 (heq.mp hc)), if_neg h2]
+    · rw [ite_eq_left (heq.mpr h2), ite_eq_left h2]
+    · rw [ite_eq_right (fun hc => h2 (heq.mp hc)), ite_eq_right h2]
 
 theorem cylKernel_horIso (B : Base) (σ : B.graph ≃g B.graph) (u v : Site B) :
     cylKernel B (horIso B σ u) (horIso B σ v) = cylKernel B u v := by
@@ -686,7 +686,7 @@ theorem firstHitSite_shift (B : Base) (k : ℤ) (X : ℕ → Site B)
     (h0 : (X 0).2 ≠ k) (hfin : hitLevel B k X ≠ ⊤) :
     firstHitSite B k X = firstHitSite B k (pathShift B X) := by
   have hcoe : hitLevel B k X = (((hitLevel B k X).toNat : ℕ) : ℕ∞) :=
-    (ENat.coe_toNat hfin).symm
+    (ENat.natCast_toNat hfin).symm
   set n := (hitLevel B k X).toNat with hn
   have hspec := (hitLevel_eq_coe_iff B k X n).mp hcoe
   have hn0 : n ≠ 0 := by
@@ -716,7 +716,7 @@ theorem measurableSet_hitLevel_eq (B : Base) (k : ℤ) (t : ℕ∞) :
     have hset : {X : ℕ → Site B | hitLevel B k X = ⊤}
         = ⋂ n : ℕ, ((fun X : ℕ → Site B => (X n).2) ⁻¹' ({k}ᶜ)) := by
       ext X
-      simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_compl_iff,
+      simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_compl_iff,
         Set.mem_singleton_iff, hitLevel_eq_top_iff]
     rw [hset]
     exact MeasurableSet.iInter fun n =>
@@ -726,7 +726,7 @@ theorem measurableSet_hitLevel_eq (B : Base) (k : ℤ) (t : ℕ∞) :
         = ((fun X : ℕ → Site B => (X n).2) ⁻¹' {k})
           ∩ ⋂ j ∈ Set.Iio n, ((fun X : ℕ → Site B => (X j).2) ⁻¹' ({k}ᶜ)) := by
       ext X
-      simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage,
+      simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage,
         Set.mem_compl_iff, Set.mem_singleton_iff, Set.mem_Iio, hitLevel_eq_coe_iff]
     rw [hset]
     exact (((measurable_pi_apply n).snd) (measurableSet_singleton k)).inter
@@ -740,7 +740,7 @@ theorem measurable_firstHitSite (B : Base) (k : ℤ) : Measurable (firstHitSite 
           ∩ (fun X : ℕ → Site B => X (WithTop.untopA t)) ⁻¹' {q}) := by
     ext X
     simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iUnion, Set.mem_inter_iff,
-      Set.mem_setOf_eq]
+      Set.mem_ofPred_eq]
     constructor
     · intro hX; exact ⟨hitLevel B k X, rfl, hX⟩
     · rintro ⟨t, ht, hq⟩
@@ -769,13 +769,13 @@ theorem ae_exists_ver_eq (hrec : External.LazyRwRecurrent) (B : Base) (p : Site 
       rw [walkPathLaw_map_siteEquiv B (verNeg B) (cylKernel_verNeg B) (verNeg B p),
         verNeg_verNeg]
     have hE : Measurable (fun (X : ℕ → Site B) (n : ℕ) => verNeg B (X n)) :=
-      measurable_pi_lambda _ fun n =>
+      Measurable.of_eval fun n =>
         (measurable_of_countable (verNeg B)).comp (measurable_pi_apply n)
     have hmeasSet : MeasurableSet {Y : ℕ → Site B | ∃ n, (Y n).2 = k} := by
       have hs : {Y : ℕ → Site B | ∃ n, (Y n).2 = k}
           = ⋃ n : ℕ, ((fun Y : ℕ → Site B => (Y n).2) ⁻¹' {k}) := by
         ext Y
-        simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_preimage, Set.mem_singleton_iff]
+        simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_preimage, Set.mem_singleton_iff]
       rw [hs]
       exact MeasurableSet.iUnion fun n =>
         ((measurable_pi_apply n).snd) (measurableSet_singleton k)
@@ -799,7 +799,7 @@ theorem walkPathLaw_hitLevel_top_null (hrec : External.LazyRwRecurrent) (B : Bas
   have hex := ae_exists_ver_eq hrec B p k
   rw [MeasureTheory.ae_iff] at hex
   refine measure_mono_null (fun X hX => ?_) hex
-  rw [Set.mem_setOf_eq, hitLevel_eq_top_iff] at hX
+  rw [Set.mem_ofPred_eq, hitLevel_eq_top_iff] at hX
   rintro ⟨n, hn⟩
   exact hX n hn
 
@@ -841,7 +841,7 @@ noncomputable def hitProb (B : Base) (ζ : Site B) (p : Site B) : ℝ :=
   else ((walkPathLaw B p) {X | firstHitSite B ζ.2 X = ζ}).toReal
 
 theorem hitProb_eq_toReal (B : Base) (ζ p : Site B) (h : ¬ ζ.2 < p.2) :
-    hitProb B ζ p = (hitProbE B ζ p).toReal := if_neg h
+    hitProb B ζ p = (hitProbE B ζ p).toReal := ite_eq_right h
 
 theorem hitProb_nonneg (B : Base) (ζ p : Site B) : 0 ≤ hitProb B ζ p := by
   unfold hitProb
@@ -865,7 +865,7 @@ theorem hitProb_sq_le (B : Base) (ζ p : Site B) : hitProb B ζ p ^ 2 ≤ hitPro
     _ ≤ hitProb B ζ p := h
 
 theorem hitProb_above (B : Base) (ζ p : Site B) (h : ζ.2 < p.2) : hitProb B ζ p = 0 :=
-  if_pos h
+  ite_eq_left h
 
 /-- `H_ζ(x,h) = 1(x = z)` on the stopping layer (`tex:1231`). -/
 theorem hitProb_at_layer (B : Base) (ζ : Site B) (x : B.V) :
@@ -886,22 +886,22 @@ theorem hitProb_at_layer (B : Base) (ζ : Site B) (x : B.V) :
           ({X : ℕ → Site B | firstHitSite B ζ.2 X = ζ}ᶜ) = 0 := by
         refine measure_mono_null (fun X hX => ?_) (walkPathLaw_ae_zero B ((x, ζ.2) : Site B))
         intro h0
-        exact hX (by simpa [Set.mem_setOf_eq] using (hfh X h0).trans hzeta)
+        exact hX (by simpa [Set.mem_ofPred_eq] using (hfh X h0).trans hzeta)
       have hadd := measure_add_measure_compl
         (μ := walkPathLaw B ((x, ζ.2) : Site B)) (measurableSet_firstHit B ζ)
       rw [hc, add_zero, measure_univ] at hadd
       exact hadd
-    rw [hone, if_pos hx]
+    rw [hone, ite_eq_left hx]
     simp
   · have hzero : hitProbE B ζ ((x, ζ.2) : Site B) = 0 := by
       refine measure_mono_null (fun X hX => ?_) (walkPathLaw_ae_zero B ((x, ζ.2) : Site B))
       intro h0
       apply hx
       have hv := hfh X h0
-      rw [Set.mem_setOf_eq] at hX
+      rw [Set.mem_ofPred_eq] at hX
       rw [hv] at hX
       exact congrArg Prod.fst hX
-    rw [hzero, if_neg hx]
+    rw [hzero, ite_eq_right hx]
     simp
 
 /-! ### Harmonicity -/
@@ -997,7 +997,7 @@ theorem hitProb_harmonic (B : Base) (ζ : Site B) (p : Site B) (hp : p.2 < ζ.2)
         = if p.1 = x then (1/4 : ℝ) * g x else 0 := by
       intro x; split_ifs <;> ring
     rw [Finset.sum_congr rfl (fun x _ => hrw x),
-      Finset.sum_ite_eq Finset.univ p.1 (fun x => (1/4 : ℝ) * g x), if_pos (Finset.mem_univ _)]
+      Finset.sum_ite_eq Finset.univ p.1 (fun x => (1/4 : ℝ) * g x), ite_eq_left (Finset.mem_univ _)]
   have hmid2 : ∑ x : B.V, (1/2 : ℝ) * B.P p.1 x * hitProb B ζ (x, p.2)
       = (1/2 : ℝ) * ∑ x : B.V, B.P p.1 x * hitProb B ζ (x, p.2) := by
     rw [Finset.mul_sum]
@@ -1021,11 +1021,11 @@ theorem layerLawAt_singleton (B : Base) (k : ℤ) (q : Site B) :
   simp only [Measure.smul_apply, smul_eq_mul, hdir]
   by_cases hq : q.2 = k
   · rw [tsum_eq_single q.1 (fun x hx => by
-      rw [if_neg (fun hc => hx (congrArg Prod.fst hc)), mul_zero])]
-    rw [if_pos (by rw [← hq]), mul_one, if_pos hq]
-  · rw [if_neg hq]
+      rw [ite_eq_right (fun hc => hx (congrArg Prod.fst hc)), mul_zero])]
+    rw [ite_eq_left (by rw [← hq]), mul_one, ite_eq_left hq]
+  · rw [ite_eq_right hq]
     refine ENNReal.tsum_eq_zero.mpr fun x => ?_
-    rw [if_neg (fun hc => hq (by rw [← hc])), mul_zero]
+    rw [ite_eq_right (fun hc => hq (by rw [← hc])), mul_zero]
 
 theorem map_firstHitSite_singleton (B : Base) (j k : ℤ) (q : Site B) :
     ((walkLawUniformAt B j).map (firstHitSite B k)) {q}
@@ -1047,8 +1047,8 @@ level's layer. -/
 theorem unif_first_hit (B : Base) (j k : ℤ) (hrec : External.LazyRwRecurrent) :
     (walkLawUniformAt B j).map (firstHitSite B k) = layerLawAt B k := by
   classical
-  haveI : IsProbabilityMeasure ((walkLawUniformAt B j).map (firstHitSite B k)) :=
-    Measure.isProbabilityMeasure_map (measurable_firstHitSite B k).aemeasurable
+  have : IsProbabilityMeasure ((walkLawUniformAt B j).map (firstHitSite B k)) :=
+    (Measure.isProbabilityMeasure_map_iff (measurable_firstHitSite B k).aemeasurable).2 inferInstance
   -- singletons off the layer are null
   have hoff : ∀ (r : Site B) (q : Site B), q.2 ≠ k →
       walkPathLaw B r (firstHitSite B k ⁻¹' {q}) = 0 := by
@@ -1070,7 +1070,7 @@ theorem unif_first_hit (B : Base) (j k : ℤ) (hrec : External.LazyRwRecurrent) 
         = walkPathLaw B r (firstHitSite B k ⁻¹' {q}) := by
     intro σ r q
     have hE : Measurable (fun (X : ℕ → Site B) (n : ℕ) => horIso B σ (X n)) :=
-      measurable_pi_lambda _ fun n =>
+      Measurable.of_eval fun n =>
         (measurable_of_countable (horIso B σ)).comp (measurable_pi_apply n)
     have hpre : (fun (X : ℕ → Site B) (n : ℕ) => horIso B σ (X n)) ⁻¹'
         (firstHitSite B k ⁻¹' {horIso B σ q}) = firstHitSite B k ⁻¹' {q} := by
@@ -1124,8 +1124,8 @@ theorem unif_first_hit (B : Base) (j k : ℤ) (hrec : External.LazyRwRecurrent) 
   rw [layerLawAt_singleton]
   by_cases hq : q.2 = k
   · have hqe : q = ((q.1, k) : Site B) := by rw [← hq]
-    rw [if_pos hq, hqe, hconst q.1 x₀, hc]
-  · rw [if_neg hq, hzero q hq]
+    rw [ite_eq_left hq, hqe, hconst q.1 x₀, hc]
+  · rw [ite_eq_right hq, hzero q hq]
 
 /-- The layer form actually consumed, three times over (`tex:608`, `tex:1204`,
 `tex:1230`, `tex:1297`): `∑_{x ∈ V_N} H_ζ(x,y) = 1` for every `y ≤ ζ.2`. -/
@@ -1137,7 +1137,7 @@ theorem hitProb_layer_sum (B : Base) (ζ : Site B) (y : ℤ) (hy : y ≤ ζ.2)
   have hU := unif_first_hit B y ζ.2 hrec
   have hlay : layerLawAt B ζ.2 {ζ} = ((B.card : ℝ≥0∞))⁻¹ := by
     rw [layerLawAt_singleton]
-    exact if_pos rfl
+    exact ite_eq_left rfl
   have h1 : ∑' x : B.V, ((B.card : ℝ≥0∞))⁻¹ * hitProbE B ζ ((x, y) : Site B)
       = ((B.card : ℝ≥0∞))⁻¹ := by
     have hms := map_firstHitSite_singleton B y ζ.2 ζ
@@ -1258,14 +1258,14 @@ theorem exitIdx_spec (B : Base) (S : Set (Site B)) :
         | zero => exact absurd h0 hjS
         | succ i => exact ⟨i, Nat.succ_le_succ_iff.mp hj, hjS⟩
       have hi := ih (pathShift B X) hshift
-      rw [exitIdx_succ, if_pos h0]
+      rw [exitIdx_succ, ite_eq_left h0]
       rw [exitTime'_eq_coe_iff] at hi ⊢
       refine ⟨hi.1, ?_⟩
       intro j hj
       cases j with
       | zero => exact h0
       | succ i => exact hi.2 i (Nat.succ_lt_succ_iff.mp hj)
-    · rw [exitIdx_succ, if_neg h0, exitTime'_eq_coe_iff]
+    · rw [exitIdx_succ, ite_eq_right h0, exitTime'_eq_coe_iff]
       exact ⟨h0, fun i hi => absurd hi (Nat.not_lt_zero i)⟩
 
 /-- The truncated optional-stopping identity: an induction on the truncation
@@ -1293,7 +1293,7 @@ theorem hitProbE_exitIdx (B : Base) (ζ : Site B) (S : Set (Site B))
           hitProbE B ζ (X (exitIdx B S (m + 1) X))
             = hitProbE B ζ ((pathShift B X) (exitIdx B S m (pathShift B X))) := by
         filter_upwards [walkPathLaw_ae_start B q] with X hX
-        rw [exitIdx_succ, if_pos (by rw [hX]; exact hq)]
+        rw [exitIdx_succ, ite_eq_left (by rw [hX]; exact hq)]
         rfl
       have hGmeas : Measurable
           (fun Y : ℕ → Site B => hitProbE B ζ (Y (exitIdx B S m Y))) :=
@@ -1307,7 +1307,7 @@ theorem hitProbE_exitIdx (B : Base) (ζ : Site B) (S : Set (Site B))
     · have hcongr : ∀ᵐ X ∂(walkPathLaw B q),
           hitProbE B ζ (X (exitIdx B S (m + 1) X)) = hitProbE B ζ q := by
         filter_upwards [walkPathLaw_ae_start B q] with X hX
-        rw [exitIdx_succ, if_neg (by rw [hX]; exact hq), hX]
+        rw [exitIdx_succ, ite_eq_right (by rw [hX]; exact hq), hX]
       rw [lintegral_congr_ae hcongr, lintegral_const, measure_univ, mul_one]
 
 /-- Bounded optional stopping for `H_ζ` (`tex:1200-1203`).  `S ⊆ R_{ζ.2-1}` is
@@ -1346,7 +1346,7 @@ theorem hitProb_exit_mean (B : Base) (ζ : Site B) (S : Set (Site B))
     filter_upwards [hτfin p, walkPathLaw_ae_start B p, walkPathLaw_ae_steps B p]
       with X hfin hstart hsteps
     have hcoe : exitTime' B S X = (((exitTime' B S X).toNat : ℕ) : ℕ∞) :=
-      (ENat.coe_toNat hfin).symm
+      (ENat.natCast_toNat hfin).symm
     set n := (exitTime' B S X).toNat with hn
     have hspec := (exitTime'_eq_coe_iff B S X n).mp hcoe
     have hsite : exitSite' B S X = X n := by
@@ -1371,7 +1371,7 @@ theorem hitProb_exit_mean (B : Base) (ζ : Site B) (S : Set (Site B))
     refine tendsto_atTop_of_eventually_const
       (i₀ := (exitTime' B S X).toNat) (fun m hm => ?_)
     have hcoe : exitTime' B S X = (((exitTime' B S X).toNat : ℕ) : ℕ∞) :=
-      (ENat.coe_toNat hfin).symm
+      (ENat.natCast_toNat hfin).symm
     have hout : X ((exitTime' B S X).toNat) ∉ S :=
       ((exitTime'_eq_coe_iff B S X ((exitTime' B S X).toNat)).mp hcoe).1
     have hex : ∃ j ≤ m, X j ∉ S := ⟨(exitTime' B S X).toNat, hm, hout⟩

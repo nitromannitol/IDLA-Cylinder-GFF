@@ -66,7 +66,7 @@ theorem tail_of_square_bound (μ : FiniteLaw S) (D : S → ℝ) (b C : ℝ)
         apply μ.expect_mono
         intro x
         by_cases h : b ≤ |D x|
-        · simp only [h, if_true, mul_one]
+        · simp only [h, ite_true, mul_one]
           nlinarith [sq_abs (D x)]
         · simp [h, sq_nonneg]
   apply (le_div_iff₀ (sq_pos_of_pos hb)).mpr

@@ -46,7 +46,7 @@ theorem measurable_settleSite (B : Base) (t : ℕ) :
               {ω : TrajSeq B | exitSite' B (R B 0 ∪ Set.range s) (ω t) = q}) := by
       ext ω
       simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iUnion, Set.mem_inter_iff,
-        Set.mem_setOf_eq]
+        Set.mem_ofPred_eq]
       constructor
       · intro hq
         refine ⟨fun j => settleSite B ω j, fun j => rfl, ?_⟩
@@ -63,7 +63,7 @@ theorem measurable_settleSite (B : Base) (t : ℕ) :
     · have h1 : {ω : TrajSeq B | ∀ j : Fin t, settleSite B ω j = s j}
           = ⋂ j : Fin t, (fun ω : TrajSeq B => settleSite B ω j) ⁻¹' {s j} := by
         ext ω
-        simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff]
+        simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff]
       rw [h1]
       exact MeasurableSet.iInter fun j => ih j j.2 (measurableSet_singleton (s j))
     · exact ((measurable_exitSite' B (R B 0 ∪ Set.range s)).comp (measurable_pi_apply t))
@@ -76,7 +76,7 @@ theorem measurableSet_mem_clusterTraj (B : Base) (t : ℕ) (p : Site B) :
       = {ω : TrajSeq B | p ∈ R B 0} ∪
         ⋃ j ∈ Finset.range t, (fun ω : TrajSeq B => settleSite B ω j) ⁻¹' {p} := by
     ext ω
-    simp only [clusterTraj_eq_union, Set.mem_setOf_eq, Set.mem_union, Finset.coe_image,
+    simp only [clusterTraj_eq_union, Set.mem_ofPred_eq, Set.mem_union, Finset.coe_image,
       Finset.coe_range, Set.mem_image, Set.mem_Iio, Set.mem_iUnion, Set.mem_preimage,
       Set.mem_singleton_iff, Finset.mem_range, exists_prop]
   rw [hset]

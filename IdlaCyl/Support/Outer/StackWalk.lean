@@ -187,7 +187,7 @@ theorem outerStackWalk_pathCyl (B : Base) (p : Site B) (n : ℕ) (f : ℕ → Si
       simp only [Set.mem_preimage, pathCyl, Set.mem_setOf_eq, Set.mem_iInter,
         Finset.mem_range]
       exact (outerStackWalk_prefix_iff B p r n f).trans (and_iff_right hp)
-    rw [heq, if_pos hp, one_mul]
+    rw [heq, ite_eq_left hp, one_mul]
     have hind := iIndepFun.precomp (outerStack_coordinate_injective B f)
       (outerStackLaw_iIndepFun B)
     have hi := hind.meas_biInter (S := Finset.range n)
@@ -205,13 +205,13 @@ theorem outerStackWalk_pathCyl (B : Base) (p : Site B) (n : ℕ) (f : ℕ → Si
       apply Set.eq_empty_iff_forall_notMem.mpr
       intro r hr
       exact hp ((outerStackWalk_prefix_iff B p r n f).mp hr).1
-    rw [heq, measure_empty, if_neg hp, zero_mul]
+    rw [heq, measure_empty, ite_eq_right hp, zero_mul]
 
 /-- The complete trajectory read from fresh site stacks has the cylinder-walk law. -/
 theorem outerStackWalk_law (B : Base) (p : Site B) :
     (outerStackLaw B).map (outerStackWalk B p) = walkPathLaw B p := by
   haveI : IsProbabilityMeasure ((outerStackLaw B).map (outerStackWalk B p)) :=
-    Measure.isProbabilityMeasure_map (measurable_outerStackWalk B p).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (measurable_outerStackWalk B p).aemeasurable).2 inferInstance
   apply measure_ext_of_pathCyl B
   intro n f
   rw [Measure.map_apply (measurable_outerStackWalk B p) (measurableSet_pathCyl B n f),
@@ -277,8 +277,7 @@ example (B : Base) (p : Site B) :
 example (B : Base) (A : Set (Site B)) (p : Site B) :
     IsProbabilityMeasure ((outerStackLaw B).map
       (fun r => clusterCode B (addWalk B A (outerStackWalk B p r)))) :=
-  Measure.isProbabilityMeasure_map
-    ((measurable_clusterCode_addWalk B A).comp (measurable_outerStackWalk B p)).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff ((measurable_clusterCode_addWalk B A).comp (measurable_outerStackWalk B p)).aemeasurable).2 inferInstance
 
 end
 end IdlaCyl

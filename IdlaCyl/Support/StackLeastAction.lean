@@ -88,7 +88,7 @@ theorem capacity_le_bump (route : Routing V) (initial capacity : V → ℤ)
   · subst y
     simp only
     split_ifs <;> omega
-  · simp only [if_neg heq]
+  · simp only [ite_eq_right heq]
     split_ifs <;> omega
 
 theorem capacity_le_run (route : Routing V) (initial capacity : V → ℤ)

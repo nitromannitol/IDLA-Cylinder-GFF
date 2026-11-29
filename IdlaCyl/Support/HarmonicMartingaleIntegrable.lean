@@ -23,11 +23,11 @@ private theorem exitSite_ver_le_succ (B : Base) (S : Set (Site B)) (h : ℤ)
     (hadm : CylAdmissible B X) (hstart : (X 0).2 ≤ h + 1)
     (hfin : exitTime' B S X ≠ ⊤) : (exitSite' B S X).2 ≤ h + 1 := by
   have hout : X (exitTime' B S X).toNat ∉ S :=
-    ((exitTime'_eq_coe_iff B S X _).mp (ENat.coe_toNat hfin).symm).1
+    ((exitTime'_eq_coe_iff B S X _).mp (ENat.natCast_toNat hfin).symm).1
   have hidx := exitIdx_spec B S (exitTime' B S X).toNat X
     ⟨(exitTime' B S X).toNat, le_rfl, hout⟩
   have hbound := ver_exitIdx_le B S h hS (exitTime' B S X).toNat X hadm hstart
-  rw [exitSite'_eq_apply_toNat B S hfin, hidx, ENat.toNat_coe]
+  rw [exitSite'_eq_apply_toNat B S hfin, hidx, ENat.toNat_natCast]
   exact hbound
 
 private theorem idlaMeasure_ae_start_ver_zero (B : Base) :

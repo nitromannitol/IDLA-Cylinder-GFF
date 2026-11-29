@@ -117,7 +117,7 @@ theorem block_round_of_ledger_gen (B : Base) (H ℓ ρ t : ℕ)
     dsimp only [J]
     split_ifs with hs
     · have hj := Classical.choose_spec (hdeep' s hs)
-      exact ⟨by simpa only [U, if_pos hs] using hj.1, hj.2.1⟩
+      exact ⟨by simpa only [U, ite_eq_left hs] using hj.1, hj.2.1⟩
     · simp only [Measure.map_fst_prod, Measure.map_snd_prod, measure_univ, one_smul,
         and_self]
   haveI (s : ResumeState B × ℕ) : IsProbabilityMeasure (J s) :=
@@ -131,7 +131,7 @@ theorem block_round_of_ledger_gen (B : Base) (H ℓ ρ t : ℕ)
     dsimp only [K]
     split_ifs with hs
     · have hk := Classical.choose_spec (hrest' s hs.1 c (hs.2.1.symm ▸ hs.2.2))
-      exact ⟨by simpa only [V, if_pos hs.1] using hk.1, hk.2.1.trans (congrArg G hs.2.1)⟩
+      exact ⟨by simpa only [V, ite_eq_left hs.1] using hk.1, hk.2.1.trans (congrArg G hs.2.1)⟩
     · simp only [Measure.map_fst_prod, Measure.map_snd_prod, measure_univ, one_smul,
         and_self]
   haveI (s : ResumeState B × ℕ) (c d : ResumeFinite B) : IsProbabilityMeasure (K s c d) :=
@@ -142,8 +142,8 @@ theorem block_round_of_ledger_gen (B : Base) (H ℓ ρ t : ℕ)
   have hUV (s : ResumeState B × ℕ) : (U s).bind (V s) = finishUniform B s.1 s.2 := by
     by_cases hs : s ∈ A
     · obtain ⟨-, -, -, -, -, -, hfs⟩ := hsplit s hs
-      simpa only [U, V, if_pos hs] using hfs.symm
-    · simp only [U, V, if_neg hs, Measure.dirac_bind (measurable_of_countable _)]
+      simpa only [U, V, ite_eq_left hs] using hfs.symm
+    · simp only [U, V, ite_eq_right hs, Measure.dirac_bind (measurable_of_countable _)]
   have hηfst : η.map Prod.fst = flatClusterLaw B t := by
     rw [hmarg.1]
     simp_rw [hUV]
@@ -175,7 +175,7 @@ theorem block_round_of_ledger_gen (B : Base) (H ℓ ρ t : ℕ)
     let E : Set (ResumeFinite B × ResumeFinite B) := {cd | cd.1 = cd.2 ∧ cd.2 ∈ C}
     have hmatch : J s (matchShift B 0)ᶜ ≤ ENNReal.ofReal εd := by
       dsimp only [J]
-      rw [dif_pos hs]
+      rw [dite_eq_left hs]
       exact (Classical.choose_spec (hdeep' s hs)).2.2
     have hbuffer : J s (Prod.snd ⁻¹' Cᶜ) ≤ ENNReal.ofReal εb := by
       rw [← Measure.map_apply measurable_snd (Set.to_countable _).measurableSet, (hJ s).2]
@@ -193,7 +193,7 @@ theorem block_round_of_ledger_gen (B : Base) (H ℓ ρ t : ℕ)
           (Set.to_countable _).measurableSet (Set.to_countable _).measurableSet _ (by
             intro cd hcd
             dsimp only [K]
-            rw [dif_pos ⟨hs, hcd⟩]
+            rw [dite_eq_left ⟨hs, hcd⟩]
             exact (Classical.choose_spec (hrest' s hs cd.1 (hcd.1.symm ▸ hcd.2))).2.2)
       _ ≤ (ENNReal.ofReal εd + ENNReal.ofReal εb) + ENNReal.ofReal εs :=
         add_le_add (hE.trans (add_le_add hmatch hbuffer)) le_rfl

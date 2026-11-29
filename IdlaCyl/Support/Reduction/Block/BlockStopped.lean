@@ -59,7 +59,7 @@ theorem exitTime'_le_of_not_mem (B : Base) (S : Set (Site B)) (X : ℕ → Site 
 /-- A walk that has left a set `S` at some time has finite exit time from `S`. -/
 theorem exitTime'_ne_top_of_not_mem (B : Base) (S : Set (Site B)) (X : ℕ → Site B) (j : ℕ)
     (hj : X j ∉ S) : exitTime' B S X ≠ ⊤ :=
-  ne_top_of_le_ne_top (ENat.coe_ne_top j) (exitTime'_le_of_not_mem B S X j hj)
+  ne_top_of_le_ne_top (ENat.natCast_ne_top j) (exitTime'_le_of_not_mem B S X j hj)
 
 /-- Before a finite exit from `S`, the walk stays in `S`, up to the exit time. -/
 theorem exitTime'_prefix_mem (B : Base) (S : Set (Site B)) (X : ℕ → Site B)

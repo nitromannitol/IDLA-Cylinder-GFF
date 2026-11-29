@@ -33,7 +33,7 @@ private theorem run_count (u : V → ℕ) (xs : List V) (x : V) :
         simp only [bump_same, beq_self_eq_true, ite_true]
         omega
       · have hxy := Ne.symm hy
-        simp only [bump_other u hxy, beq_iff_eq, if_neg hy, Nat.add_zero]
+        simp only [bump_other u hxy, beq_iff_eq, ite_eq_right hy, Nat.add_zero]
 
 private theorem path_mass (route : Routing V) (initial : V → ℤ) (u : V → ℕ)
     (f : ℕ → V) (n : ℕ)
@@ -64,7 +64,7 @@ private theorem path_legal (route : Routing V) (initial capacity : V → ℤ)
       rw [pathWord_succ, legalFrom_append]
       refine ⟨ih (fun i hi => hedge i (by omega)) (fun i hi => hbefore i (by omega)),
         Set.mem_univ _, ?_, trivial⟩
-      rw [path_mass route initial u f n (fun i hi => hedge i (by omega)), if_pos rfl]
+      rw [path_mass route initial u f n (fun i hi => hedge i (by omega)), ite_eq_left rfl]
       exact hbefore n (by omega)
 
 private def initialPair (p q : V) : V → ℤ :=
@@ -91,7 +91,7 @@ private theorem two_release_legal (route : Routing V) (A : Set V) (p q : V)
   · apply path_legal route (initialPair p q) (seedCapacity A) _ _ _ f.step
     intro i hi
     rw [particles_zero, f.start]
-    simp only [initialPair, seedCapacity, if_pos (f.before i hi)]
+    simp only [initialPair, seedCapacity, ite_eq_left (f.before i hi)]
     split_ifs <;> omega
   · apply path_legal route (initialPair p q) (seedCapacity A) _ _ _ g.step
     intro i hi
@@ -99,11 +99,11 @@ private theorem two_release_legal (route : Routing V) (A : Set V) (p q : V)
       particles_zero, f.start, g.start]
     simp only [initialPair]
     rcases g.before i hi with hA | hs
-    · simp only [seedCapacity, if_pos hA]
+    · simp only [seedCapacity, ite_eq_left hA]
       split_ifs <;> omega
     · have hs' : g.pos i = f.pos f.time := hs
       simp only [seedCapacity]
-      rw [if_pos hs']
+      rw [ite_eq_left hs']
       split_ifs <;> omega
 
 private theorem two_release_mass (route : Routing V) (A : Set V) (p q : V)
@@ -202,7 +202,7 @@ private def encodeSite (B : Base) (D : Finset (Site B)) (d₀ : ↥D) (x : Site 
 
 private theorem encodeSite_val (B : Base) (D : Finset (Site B)) (d₀ : ↥D)
     (x : Site B) (hx : x ∈ D) : (encodeSite B D d₀ x).val = x := by
-  simp only [encodeSite, dif_pos hx]
+  simp only [encodeSite, dite_eq_left hx]
 
 private def encodeRoute (B : Base) (D : Finset (Site B)) (d₀ : ↥D)
     (r : OuterStacks B) : Routing ↥D :=
@@ -224,9 +224,9 @@ private theorem encode_run (B : Base) (D : Finset (Site B)) (d₀ : ↥D)
         exact eq_comm
       simp only [outerVisits]
       by_cases h : X n = x.val
-      · simp only [if_pos h, if_pos (heq.mpr h)]
+      · simp only [ite_eq_left h, ite_eq_left (heq.mpr h)]
         omega
-      · simp only [if_neg h, if_neg (fun hx => h (heq.mp hx)), Nat.add_zero]
+      · simp only [ite_eq_right h, ite_eq_right (fun hx => h (heq.mp hx)), Nat.add_zero]
 
 private def liftRelease (B : Base) (D : Finset (Site B)) (d₀ : ↥D)
     (r : OuterStacks B) (A : Set (Site B)) (w : Site B → ℕ) (u : ↥D → ℕ)
@@ -272,7 +272,7 @@ private theorem run_visits (B : Base) (u : Site B → ℕ) (X : ℕ → Site B)
       · subst x
         simp only [ite_true]
         omega
-      · simp only [if_neg hx, if_neg (Ne.symm hx), Nat.add_zero]
+      · simp only [ite_eq_right hx, ite_eq_right (Ne.symm hx), Nat.add_zero]
 
 private theorem preimage_seed_insert (B : Base) (D : Finset (Site B)) (d₀ : ↥D)
     (A : Set (Site B)) (x : Site B) (hx : x ∈ D) :
@@ -444,11 +444,11 @@ private def makeRelease (B : Base) (r : OuterStacks B) (A : Set (Site B))
   before := by
     intro i hi
     have ht : exitTime' B A X = ((exitTime' B A X).toNat : ℕ∞) :=
-      (ENat.coe_toNat hfinite).symm
+      (ENat.natCast_toNat hfinite).symm
     exact not_not.mp ((hittingAfter_zero_eq_coe_iff.mp ht).2 i hi)
   finish := by
     have ht : exitTime' B A X = ((exitTime' B A X).toNat : ℕ∞) :=
-      (ENat.coe_toNat hfinite).symm
+      (ENat.natCast_toNat hfinite).symm
     exact (hittingAfter_zero_eq_coe_iff.mp ht).1
 
 private theorem makeRelease_endpoint (B : Base) (r : OuterStacks B) (A : Set (Site B))

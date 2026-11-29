@@ -141,7 +141,7 @@ def resumeUniformStep (B : Base) (F : ResumeFinite B) : Measure (ResumeFinite B)
 
 instance resumeUniformStep_isProbability (B : Base) (F : ResumeFinite B) :
     IsProbabilityMeasure (resumeUniformStep B F) :=
-  Measure.isProbabilityMeasure_map (measurable_resumeStep_output B F).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (measurable_resumeStep_output B F).aemeasurable).2 inferInstance
 
 /-- The ordinary law recursion on the same finite state space. -/
 theorem idlaMeasure_map_resumeGrow_succ (B : Base) (F : ResumeFinite B) (n : ℕ) :

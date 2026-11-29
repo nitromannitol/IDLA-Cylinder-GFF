@@ -152,12 +152,12 @@ theorem stage_indicator_split (B : Base) (M H j n : ℕ) (hH : 1 ≤ H) (k : ℤ
       exact absurd heq (ne_of_lt hlt)
     have hP : ∃ i : ℕ, 1 ≤ i ∧ i ≤ n + 1 ∧ k = (((j + i) * H : ℕ) : ℤ) :=
       ⟨1, le_rfl, by omega, hQ⟩
-    rw [if_pos hP, if_pos hQ, if_neg hR, add_zero]
+    rw [ite_eq_left hP, ite_eq_left hQ, ite_eq_right hR, add_zero]
   · by_cases hR : ∃ i : ℕ, 1 ≤ i ∧ i ≤ n ∧ k = (((j + 1 + i) * H : ℕ) : ℤ)
     · obtain ⟨i, hi1, hin, hk⟩ := hR
       have hP : ∃ i : ℕ, 1 ≤ i ∧ i ≤ n + 1 ∧ k = (((j + i) * H : ℕ) : ℤ) :=
         ⟨i + 1, by omega, by omega, by rw [hk, show j + 1 + i = j + (i + 1) by omega]⟩
-      rw [if_pos hP, if_neg hQ, if_pos ⟨i, hi1, hin, hk⟩, zero_add]
+      rw [ite_eq_left hP, ite_eq_right hQ, ite_eq_left ⟨i, hi1, hin, hk⟩, zero_add]
     · have hP : ¬ ∃ i : ℕ, 1 ≤ i ∧ i ≤ n + 1 ∧ k = (((j + i) * H : ℕ) : ℤ) := by
         rintro ⟨i, hi1, hin, hk⟩
         rcases Nat.lt_or_ge i 2 with h2 | h2
@@ -165,7 +165,7 @@ theorem stage_indicator_split (B : Base) (M H j n : ℕ) (hH : 1 ≤ H) (k : ℤ
           exact hQ hk
         · exact hR ⟨i - 1, by omega, by omega,
             by rw [hk, show j + i = j + 1 + (i - 1) by omega]⟩
-      rw [if_neg hP, if_neg hQ, if_neg hR]
+      rw [ite_eq_right hP, ite_eq_right hQ, ite_eq_right hR]
 
 /-- **One block stage with its exact ledger.** From a state whose seed is the rectangle `R_{jH}`,
 the `n` block stages reach the ledger `blockStageGood`, except with probability at most
@@ -187,7 +187,7 @@ theorem blockPause_stage_good (B : Base) (M H : ℕ) (hH : 1 ≤ H) (hM : 2 * B.
         · have hnone : ¬ ∃ i : ℕ, 1 ≤ i ∧ i ≤ 0 ∧ k = (((j + i) * H : ℕ) : ℤ) := by
             rintro ⟨i, h1, h2, -⟩
             omega
-          rw [if_neg hnone, add_zero]
+          rw [ite_eq_right hnone, add_zero]
       show Measure.dirac (s, M * 0 + ρ) (blockStageGood B M H 0 j s ρ)ᶜ ≤ _
       rw [Measure.dirac_apply' _ (Set.to_countable _).measurableSet,
         Set.indicator_of_notMem hnot]
@@ -198,7 +198,7 @@ theorem blockPause_stage_good (B : Base) (M H : ℕ) (hH : 1 ≤ H) (hM : 2 * B.
         rw [Nat.mul_succ]
         omega
       have hcond : R B ((j * H : ℕ) : ℝ) ⊆ resumeSeed B s.1 := by rw [hs]
-      rw [blockPause, if_pos hcond, hremain]
+      rw [blockPause, ite_eq_left hcond, hremain]
       have hc : (j + 1) * H = j * H + H := by ring
       have hbatch := blockBatch_hit_fail_le B (j * H) H ((j + 1) * H) hH hc s hs M hM
       have hgood : ∀ t ∈ blockStageHit B M H ((j + 1) * H) s,
@@ -278,7 +278,7 @@ theorem goodBlockPaused_queue_heights (B : Base) (M H ℓ ρ : ℕ) (s : ResumeS
     rw [hk]
     exact_mod_cast Nat.mul_le_mul_right H hj
   have hc := hs.2.2 z.2
-  rw [if_neg hnot] at hc
+  rw [ite_eq_right hnot] at hc
   have hm : z ∈ s.1.2.filter (fun w => w.2 = z.2) := by
     simp only [List.mem_filter, decide_eq_true_eq]
     exact ⟨hz, True.intro⟩
@@ -309,7 +309,7 @@ theorem goodBlockPaused_queue_pos (B : Base) (M H ℓ ρ : ℕ) (hH : 1 ≤ H)
     rw [← hk] at this
     omega
   have hc := hs.2.2 z.2
-  rw [if_neg hnot] at hc
+  rw [ite_eq_right hnot] at hc
   have hm : z ∈ s.1.2.filter (fun w => w.2 = z.2) := by
     simp only [List.mem_filter, decide_eq_true_eq]
     exact ⟨hz, True.intro⟩
@@ -330,7 +330,7 @@ theorem goodBlockPaused_multiple_sum (B : Base) (M H ℓ ρ : ℕ) (hH : 1 ≤ H
     · have hQ : ∃ j : ℕ, 1 ≤ j ∧ j ≤ ℓ ∧ k = ((j * H : ℕ) : ℤ) := by
         obtain ⟨j, h1, h2, h3⟩ := hP
         exact ⟨j, h1, le_trans h2 hm, h3⟩
-      rw [if_pos hQ, if_pos hP]
+      rw [ite_eq_left hQ, ite_eq_left hP]
     · have hQ : ¬ ∃ j : ℕ, 1 ≤ j ∧ j ≤ ℓ ∧ k = ((j * H : ℕ) : ℤ) := by
         rintro ⟨j, h1, h2, h3⟩
         apply hP
@@ -340,7 +340,7 @@ theorem goodBlockPaused_multiple_sum (B : Base) (M H ℓ ρ : ℕ) (hH : 1 ≤ H
           exact hk2
         have hle' : j * H ≤ m * H := by exact_mod_cast hle
         exact Nat.le_of_mul_le_mul_right hle' hH
-      rw [if_neg hQ, if_neg hP]
+      rw [ite_eq_right hQ, ite_eq_right hP]
   have hfilt : (Finset.Icc (1 : ℤ) ((m * H : ℕ) : ℤ)).filter
       (fun k => ∃ j : ℕ, 1 ≤ j ∧ j ≤ m ∧ k = ((j * H : ℕ) : ℤ)) =
       (Finset.Icc 1 m).image (fun j : ℕ => ((j * H : ℕ) : ℤ)) := by

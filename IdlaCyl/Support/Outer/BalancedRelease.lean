@@ -97,7 +97,7 @@ theorem balancedCluster_eq_of_prefix (B : Base) (m : ℕ) (ω : BalancedDriver B
 theorem balancedTrajSeq_apply (B : Base) (m : ℕ) (ω : BalancedDriver B m)
     (j : ℕ) (hj : j < B.card * m) :
     balancedTrajSeq B m ω j = ω (balancedIndex B m ⟨j, hj⟩) := by
-  simp only [balancedTrajSeq, dif_pos hj]
+  simp only [balancedTrajSeq, dite_eq_left hj]
 
 /-- No release at m=0: the actual cluster is exactly its seed. -/
 theorem balancedCluster_zero (B : Base) (ω : BalancedDriver B 0) :
@@ -193,7 +193,7 @@ theorem integral_outerStartIndicator (B : Base) (x : B.V) :
     by_cases hp : p = (x, 0) <;> simp [outerStartIndicator, hp]
   rw [hfun, integral_indicator_const 1 (measurableSet_singleton (x, 0))]
   have hprob : layerLaw B {(x, 0)} = (B.card : ℝ≥0∞)⁻¹ := by
-    rw [layerLaw, layerLawAt_singleton, if_pos rfl]
+    rw [layerLaw, layerLawAt_singleton, ite_eq_left rfl]
   simp only [smul_eq_mul, mul_one, Measure.real, hprob, ENNReal.toReal_inv,
     ENNReal.toReal_natCast, one_div]
 

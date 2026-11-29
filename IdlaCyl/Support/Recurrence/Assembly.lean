@@ -36,7 +36,7 @@ theorem lazyRwRecurrent_of
   have hset : {X : ℕ → Site B | ¬ ∃ n, k ≤ (X n).2}
       = {X : ℕ → Site B | ∀ n, (X n).2 < k} := by
     ext X
-    simp only [Set.mem_setOf_eq, not_exists, not_le]
+    simp only [Set.mem_ofPred_eq, not_exists, not_le]
   rw [hset]
   -- the height-`y` never-reach probability, read off at the base point
   obtain ⟨g, hg⟩ : ∃ g : ℤ → ℝ, ∀ y : ℤ,

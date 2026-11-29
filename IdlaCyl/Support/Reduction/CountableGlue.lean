@@ -21,7 +21,7 @@ theorem glue_edges {C D E : Type*} [MeasurableSpace C] [MeasurableSpace D]
     ∃ τ : Measure ((C × D) × (D × E)), τ.map Prod.fst = μ ∧ τ.map Prod.snd = ν ∧
       ∀ᵐ q ∂τ, q.1.2 = q.2.1 := by
   let P := μ.map (Prod.snd : C × D → D)
-  haveI : IsProbabilityMeasure P := Measure.isProbabilityMeasure_map measurable_snd.aemeasurable
+  haveI : IsProbabilityMeasure P := (Measure.isProbabilityMeasure_map_iff measurable_snd.aemeasurable).2 inferInstance
   let δ := P.map (fun d => (d, d))
   have hdiag : Measurable (fun d : D => (d, d)) := measurable_id.prodMk measurable_id
   have hδf : δ.map Prod.fst = μ.map Prod.snd := by

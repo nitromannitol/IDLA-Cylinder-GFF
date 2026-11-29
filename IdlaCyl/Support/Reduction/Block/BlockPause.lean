@@ -29,8 +29,8 @@ noncomputable def freezeBlockStep (B : Base) (h : ℤ) (s : ResumeState B) :
 
 instance freezeBlockStep_isProbability (B : Base) (h : ℤ) (s : ResumeState B) :
     IsProbabilityMeasure (freezeBlockStep B h s) :=
-  Measure.isProbabilityMeasure_map ((measurable_of_countable (freezeCoupon B s)).comp
-    (measurable_exitSite' B _)).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff ((measurable_of_countable (freezeCoupon B s)).comp
+    (measurable_exitSite' B _)).aemeasurable).2 inferInstance
 
 /-- Exactly `M` stopped block releases, each one at the same stopping height `h`. -/
 noncomputable def blockBatch (B : Base) (h : ℤ) : ℕ → ResumeState B → Measure (ResumeState B)
@@ -111,7 +111,7 @@ theorem resumeSeed_exit_splice (B : Base) (S T : Set (Site B)) (hST : S ⊆ T)
     rcases Nat.eq_zero_or_pos n with rfl | hn
     · simp [ghostSplicePath, hX]
     · unfold ghostSplicePath
-      rw [if_neg (by omega), Nat.add_sub_cancel_left]
+      rw [ite_eq_right (by omega), Nat.add_sub_cancel_left]
   have hW : exitTime' B T (ghostSplicePath B X Y k) = ((k + m : ℕ) : ℕ∞) := by
     refine (exitTime'_eq_coe_iff B T _ (k + m)).mpr ⟨?_, ?_⟩
     · rw [hWY m]
@@ -119,15 +119,15 @@ theorem resumeSeed_exit_splice (B : Base) (S T : Set (Site B)) (hST : S ⊆ T)
     · intro n hn
       by_cases hnk : n < k
       · unfold ghostSplicePath
-        rw [if_pos (by omega)]
+        rw [ite_eq_left (by omega)]
         exact hpre n hnk
       · by_cases hkn : n = k
         · rw [hkn]
           unfold ghostSplicePath
-          rw [if_pos le_rfl, hX]
+          rw [ite_eq_left le_rfl, hX]
           exact hbefore 0 (by omega)
         · unfold ghostSplicePath
-          rw [if_neg (by omega)]
+          rw [ite_eq_right (by omega)]
           exact hbefore _ (by omega)
   rw [exitSite'_eq_at_coe B T _ (k + m) hW, exitSite'_eq_at_coe B T Y m hexit, hWY m]
 

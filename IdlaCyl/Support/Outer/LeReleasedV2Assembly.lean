@@ -131,10 +131,10 @@ theorem exists_balancedStartList_perm (B : Base) [DecidableEq (Site B)] (m T : �
   by_cases hq : q = 0
   · subst hq
     dsimp only
-    rw [if_pos rfl, count_map_range_eq_outerStartCount B T s y]
+    rw [ite_eq_left rfl, count_map_range_eq_outerStartCount B T s y]
     exact hs y
   · dsimp only
-    rw [if_neg hq]
+    rw [ite_eq_right hq]
     exact Nat.zero_le _
 
 /-- Integrating the prescribed-walk law over the uniform start vector (`tex:1340-1347`).
@@ -260,8 +260,8 @@ theorem outerBalancedQueue_perm_balancedStart (B : Base) [DecidableEq (Site B)] 
     dsimp only
     by_cases hq : q = 0
     · subst hq
-      rw [if_pos rfl, outerBalancedQueue_count]
-    · rw [if_neg hq, List.count_eq_zero]
+      rw [ite_eq_left rfl, outerBalancedQueue_count]
+    · rw [ite_eq_right hq, List.count_eq_zero]
       intro hmem
       exact hq (hzero _ hmem)
   rw [hL, hc]

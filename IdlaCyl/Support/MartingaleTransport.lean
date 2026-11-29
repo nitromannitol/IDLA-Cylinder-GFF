@@ -42,16 +42,16 @@ theorem condExp_comp_measurePreserving {Ω Ω' : Type*} {mΩ : MeasurableSpace �
     {π : Ω' → Ω} (hπ : MeasurePreserving π μ' μ)
     {m : MeasurableSpace Ω} (hm : m ≤ mΩ) {g : Ω → ℝ} (hg : Integrable g μ) :
     μ'[g ∘ π | MeasurableSpace.comap π m] =ᵐ[μ'] μ[g | m] ∘ π := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hfin : μ' Set.univ < ⊤ := by
     have h := hπ.measure_preimage MeasurableSet.univ.nullMeasurableSet
     rw [Set.preimage_univ] at h
     rw [h]
     exact measure_lt_top μ Set.univ
-  haveI : IsFiniteMeasure μ' := ⟨hfin⟩
+  have : IsFiniteMeasure μ' := ⟨hfin⟩
   have hπm : MeasurableSpace.comap π m ≤ ‹MeasurableSpace Ω'› :=
     (MeasurableSpace.comap_mono hm).trans hπ.measurable.comap_le
-  haveI : SigmaFinite (μ'.trim hπm) := inferInstance
+  have : SigmaFinite (μ'.trim hπm) := inferInstance
   have hcm : Integrable (μ[g | m] ∘ π) μ' := hπ.integrable_comp_of_integrable integrable_condExp
   have hgm : AEStronglyMeasurable[MeasurableSpace.comap π m] (μ[g | m] ∘ π) μ' :=
     ((stronglyMeasurable_condExp (μ := μ) (f := g) (m := m)).comp_measurable

@@ -17,7 +17,7 @@ theorem measurableSet_shapeTraj (B : Base) (t : ℕ) (j k : ℝ) :
       = (⋂ p ∈ R B j, {ω : TrajSeq B | p ∈ clusterTraj B ω t}) ∩
         (⋂ p ∈ (R B k)ᶜ, {ω : TrajSeq B | p ∈ clusterTraj B ω t}ᶜ) := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter₂, Set.mem_compl_iff,
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter₂, Set.mem_compl_iff,
       Set.subset_def]
     refine and_congr Iff.rfl ⟨fun h p hp hpc => hp (h p hpc), fun h p hpc => ?_⟩
     by_contra hp

@@ -58,9 +58,9 @@ theorem measurable_ghostExitSwap (B : Base) (h : ℤ) (S : Set (Site B)) :
     rintro ⟨z, k⟩
     dsimp only [F]
     by_cases hz : z ∈ outerInterior B h
-    · simp only [dif_pos hz]
+    · simp only [dite_eq_left hz]
       exact measurable_ghostFixedSwap B h ⟨z, hz⟩ k
-    · simp only [dif_neg hz]
+    · simp only [dite_eq_right hz]
       exact measurable_id
   have hz : Measurable (fun p : (ℕ → Site B) × GhostDriver B h => exitSite' B S p.1) :=
     (measurable_exitSite' B S).comp measurable_fst
@@ -76,14 +76,14 @@ private theorem ghostExitSwap_prepend (B : Base) (h : ℤ) (S : Set (Site B))
       (ghostSplicePath B f (U ⟨f k, hz⟩) k, Function.update U ⟨f k, hz⟩ Y) := by
   have hp : ghostSplicePath B f Y k ∈ pathCyl B k f := by
     intro n hn
-    exact if_pos hn
+    exact ite_eq_left hn
   have ht := ghostExitTime_eq_of_prefix B S k f _ hcut hp
   have hsite : exitSite' B S (ghostSplicePath B f Y k) = f k := by
     change ghostSplicePath B f Y k (WithTop.untopA (exitTime' B S _)) = f k
     rw [ht, untopA_natCast]
-    exact if_pos le_rfl
+    exact ite_eq_left le_rfl
   unfold ghostExitSwap
-  simp only [hsite, dif_pos hz, ht, untopA_natCast]
+  simp only [hsite, dite_eq_left hz, ht, untopA_natCast]
   apply Prod.ext
   · change ghostSplicePath B (ghostSplicePath B f Y k) (U ⟨f k, hz⟩) k =
       ghostSplicePath B f (U ⟨f k, hz⟩) k
@@ -96,8 +96,8 @@ private theorem ghostExitSwap_prepend (B : Base) (h : ℤ) (S : Set (Site B))
     funext n
     by_cases hn : n = 0
     · subst n
-      simpa only [zero_add, ghostSplicePath, if_pos le_rfl] using hY.symm
-    · simp only [ghostSplicePath, if_neg (by omega : ¬ n + k ≤ k), Nat.add_sub_cancel_right]
+      simpa only [zero_add, ghostSplicePath, ite_eq_left le_rfl] using hY.symm
+    · simp only [ghostSplicePath, ite_eq_right (by omega : ¬ n + k ≤ k), Nat.add_sub_cancel_right]
 
 private theorem ghostExitSwap_prefix_law (B : Base) (h : ℤ) (S : Set (Site B))
     (p : Site B) (k : ℕ) (f : ℕ → Site B) (hcut : exitTime' B S f = (k : ℕ∞)) :
@@ -142,7 +142,7 @@ private theorem ghostExitSwap_prefix_law (B : Base) (h : ℤ) (S : Set (Site B))
         change q.1 (WithTop.untopA (exitTime' B S q.1)) = f k
         rw [ht, untopA_natCast]
         exact hq k le_rfl
-      simp only [ghostExitSwap, hsite, dif_neg hz, id_eq]
+      simp only [ghostExitSwap, hsite, dite_eq_right hz, id_eq]
     rw [Measure.map_congr heq, Measure.map_id]
 
 /-- A first-exit exchange preserves the walk/site-ghost product law, with finite exit explicit. -/

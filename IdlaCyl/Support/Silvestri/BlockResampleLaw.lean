@@ -184,9 +184,9 @@ theorem resample_apply_singleton (p : Site B) (c cs : Block B) :
   rw [Measure.map_apply hmeas (measurableSet_singleton cs), FiniteLaw.toMeasure_apply]
   refine Finset.sum_congr rfl fun w _ => ?_
   by_cases h : reassemble B p c w = cs
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact Set.indicator_of_mem (show w ∈ reassemble B p c ⁻¹' {cs} from h) _
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact Set.indicator_of_notMem (show w ∉ reassemble B p c ⁻¹' {cs} from h) _
 
 /-- Rebuilding a block from its own skeleton is possible only on its skeleton class. -/
@@ -201,7 +201,7 @@ theorem resample_apply_singleton_ne (p : Site B) (c cs : Block B)
     ((pathLaw B (hcount B p c) p.1).toMeasure.map (reassemble B p c)) {cs} = 0 := by
   rw [resample_apply_singleton]
   refine Finset.sum_eq_zero fun w _ => ?_
-  rw [if_neg]
+  rw [ite_eq_right]
   intro h
   exact hsk (skel_eq_of_reassemble B p c cs w h).symm
 
@@ -260,7 +260,7 @@ theorem blockLaw_class_mass (ℓ : ℤ) (p : Site B) (hp : p.2 < ℓ) (cs : Bloc
     have hne : (if skel p (c : List (Site B)) = skel p (cs : List (Site B))
         then blockLaw B ℓ p {c} else 0) ≠ 0 := hc
     by_cases hsk : skel p (c : List (Site B)) = skel p (cs : List (Site B))
-    · rw [if_pos hsk] at hne
+    · rw [ite_eq_left hsk] at hne
       have hval : ValidBlock B ℓ p c := by
         by_contra hnv
         exact hne (blockLaw_singleton_eq_zero B ℓ p hp c hnv)
@@ -273,7 +273,7 @@ theorem blockLaw_class_mass (ℓ : ℤ) (p : Site B) (hp : p.2 < ℓ) (cs : Bloc
       unfold reassemble
       rw [hW, ← hsk]
       exact assemble_skel_hors p (c : List (Site B)) (isChain_of_validBlock B ℓ p c hval)
-    · rw [if_neg hsk] at hne
+    · rw [ite_eq_right hsk] at hne
       exact (hne rfl).elim
   have hterm : ∀ w : Fin (hcount B p cs) → B.V,
       (if skel p ((reassemble B p cs w : Block B) : List (Site B)) = skel p (cs : List (Site B))
@@ -283,7 +283,7 @@ theorem blockLaw_class_mass (ℓ : ℤ) (p : Site B) (hp : p.2 < ℓ) (cs : Bloc
     intro w
     have hsk' : skel p ((reassemble B p cs w : Block B) : List (Site B))
         = skel p (cs : List (Site B)) := skel_reassemble B p cs w
-    rw [if_pos hsk', blockLaw_reassemble B ℓ p hp cs hcs w,
+    rw [ite_eq_left hsk', blockLaw_reassemble B ℓ p hp cs hcs w,
       ENNReal.ofReal_mul (skelWeight_nonneg _)]
   refine (Function.Injective.tsum_eq hinj hsupp).symm.trans ?_
   refine (tsum_congr hterm).trans ?_
@@ -316,8 +316,8 @@ theorem blockLaw_resample (ℓ : ℤ) (p : Site B) (hp : p.2 < ℓ) :
               then blockLaw B ℓ p {c} else 0) := by
       intro c
       by_cases hsk : skel p (c : List (Site B)) = skel p (cs : List (Site B))
-      · rw [if_pos hsk, resample_apply_singleton_eq B ℓ p c cs hcs hsk]
-      · rw [if_neg hsk, resample_apply_singleton_ne B p c cs hsk, zero_mul, mul_zero]
+      · rw [ite_eq_left hsk, resample_apply_singleton_eq B ℓ p c cs hcs hsk]
+      · rw [ite_eq_right hsk, resample_apply_singleton_ne B p c cs hsk, zero_mul, mul_zero]
     refine (tsum_congr hpt).trans ?_
     rw [ENNReal.tsum_mul_left, blockLaw_class_mass B ℓ p hp cs hcs, hRHS,
       ENNReal.ofReal_mul (skelWeight_nonneg _), mul_comm]
@@ -327,7 +327,7 @@ theorem blockLaw_resample (ℓ : ℤ) (p : Site B) (hp : p.2 < ℓ) :
       rw [resample_apply_singleton]
       refine Finset.sum_eq_zero fun w _ => ?_
       by_cases h : reassemble B p c w = cs
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         have hK := blockLaw_reassemble B ℓ p hp c hc w
         rw [h, blockLaw_singleton_eq_zero B ℓ p hp cs hcs] at hK
         have hle : skelWeight (skel p (c : List (Site B))) * pathWeight B p.1 (hcount B p c) w ≤ 0 :=
@@ -337,7 +337,7 @@ theorem blockLaw_resample (ℓ : ℤ) (p : Site B) (hp : p.2 < ℓ) :
           have := mul_pos (skelWeight_pos (skel p (c : List (Site B)))) (not_le.mp hpos)
           linarith
         exact ENNReal.ofReal_of_nonpos hnp
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
     have hK : ∀ c : Block B,
         ((pathLaw B (hcount B p c) p.1).toMeasure.map (reassemble B p c)) {cs}
           * blockLaw B ℓ p {c} = 0 := by

@@ -61,14 +61,14 @@ lemma base_kernel_apply (B : Base) (v : B.V → ℂ) (x : B.V) :
       ring
     · intro y _ hy
       simp only [Finset.mem_insert, SimpleGraph.mem_neighborFinset, not_or] at hy
-      simp only [Base.P, if_neg hy.2, if_neg (Ne.symm hy.1), Complex.ofReal_zero, zero_mul]
+      simp only [Base.P, ite_eq_right hy.2, ite_eq_right (Ne.symm hy.1), Complex.ofReal_zero, zero_mul]
   have hnb : (∑ y ∈ B.graph.neighborFinset x, (B.P x y : ℂ) * v y) =
       (∑ y ∈ B.graph.neighborFinset x, v y) / (2 * B.deg : ℂ) := by
     rw [Finset.sum_div]
     apply Finset.sum_congr rfl
     intro y hy
     have hadj : B.graph.Adj x y := by simpa only [SimpleGraph.mem_neighborFinset] using hy
-    simp only [Base.P, if_pos hadj, Complex.ofReal_div, Complex.ofReal_one,
+    simp only [Base.P, ite_eq_left hadj, Complex.ofReal_div, Complex.ofReal_one,
       Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_natCast]
     ring
   have hxx : B.P x x = 1 / 2 := by simp [Base.P]
@@ -117,7 +117,7 @@ lemma character_eigen (d n : ℕ) [NeZero n] (hd : 1 ≤ d) (hn : 3 ≤ n)
       (value d n m : ℂ) * character d n m x := by
   rw [kernel_apply]
   simp only [AddChar.map_add_eq_mul, Fintype.sum_prod_type, torusDir,
-    Fintype.sum_bool, cond_true, cond_false, character_pair,
+    Fintype.sum_bool, Bool.cond_true, Bool.cond_false, character_pair,
     ← Finset.mul_sum]
   unfold value
   simp only [Complex.ofReal_div, Complex.ofReal_add, Complex.ofReal_one,

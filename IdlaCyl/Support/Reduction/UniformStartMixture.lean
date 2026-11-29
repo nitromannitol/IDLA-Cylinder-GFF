@@ -88,7 +88,7 @@ theorem uniform_start_mixture (B : Base) (F : ResumeFinite B) (L : ℤ) (T : ℕ
     (Measure.pi (fun _ : Fin T => layerLawAt B L)).bind
         (fun s => resumeRun B F (List.ofFn s)) = layerGrowthLaw B F L T := by
   have hres : Measurable (fun a : ℕ → Site B => fun i : Fin T => a i) :=
-    measurable_pi_lambda _ fun i => measurable_pi_apply _
+    Measurable.of_eval fun i => measurable_pi_apply _
   have hkappa : Measurable (fun s : Fin T → Site B => resumeRun B F (List.ofFn s)) :=
     measurable_of_countable _
   unfold layerGrowthLaw layerDrivingLaw

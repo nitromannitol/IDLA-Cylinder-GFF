@@ -155,13 +155,13 @@ exactly that exit site when it was already occupied. -/
 theorem freezeCoupon_queue_of_mem (B : Base) (s : ResumeState B) (z : Site B)
     (hz : z ∈ resumeSeed B s.1) : (freezeCoupon B s z).2 = s.2 ++ [z] := by
   unfold freezeCoupon
-  rw [if_pos hz]
+  rw [ite_eq_left hz]
 
 /-- A new settled site leaves the queue unchanged. -/
 theorem freezeCoupon_queue_of_notMem (B : Base) (s : ResumeState B) (z : Site B)
     (hz : z ∉ resumeSeed B s.1) : (freezeCoupon B s z).2 = s.2 := by
   unfold freezeCoupon
-  rw [if_neg hz]
+  rw [ite_eq_right hz]
 
 /-- Each block step either leaves the queue unchanged (the exit site is new) or appends
 exactly its exit site (the exit site was already occupied). -/
@@ -341,11 +341,11 @@ theorem mobileOnLayer_of_all_height (B : Base) (L : List (Site B)) (h k : ℤ)
     (hL : ∀ z ∈ L, z.2 = h) : mobileOnLayer B L k = if k = h then L.length else 0 := by
   unfold mobileOnLayer
   by_cases hk : k = h
-  · rw [if_pos hk]
+  · rw [ite_eq_left hk]
     have hall : L.filter (fun w => decide (w.2 = k)) = L :=
       List.filter_eq_self.mpr (fun w hw => by simp [hL w hw, hk])
     rw [hall]
-  · rw [if_neg hk]
+  · rw [ite_eq_right hk]
     have hnone : L.filter (fun w => decide (w.2 = k)) = [] :=
       List.filter_eq_nil_iff.mpr (fun w hw => by simp [hL w hw, Ne.symm hk])
     rw [hnone]

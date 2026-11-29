@@ -113,7 +113,7 @@ theorem event_mono (μ : FiniteLaw α) {E F : α → Prop}
   intro x
   by_cases he : E x
   · simp [he, h x he]
-  · simp only [he, if_false]
+  · simp only [he, ite_false]
     split_ifs <;> norm_num
 
 theorem event_or_le (μ : FiniteLaw α) (E F : α → Prop) :
@@ -182,7 +182,7 @@ theorem upper_laplace (μ : FiniteLaw α) (f : α → ℝ) (b lam : ℝ) (hlam :
         apply μ.expect_mono
         intro x
         by_cases hx : b ≤ f x
-        · simp only [hx, if_true, mul_one]
+        · simp only [hx, ite_true, mul_one]
           exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hx hlam)
         · simp [hx, (Real.exp_pos (lam * f x)).le]
   have hm := mul_le_mul_of_nonneg_left h (Real.exp_pos (-lam * b)).le

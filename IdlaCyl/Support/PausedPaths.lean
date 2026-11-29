@@ -109,7 +109,7 @@ theorem settled_avoids_boundary_pauseOne (boundary : Set α) (s : PausedState se
   classical
   by_cases h : w.exitSite s.settled ∈ boundary
   · simpa [pauseOne, h] using hs
-  · simp only [pauseOne, if_neg h]
+  · simp only [pauseOne, ite_eq_right h]
     intro z hz
     rcases Finset.mem_insert.mp hz with hz | hz
     · subst z
@@ -122,7 +122,7 @@ theorem pending_on_boundary_pauseOne (boundary : Set α) (s : PausedState seed)
     ∀ p ∈ (pauseOne boundary s w).pending, p.position 0 ∈ boundary := by
   classical
   by_cases h : w.exitSite s.settled ∈ boundary
-  · simp only [pauseOne, if_pos h]
+  · simp only [pauseOne, ite_eq_left h]
     intro p hp
     rcases List.mem_append.mp hp with hp | hp
     · exact hs p hp

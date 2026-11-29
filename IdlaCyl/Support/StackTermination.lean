@@ -113,10 +113,10 @@ theorem potential_bump_le (route : Routing V) (initial : V → ℤ) (active : Se
   unfold potential
   rw [activeMass_bump route initial active u x hx, unused_bump]
   by_cases hprefix : u x < cutoff x
-  · simp only [if_pos hprefix]
+  · simp only [ite_eq_left hprefix]
     split_ifs <;> omega
   · have hdest := htail x hx (u x) (by omega)
-    simp only [if_neg hprefix, if_neg hdest]
+    simp only [ite_eq_right hprefix, ite_eq_right hdest]
     omega
 
 /-- Potential decrease telescopes along any legal finite word. -/
@@ -178,7 +178,7 @@ theorem greedy_legal (route : Routing V) (initial capacity : V → ℤ)
   | zero => trivial
   | succ n ih =>
       by_cases h : CanFire route initial capacity active u
-      · simp only [greedy, dif_pos h, LegalFrom]
+      · simp only [greedy, dite_eq_left h, LegalFrom]
         exact ⟨(Classical.choose_spec h).1, (Classical.choose_spec h).2,
           ih (bump u (Classical.choose h))⟩
       · simp [greedy, h, LegalFrom]
@@ -211,8 +211,8 @@ theorem greedy_stable (route : Routing V) (initial capacity : V → ℤ)
           simp only [Nat.cast_add, Nat.cast_one] at hf
           omega
         have hs := ih (bump u x) hm hnext
-        simpa only [greedy, dif_pos h, run_cons] using hs
-      · simp only [greedy, dif_neg h, run_nil]
+        simpa only [greedy, dite_eq_left h, run_cons] using hs
+      · simp only [greedy, dite_eq_right h, run_nil]
         exact stable_of_not_canFire route initial capacity active u h
 
 /-- Existence is proved by a total scheduler, not an assumed stable comparator. -/

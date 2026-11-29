@@ -129,7 +129,7 @@ theorem hor_small (m : ℕ) (hm : 0 < m) :
   have hsub : {ω : ℕ → ℤ | (Finset.filter (fun i => ω i = 0) (Finset.range (4 * m))).card < m} ⊆
       {ω : ℕ → ℤ | ∑ i ∈ Finset.range (4 * m), g (ω i) ≤ ((4 * m : ℕ) : ℝ) / 2 - m} := by
     intro ω hω
-    simp only [Set.mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     have hsum : ∑ i ∈ Finset.range (4 * m), g (ω i) =
         ((Finset.filter (fun i => ω i = 0) (Finset.range (4 * m))).card : ℝ) := by
       simp [hg_def, Finset.sum_boole]

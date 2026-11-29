@@ -36,7 +36,7 @@ def cycleBase (N : ℕ) (hN : 3 ≤ N) : Base where
     exact cycleGraph_connected
   vertexTransitive := by
     intro x y
-    haveI : NeZero N := ⟨by omega⟩
+    have : NeZero N := ⟨by omega⟩
     refine ⟨cycleRot (y - x), ?_⟩
     show x + (y - x) = y
     simp

@@ -35,13 +35,13 @@ theorem sum_clusterPlus_eq_slabSum_Icc (ω : TrajSeq B) (T : ℕ) (H : ℤ)
     calc
       _ = ∑ p ∈ clusterPlusFinset B ω T,
           if p ∈ clusterTraj B ω T then f p else 0 :=
-        Finset.sum_congr rfl fun p hp => (if_pos
+        Finset.sum_congr rfl fun p hp => (ite_eq_left
           (mem_clusterPlusFinset_cluster B ω T hp)).symm
       _ = _ := Finset.sum_subset hsub (fun p hp hn => by
         have hp1 := (Finset.mem_Icc.mp (Finset.mem_product.mp hp).2).1
         have hnc : p ∉ clusterTraj B ω T := fun hc =>
           hn ((mem_clusterPlusFinset_iff_cluster B ω T hp1).mpr hc)
-        exact if_neg hnc)
+        exact ite_eq_right hnc)
   rw [hsum]
   unfold Q slabSum
   exact (Finset.sum_product (Finset.univ : Finset B.V) (Finset.Icc (1 : ℤ) H)
@@ -80,7 +80,7 @@ theorem pairing_eq_slabSum (ω : TrajSeq B) (T : ℕ) (L H : ℤ)
     intro y hy
     have hmem (x : B.V) : (x, y) ∈ clusterTraj B ω T :=
       hlower (by change (y : ℝ) ≤ (L : ℝ); exact_mod_cast (Finset.mem_Icc.mp hy).2)
-    simp only [hmem, if_true, hf y]
+    simp only [hmem, ite_true, hf y]
   rw [hzero, zero_add]
 
 /-- On the literal shape event the pairing equals the finite-slab sum, once

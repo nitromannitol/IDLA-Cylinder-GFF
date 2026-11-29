@@ -45,7 +45,7 @@ theorem measurableSet_hitLevel_le_walk (h : ℤ) (n : ℕ) :
   have hset : {X : ℕ → Site B | hitLevel B h X ≤ (n : ℕ∞)}
       = ⋃ j ∈ Finset.range (n + 1), {X : ℕ → Site B | (X j).2 = h} := by
     ext X
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Finset.mem_range, exists_prop]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Finset.mem_range, exists_prop]
     rw [hitLevel_le_iff]
     constructor
     · rintro ⟨j, hj, hjh⟩
@@ -114,7 +114,7 @@ theorem integral_stoppedValue_of_ae_finite_of_bdd_before
   have key : ∀ ω, τ ω ≠ ⊤ → ∀ n : ℕ, (τ ω).toNat ≤ n →
       stoppedValue M (fun ω' => min (τ ω') (n : ℕ∞)) ω = M (τ ω).toNat ω := by
     intro ω hω n hn
-    have hcoe : ((τ ω).toNat : ℕ∞) = τ ω := ENat.coe_toNat hω
+    have hcoe : ((τ ω).toNat : ℕ∞) = τ ω := ENat.natCast_toNat hω
     have hle : τ ω ≤ (n : ℕ∞) := by rw [← hcoe]; exact_mod_cast hn
     have hmin : min (τ ω) (n : ℕ∞) = ((τ ω).toNat : ℕ∞) := by
       rw [hcoe]; exact min_eq_left hle
@@ -239,11 +239,11 @@ theorem sum_hitProb_mul_f (S : SpectralData B) (h : ℤ) (p : Site B) (hp : p.2 
     have hG : firstHitSite B h X = ((firstHitSite B h X).1, h) := Prod.ext rfl hv
     rw [Finset.sum_eq_single (firstHitSite B h X).1
       (fun z _ hz => by
-        simp only [Set.indicator_apply, Set.mem_setOf_eq]
-        rw [if_neg (fun heq => hz (congrArg Prod.fst heq).symm), mul_zero])
+        simp only [Set.indicator_apply, Set.mem_ofPred_eq]
+        rw [ite_eq_right (fun heq => hz (congrArg Prod.fst heq).symm), mul_zero])
       (fun hn => absurd (Finset.mem_univ _) hn)]
-    simp only [Set.indicator_apply, Set.mem_setOf_eq]
-    rw [if_pos hG, mul_one]
+    simp only [Set.indicator_apply, Set.mem_ofPred_eq]
+    rw [ite_eq_left hG, mul_one]
   have hmeas : ∀ z : B.V, MeasurableSet {X : ℕ → Site B | firstHitSite B h X = (z, h)} :=
     fun z => measurableSet_firstHit B (z, h)
   have hint : ∫ X, S.f k (firstHitSite B h X).1 ∂(walkPathLaw B p)
@@ -311,8 +311,8 @@ theorem spectral_complete (S : SpectralData B) (z w : B.V) :
       _ = if 1 + (i : ℕ) = 1 + (j : ℕ) then 1 else 0 := hx
       _ = if i = j then 1 else 0 := by
         by_cases hij : i = j
-        · rw [if_pos hij, if_pos (hxi.mpr hij)]
-        · rw [if_neg hij, if_neg (fun h => hij (hxi.mp h))]
+        · rw [ite_eq_left hij, ite_eq_left (hxi.mpr hij)]
+        · rw [ite_eq_right hij, ite_eq_right (fun h => hij (hxi.mp h))]
   -- hence the transpose-product is the identity as well, which is the completeness relation
   have hMM' : Matrix.transpose M * M = 1 := mul_eq_one_comm.mp hMM
   have hT := congrFun (congrFun hMM' (e z)) (e w)
@@ -407,10 +407,10 @@ theorem sum_sq_modes (B : Base) (S : SpectralData B) (c : ℕ → ℝ) (T : Fins
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun k hk => ?_
         rw [Finset.sum_eq_single k]
-        · rw [if_pos rfl]
+        · rw [ite_eq_left rfl]
           ring
         · intro l _ hl
-          rw [if_neg (fun h => hl h.symm), mul_zero, mul_zero]
+          rw [ite_eq_right (fun h => hl h.symm), mul_zero, mul_zero]
         · intro hk'
           exact absurd hk hk'
 
@@ -487,7 +487,7 @@ theorem hitProb_tv (B : Base) (S : SpectralData B) (h : ℤ) (p : Site B) (hp : 
       ≤ (Real.exp (-(S.qk 2) * ((h : ℝ) - p.2))) ^ 2 * ((B.card : ℝ) - 1) := by
     have hF : ∑ k ∈ Finset.Icc 2 B.card, S.f k p.1 ^ 2 = (B.card : ℝ) - 1 := by
       have hc := spectral_complete B S p.1 p.1
-      rw [if_pos rfl, mul_one, hI, Finset.sum_insert hnot, S.f_one p.1] at hc
+      rw [ite_eq_left rfl, mul_one, hI, Finset.sum_insert hnot, S.f_one p.1] at hc
       simp only [sq]
       linarith
     rw [← hF, Finset.mul_sum]

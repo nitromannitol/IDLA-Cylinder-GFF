@@ -81,7 +81,7 @@ theorem measurable_stoppedSettleSite (h : ℤ) (t : ℕ) :
                 exitSite' B ((R B 0 ∪ Set.range s) ∩ R B ((h : ℝ) - 1)) (ω t) = q}) := by
       ext ω
       simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iUnion, Set.mem_inter_iff,
-        Set.mem_setOf_eq]
+        Set.mem_ofPred_eq]
       constructor
       · intro hq
         refine ⟨fun j => stoppedSettleSite B h ω j, fun j => rfl, ?_⟩
@@ -99,7 +99,7 @@ theorem measurable_stoppedSettleSite (h : ℤ) (t : ℕ) :
     · have h1 : {ω : TrajSeq B | ∀ j : Fin t, stoppedSettleSite B h ω j = s j}
           = ⋂ j : Fin t, (fun ω : TrajSeq B => stoppedSettleSite B h ω j) ⁻¹' {s j} := by
         ext ω
-        simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff]
+        simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff]
       rw [h1]
       exact MeasurableSet.iInter fun j => ih (j : ℕ) j.isLt (measurableSet_singleton (s j))
     · exact ((measurable_exitSite' B ((R B 0 ∪ Set.range s) ∩ R B ((h : ℝ) - 1))).comp
@@ -149,10 +149,10 @@ theorem measurableSet_mem_stoppedCluster_filtration (h : ℤ) {j k : ℕ} (hjk :
       = {ω : TrajSeq B | p ∈ R B 0} ∪
         ⋃ i ∈ Finset.range j, {ω : TrajSeq B | stoppedSettleSite B h ω i = p} := by
     ext ω
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [stoppedCluster_eq_union]
     simp only [Finset.mem_coe, Set.mem_union, Finset.mem_image, Finset.mem_range,
-      Set.mem_iUnion, exists_prop, Set.mem_setOf_eq]
+      Set.mem_iUnion, exists_prop, Set.mem_ofPred_eq]
   rw [hset]
   refine MeasurableSet.union (MeasurableSet.const (p ∈ R B 0)) ?_
   refine MeasurableSet.biUnion (Finset.range j).countable_toSet fun i hi => ?_
@@ -259,7 +259,7 @@ theorem condDistrib_stoppedSettleSites_omega (h : ℤ) (k : ℕ) :
   have hκ : Measure.map (fun ω => (X ω, Y ω)) (idlaMeasure B)
       = Measure.map X (idlaMeasure B) ⊗ₘ Kernel.const _ (walkLawUniform B) := by
     rw [hprod, hmapY, Measure.compProd_const]
-  have hres := condDistrib_ae_eq_of_measure_eq_compProd (μ := idlaMeasure B) X hY hκ
+  have hres := condDistrib_ae_eq_of_measure_eq_compProd (μ := idlaMeasure B) hX.aemeasurable hY hκ
   have hconst : (⇑(Kernel.const ({j : ℕ // j < k} → Site B) (walkLawUniform B))
       : ({j : ℕ // j < k} → Site B) → Measure (ℕ → Site B)) = fun _ => walkLawUniform B :=
     funext fun x => Kernel.const_apply _ x
@@ -293,7 +293,7 @@ theorem condExp_stoppedSettleSite_eq_integral (h : ℤ) (k : ℕ) (f : Site B �
                 f (exitSite' B ((R B 0 ∪ Set.range s) ∩ R B ((h : ℝ) - 1)) w) < c} := by
       ext p
       simp only [Set.mem_preimage, Set.mem_Iio, Set.mem_iUnion, Set.mem_prod,
-        Set.mem_singleton_iff, Set.mem_setOf_eq, g]
+        Set.mem_singleton_iff, Set.mem_ofPred_eq, g]
       constructor
       · intro hp
         exact ⟨p.1, rfl, hp⟩

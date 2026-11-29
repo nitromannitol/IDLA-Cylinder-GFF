@@ -66,7 +66,7 @@ theorem silvestri_prop2_of_pairFamily
           ≤ ENNReal.ofReal (holdFail B ^ attempts m γ) := by
       intro t _
       unfold silvestriPairLaw pairLawTot
-      rw [if_pos (And.intro (silvestriStarts_height_le B T s hs t)
+      rw [ite_eq_left (And.intro (silvestriStarts_height_le B T s hs t)
         (silvestriStarts_height_le B T s' hs' t))]
       exact hfail B hN6 (attempts m γ) hKN _ _
         (silvestriStarts_height_le B T s hs t) (silvestriStarts_height_le B T s' hs' t)

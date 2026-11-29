@@ -37,6 +37,6 @@ theorem pr_exchange_v2_nonvacuity (B : Base) :
     have hsite := congrArg (fun X => (X 0).2) heq
     norm_num at hsite
   · intro i _ hi
-    simp only [hi, if_false]
+    simp only [hi, ite_false]
 
 end IdlaCyl.Frozen

@@ -23,7 +23,7 @@ theorem measurable_extend (n : ℕ) (tail : ℕ → α) :
   induction n with
   | zero => exact measurable_const
   | succ n ih =>
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro j
     cases j with
     | zero => exact measurable_fst

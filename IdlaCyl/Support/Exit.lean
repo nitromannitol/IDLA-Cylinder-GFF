@@ -81,7 +81,7 @@ theorem measurable_exitSite' (B : Base) (S : Set (Site B)) : Measurable (exitSit
     have hset : {X : ℕ → Site B | exitTime' B S X = (⊤ : ℕ∞)}
         = ⋂ j : ℕ, (fun X : ℕ → Site B => X j) ⁻¹' S := by
       ext X
-      simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage]
+      simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage]
       constructor
       · intro h j
         exact not_not.mp (MeasureTheory.hittingAfter_eq_top_iff.mp h j (Nat.zero_le j))
@@ -95,7 +95,7 @@ theorem measurable_exitSite' (B : Base) (S : Set (Site B)) : Measurable (exitSit
           (fun X : ℕ → Site B => X (WithTop.untopA t)) ⁻¹' {p} := by
     ext X
     simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iUnion, Set.mem_inter_iff,
-      Set.mem_setOf_eq]
+      Set.mem_ofPred_eq]
     constructor
     · intro hX
       exact ⟨exitTime' B S X, rfl, hX⟩

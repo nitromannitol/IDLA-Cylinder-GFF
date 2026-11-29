@@ -50,7 +50,7 @@ theorem lam_two_pow_sum_f_two (B : Base) (S : SpectralData B) :
   have hN0 : (B.card : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   have h := S.orthonormal 1 2 le_rfl (by omega) (by norm_num) (by omega)
   simp only [S.f_one, one_mul] at h
-  rw [if_neg (show ¬ (1 : ℕ) = 2 by norm_num)] at h
+  rw [ite_eq_right (show ¬ (1 : ℕ) = 2 by norm_num)] at h
   exact (mul_eq_zero.mp h).resolve_left (one_div_ne_zero hN0)
 
 /-- The total variation distance written as an `ℓ¹` norm of the centred kernel:

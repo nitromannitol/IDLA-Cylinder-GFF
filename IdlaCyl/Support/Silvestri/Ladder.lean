@@ -131,10 +131,10 @@ theorem ladderLaw_map_fst {Q : ℤ → Site B → Site B → Measure (Block B ×
     · filter_upwards [ae_valid_block_fst B hQ1 ℓ p p' hp hp',
         ae_valid_block_snd B hQ2 ℓ p p' hp hp'] with cc h1 h2
       by_cases hE : blockEnd B p cc.1 = blockEnd B p' cc.2
-      · rw [if_pos hE, Measure.map_map measurable_fst
+      · rw [ite_eq_left hE, Measure.map_map measurable_fst
           ((measurable_prepend_block B p cc.1).prodMk (measurable_prepend_block B p' cc.2))]
         rfl
-      · rw [if_neg hE, Measure.map_map measurable_fst
+      · rw [ite_eq_right hE, Measure.map_map measurable_fst
           ((measurable_prepend_block B p cc.1).prodMap (measurable_prepend_block B p' cc.2))]
         have hlt : (blockEnd B p cc.1).2 < ℓ + h := by
           rw [h1.2.2.1]
@@ -169,10 +169,10 @@ theorem ladderLaw_map_snd {Q : ℤ → Site B → Site B → Measure (Block B ×
     · filter_upwards [ae_valid_block_fst B hQ1 ℓ p p' hp hp',
         ae_valid_block_snd B hQ2 ℓ p p' hp hp'] with cc h1 h2
       by_cases hE : blockEnd B p cc.1 = blockEnd B p' cc.2
-      · rw [if_pos hE, Measure.map_map measurable_snd
+      · rw [ite_eq_left hE, Measure.map_map measurable_snd
           ((measurable_prepend_block B p cc.1).prodMk (measurable_prepend_block B p' cc.2)), hE]
         rfl
-      · rw [if_neg hE, Measure.map_map measurable_snd
+      · rw [ite_eq_right hE, Measure.map_map measurable_snd
           ((measurable_prepend_block B p cc.1).prodMap (measurable_prepend_block B p' cc.2))]
         have hlt : (blockEnd B p cc.1).2 < ℓ + h := by
           rw [h1.2.2.1]
@@ -255,21 +255,21 @@ theorem prepend_length_add (p : Site B) (c : Block B) (Y : ℕ → Site B)
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · simp [blockPath_length, hY0]
   · have hn : ¬ ((c : List (Site B)).length + m ≤ (c : List (Site B)).length) := by omega
-    rw [if_neg hn, Nat.add_sub_cancel_left]
+    rw [ite_eq_right hn, Nat.add_sub_cancel_left]
 
 /-- Entries of a prepended block up to its length are the entries of the block. -/
 theorem prepend_of_le_length (p : Site B) (c : Block B) (Y : ℕ → Site B) {k : ℕ}
     (hk : k ≤ (c : List (Site B)).length) :
     prepend B p c Y k = blockPath B p c k := by
   unfold prepend ghostSplicePath
-  rw [if_pos hk]
+  rw [ite_eq_left hk]
 
 /-- Entries of a prepended block beyond its length are entries of the continuation. -/
 theorem prepend_of_length_lt (p : Site B) (c : Block B) (Y : ℕ → Site B) {k : ℕ}
     (hk : (c : List (Site B)).length < k) :
     prepend B p c Y k = Y (k - (c : List (Site B)).length) := by
   unfold prepend ghostSplicePath
-  rw [if_neg (Nat.not_le.mpr hk)]
+  rw [ite_eq_right (Nat.not_le.mpr hk)]
 
 /-- The entries of a valid block up to its end lie at height at most the target level. -/
 theorem validBlock_height_le {ℓ : ℤ} {p : Site B} {c : Block B} (hc : ValidBlock B ℓ p c)

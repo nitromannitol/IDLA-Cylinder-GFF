@@ -150,7 +150,7 @@ theorem assemble_skel_hors (p : Site B) (c : List (Site B))
       have e2 : hors p (q :: c) = hors q c := by simp [hors, h0]
       have hq : (p.1, p.2 + (q.2 - p.2)) = q := Prod.ext hv (by simp)
       rw [e1, e2]
-      simp only [assemble, h0, if_false]
+      simp only [assemble, h0, ite_false]
       rw [hq, ih q hc']
 
 /-- The heights of an assembled list depend only on the starting height and on the
@@ -216,7 +216,7 @@ theorem cylKernel_ver (p : Site B) {d : ℤ} (hd : d = -1 ∨ d = 1) :
   have h : (p.2 - (p.2 + d)).natAbs = 1 := by
     rcases hd with rfl | rfl <;> simp
   unfold cylKernel
-  rw [if_pos ⟨rfl, h⟩]
+  rw [ite_eq_left ⟨rfl, h⟩]
 
 /-- The product of the kernel entries along `p :: q :: c`, indexed as in
 `IdlaCyl.pathWeight`, splits off the first step. -/
@@ -257,14 +257,14 @@ theorem prod_cylKernel_assemble (τ : List ℤ) (p : Site B) (ws : List B.V)
         have ih' := ih (w, p.2) ws' hτ' hws'
         simp only [assemble, ↓reduceIte, List.length_cons]
         rw [prod_getD_cons, ih', cylKernel_hor, skelWeight_cons]
-        simp only [listPathWeight, if_true]
+        simp only [listPathWeight, ite_true]
         ring
     · have hd' : d = -1 ∨ d = 1 := by
         rcases hτ d (by simp) with h | h | h <;> omega
       have hws' : ws.length = τ.count 0 := by simpa [hd] using hws
       simp only [assemble, hd, ↓reduceIte, List.length_cons]
       rw [prod_getD_cons, ih (p.1, p.2 + d) ws hτ' hws', cylKernel_ver p hd', skelWeight_cons]
-      simp only [if_false, hd]
+      simp only [ite_false, hd]
       ring
 
 /-- The weight of an assembled list is `ENNReal.ofReal` of the skeleton weight times

@@ -134,7 +134,7 @@ theorem apriori_tail_le (C : ℝ) (hC : 0 < C)
             ENNReal.ofReal (N : ℝ) * (ENNReal.ofReal q) ^ m.toNat else 0) := by
     refine ENNReal.tsum_le_tsum fun m => ?_
     by_cases hm : β * Real.log (N : ℝ) < (m : ℝ)
-    · rw [if_pos hm, if_pos hm]
+    · rw [ite_eq_left hm, ite_eq_left hm]
       have hmpos : (0 : ℤ) < m := by exact_mod_cast (hh.trans_lt hm)
       have hmcast : (m.toNat : ℝ) = (m : ℝ) := by
         exact_mod_cast Int.toNat_of_nonneg hmpos.le
@@ -151,7 +151,7 @@ theorem apriori_tail_le (C : ℝ) (hC : 0 < C)
       rw [hjeq, ← ENNReal.ofReal_pow hq0.le,
         ← ENNReal.ofReal_mul (Nat.cast_nonneg N)]
       exact ENNReal.ofReal_le_ofReal hbound
-    · rw [if_neg hm, if_neg hm]
+    · rw [ite_eq_right hm, ite_eq_right hm]
   have hgeom := tsum_geom_tail (β * Real.log (N : ℝ)) hh
     (ENNReal.ofReal (N : ℝ)) (ENNReal.ofReal q)
     (ne_of_gt (ENNReal.ofReal_pos.mpr hq0))

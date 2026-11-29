@@ -243,9 +243,9 @@ theorem explicit_endpoint (B : Base) (S : SpectralData B) (hN : 2 ≤ B.card) (H
       ∀ j, (External.silvestriStarts B T s0 j).2 ≤ 0 := by
     intro s0 hs0 j
     by_cases hj : j < T
-    · simp only [External.silvestriStarts, dif_pos hj]
+    · simp only [External.silvestriStarts, dite_eq_left hj]
       exact hs0 _
-    · simp only [External.silvestriStarts, dif_neg hj]
+    · simp only [External.silvestriStarts, dite_eq_right hj]
       exact le_refl _
   have hQ : ∀ x x' : Site B, x.2 ≤ 0 → x'.2 ≤ 0 → IsProbabilityMeasure (explicitPair B H x x') :=
     fun x x' hx hx' => explicitPair_isProbability B H hH x x' hx hx'
@@ -259,7 +259,7 @@ theorem explicit_endpoint (B : Base) (S : SpectralData B) (hN : 2 ≤ B.card) (H
       {x | ¬ pairGood B (H : ℝ) x.1 x.2} ≤ ENNReal.ofReal (explicitEta B S H) := by
     intro t _
     unfold silvestriPairLaw pairLawTot
-    rw [if_pos ⟨hstart s hs t, hstart s' hs' t⟩]
+    rw [ite_eq_left ⟨hstart s hs t, hstart s' hs' t⟩]
     exact explicitPair_fail_le B S hN H hH _ _ (hstart s hs t) (hstart s' hs' t)
   have hdiag := silvestriJ_diag_ge B (explicitPair B H) hQ T F s s' (H : ℝ) hF
     (ENNReal.ofReal (explicitEta B S H)) hε

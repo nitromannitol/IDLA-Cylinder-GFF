@@ -129,7 +129,7 @@ theorem particles_bump (route : Routing V) (initial : V → ℤ)
   · subst y
     simp only [bump_same, Nat.cast_add, Nat.cast_one, ↓reduceIte]
     ring
-  · simp only [bump_other u hy, if_neg hy]
+  · simp only [bump_other u hy, ite_eq_right hy]
     ring
 
 /-- One legal firing preserves nonnegative particle counts. -/
@@ -145,7 +145,7 @@ theorem particles_bump_nonneg (route : Routing V) (initial capacity : V → ℤ)
   · subst y
     simp only
     split_ifs <;> omega
-  · simp only [if_neg heq]
+  · simp only [ite_eq_right heq]
     split_ifs <;> omega
 
 /-- Exact conservation, counting inactive sites as particle reservoirs. -/

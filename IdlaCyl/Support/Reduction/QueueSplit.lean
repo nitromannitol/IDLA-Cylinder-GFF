@@ -26,11 +26,11 @@ theorem queue_interval_count (B : Base) (L : List (Site B)) (a b : ℤ) :
     rw [Finset.sum_add_distrib]
     simp only [Finset.sum_ite_eq, Finset.mem_Icc]
     by_cases hz : a ≤ z.2 ∧ z.2 ≤ b
-    · rw [List.filter_cons_of_pos (p := fun w : Site B => decide (a ≤ w.2 ∧ w.2 ≤ b)) (decide_eq_true hz), List.length_cons, ih, if_pos hz]
+    · rw [List.filter_cons_of_pos (p := fun w : Site B => decide (a ≤ w.2 ∧ w.2 ≤ b)) (decide_eq_true hz), List.length_cons, ih, ite_eq_left hz]
       omega
     · rw [List.filter_cons_of_neg (p := fun w : Site B => decide (a ≤ w.2 ∧ w.2 ≤ b))
           (by simpa only [decide_eq_true_eq] using hz),
-        ih, if_neg hz, Nat.zero_add]
+        ih, ite_eq_right hz, Nat.zero_add]
 
 /-- The successful queue splits into exact deep and shallow counts. -/
 theorem goodPaused_split_counts (B : Base) (M β ℓ ρ : ℕ) (hβ : β ≤ ℓ)
@@ -56,7 +56,7 @@ theorem goodPaused_split_counts (B : Base) (M β ℓ ρ : ℕ) (hβ : β ≤ ℓ
         (M - B.card) * K := by
     have hpoint (k : ℤ) (hk : k ∈ Finset.Icc (1 : ℤ) (K : ℤ)) :
         mobileOnLayer B s.1.2 k = M - B.card := by
-      rw [hs.2.2, if_pos]
+      rw [hs.2.2, ite_eq_left]
       have hh := Finset.mem_Icc.mp hk
       exact ⟨hh.1, hh.2.trans (by exact_mod_cast hK)⟩
     rw [Finset.sum_congr rfl hpoint, Finset.sum_const, nsmul_eq_mul]

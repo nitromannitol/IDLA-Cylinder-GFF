@@ -59,7 +59,7 @@ theorem condDistrib_settleSites_omega (B : Base) (k : ℕ) :
   have hκ : Measure.map (fun ω => (X ω, Y ω)) (idlaMeasure B)
       = Measure.map X (idlaMeasure B) ⊗ₘ Kernel.const _ (walkLawUniform B) := by
     rw [hprod, hmapY, Measure.compProd_const]
-  have hres := condDistrib_ae_eq_of_measure_eq_compProd (μ := idlaMeasure B) X hY hκ
+  have hres := condDistrib_ae_eq_of_measure_eq_compProd (μ := idlaMeasure B) hX.aemeasurable hY hκ
   have hconst : (⇑(Kernel.const ({j : ℕ // j < k} → Site B) (walkLawUniform B))
       : ({j : ℕ // j < k} → Site B) → Measure (ℕ → Site B)) = fun _ => walkLawUniform B :=
     funext fun x => Kernel.const_apply _ x
@@ -110,7 +110,7 @@ theorem condExp_settleSite_eq_integral (B : Base) (k : ℕ) (f : Site B → ℝ)
               {w : ℕ → Site B | f (exitSite' B (R B 0 ∪ Set.range s) w) < c} := by
       ext p
       simp only [Set.mem_preimage, Set.mem_Iio, Set.mem_iUnion, Set.mem_prod,
-        Set.mem_singleton_iff, Set.mem_setOf_eq, g]
+        Set.mem_singleton_iff, Set.mem_ofPred_eq, g]
       constructor
       · intro hp
         exact ⟨p.1, rfl, hp⟩

@@ -41,7 +41,7 @@ theorem sum_eigenmode_eq_zero (S : SpectralData B) (k : ℕ)
   have hh := S.orthonormal 1 k (by omega) (by omega) (by omega) hkN
   have hN : (B.card : ℝ) ≠ 0 := by
     exact_mod_cast (show B.card ≠ 0 by change Fintype.card B.V ≠ 0; have := B.nontrivial; omega)
-  simp only [S.f_one, one_mul, if_neg (show 1 ≠ k by omega)] at hh
+  simp only [S.f_one, one_mul, ite_eq_right (show 1 ≠ k by omega)] at hh
   exact (mul_eq_zero.mp hh).resolve_left (one_div_ne_zero hN)
 
 /-- The test function has zero horizontal average on every layer. -/

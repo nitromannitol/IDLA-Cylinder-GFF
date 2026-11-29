@@ -64,7 +64,7 @@ lemma eventually_eigen_upper (d : ℕ) (hd : 1 ≤ d)
   let r := shell d hd k
   filter_upwards [eventually_energy_upper d r u hu, eventually_gt_atTop (2 * r),
     eventually_ge_atTop k] with n henergy hn hnk
-  haveI : NeZero (n + 3) := ⟨by omega⟩
+  have : NeZero (n + 3) := ⟨by omega⟩
   have hkn : k ≤ (n + 3) ^ d :=
     (show k ≤ n + 3 by omega).trans (Nat.le_self_pow (by omega : d ≠ 0) (n + 3))
   let j : Fin ((n + 3) ^ d) := ⟨k - 1, by omega⟩
@@ -97,7 +97,7 @@ lemma eventually_eigen_lower (d : ℕ) (hd : 1 ≤ d)
   have hRl : l < (8 / (d : ℝ)) * R := by
     exact (div_lt_iff₀ hcpos).mp hR |>.trans_eq (mul_comm _ _)
   filter_upwards [eventually_energy_lower d R r l hl, eventually_ge_atTop k] with n henergy hnk
-  haveI : NeZero (n + 3) := ⟨by omega⟩
+  have : NeZero (n + 3) := ⟨by omega⟩
   have hkn : k ≤ (n + 3) ^ d :=
     (show k ≤ n + 3 by omega).trans (Nat.le_self_pow (by omega : d ≠ 0) (n + 3))
   let j : Fin ((n + 3) ^ d) := ⟨k - 1, by omega⟩

@@ -116,7 +116,7 @@ theorem pauseOne_support_subset (boundary : Set α) (s : PausedState seed)
   have hx : w.exitSite s.settled ∈ settle A w :=
     settle_mono w hs (Finset.mem_insert_self _ _)
   by_cases hb : w.exitSite s.settled ∈ boundary
-  · simp only [pauseOne, if_pos hb]
+  · simp only [pauseOne, ite_eq_left hb]
     refine ⟨fun z hz => subset_settle A w (hs hz), ?_⟩
     intro p hmem
     rcases List.mem_append.mp hmem with hmem | hmem
@@ -124,7 +124,7 @@ theorem pauseOne_support_subset (boundary : Set α) (s : PausedState seed)
     · have he : p = w.suffix (w.exitTime s.settled) := by simpa using hmem
       subst p
       simpa [suffix_start, exitSite] using hx
-  · simp only [pauseOne, if_neg hb]
+  · simp only [pauseOne, ite_eq_right hb]
     exact ⟨settle_mono w hs, fun p hmem => subset_settle A w (hp p hmem)⟩
 
 theorem pauseAll_support_subset (boundary : Set α) (s : PausedState seed)

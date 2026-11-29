@@ -25,7 +25,7 @@ theorem measurable_collect (n : ℕ) : Measurable (collect (α := α) n) := by
   | zero => exact measurable_const
   | succ n ih =>
     exact (measurable_pi_apply 0).prodMk
-      (ih.comp (measurable_pi_lambda _ fun i => measurable_pi_apply i.succ))
+      (ih.comp (Measurable.of_eval fun i => measurable_pi_apply i.succ))
 
 /-- The finite-vector assembly carries the usual finite product law to `law`. -/
 theorem measurePreserving_collect (μ : ℕ → Measure α) [∀ i, IsProbabilityMeasure (μ i)]
@@ -53,7 +53,7 @@ def take (n : ℕ) (ω : ℕ → α) : Space α n := collect n (fun i => ω i)
 
 /-- Prefix restriction is measurable. -/
 theorem measurable_take (n : ℕ) : Measurable (take (α := α) n) :=
-  (measurable_collect n).comp (measurable_pi_lambda _ fun i => measurable_pi_apply (i : ℕ))
+  (measurable_collect n).comp (Measurable.of_eval fun i => measurable_pi_apply (i : ℕ))
 
 /-- Prefix restriction sends the infinite product to its genuine finite marginal law. -/
 theorem measurePreserving_take (μ : ℕ → Measure α) [∀ i, IsProbabilityMeasure (μ i)]

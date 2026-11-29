@@ -61,7 +61,7 @@ theorem measurable_cylStep_pair (B : Base) :
 measurable function of the driver `w`. -/
 theorem measurable_cylPath (B : Base) (x : Site B) :
     Measurable (fun w : WalkDriver => cylPath B x w) := by
-  refine measurable_pi_lambda _ fun k => ?_
+  refine Measurable.of_eval fun k => ?_
   induction k with
   | zero => exact measurable_const
   | succ k ih =>

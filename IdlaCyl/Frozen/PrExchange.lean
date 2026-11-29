@@ -72,8 +72,8 @@ lemma pr_exchange_subset_step (P : Finset (Site B)) (d : StepDriver) :
     P ⊆ pr_exchange_step B P d := by
   rw [pr_exchange_step]
   by_cases h : 1 ≤ (pr_exchange_stepSite B P d).2
-  · rw [if_pos h]; exact Finset.subset_insert _ _
-  · rw [if_neg h]
+  · rw [ite_eq_left h]; exact Finset.subset_insert _ _
+  · rw [ite_eq_right h]
 
 lemma pr_exchange_exitTime_le_coe_of_not_mem {S : Set (Site B)} {X : ℕ → Site B} {j : ℕ}
     (hj : X j ∉ S) : exitTime B S X ≤ (j : ℕ∞) := by
@@ -109,7 +109,7 @@ lemma pr_exchange_exitTime_ne_top_iff {S : Set (Site B)} {X : ℕ → Site B} :
     rw [Set.not_nonempty_iff_eq_empty.mp hne, Set.image_empty, sInf_empty]
   · rintro ⟨n, hn⟩ h
     have := pr_exchange_exitTime_eq_coe_sInf (B := B) (S := S) (X := X) ⟨n, hn⟩
-    rw [this] at h; exact ENat.coe_ne_top _ h
+    rw [this] at h; exact ENat.natCast_ne_top _ h
 
 lemma pr_exchange_exitSite_not_mem {S : Set (Site B)} (d : StepDriver)
     (h : exitTime B S (stepWalk B d) ≠ ⊤) : exitSite B S d ∉ S := by
@@ -118,7 +118,7 @@ lemma pr_exchange_exitSite_not_mem {S : Set (Site B)} (d : StepDriver)
     (pr_exchange_exitTime_ne_top_iff (B := B) (S := S) (X := X)).mp h
   have hcoe : exitTime B S X = ((sInf {n : ℕ | X n ∉ S} : ℕ) : ℕ∞) :=
     pr_exchange_exitTime_eq_coe_sInf (B := B) hne
-  have htoNat : (exitTime B S X).toNat = sInf {n : ℕ | X n ∉ S} := by rw [hcoe, ENat.toNat_coe]
+  have htoNat : (exitTime B S X).toNat = sInf {n : ℕ | X n ∉ S} := by rw [hcoe, ENat.toNat_natCast]
   have hmem : sInf {n : ℕ | X n ∉ S} ∈ {n : ℕ | X n ∉ S} := csInf_mem hne
   show X (exitTime B S X).toNat ∉ S
   rw [htoNat]; exact hmem
@@ -129,7 +129,7 @@ lemma pr_exchange_exitSite_mem_of_lt {S S' : Set (Site B)} {X : ℕ → Site B}
   have hle : exitTime B S' X ≤ ((exitTime B S X).toNat : ℕ∞) :=
     pr_exchange_exitTime_le_coe_of_not_mem (B := B) hmem
   have hcoe : ((exitTime B S X).toNat : ℕ∞) = exitTime B S X :=
-    ENat.coe_toNat (lt_of_lt_of_le h le_top).ne
+    ENat.natCast_toNat (lt_of_lt_of_le h le_top).ne
   rw [hcoe] at hle; exact not_lt.mpr hle h
 
 lemma pr_exchange_step_sdiff_card_le (P Q : Finset (Site B)) (d : StepDriver) :
@@ -172,7 +172,7 @@ lemma pr_exchange_step_sdiff_card_le (P Q : Finset (Site B)) (d : StepDriver) :
     have hzP1 : 1 ≤ (exitSite B (R B 0 ∪ (P : Set (Site B))) d).2 := by
       by_contra h
       exact hzP_notR0 ((pr_exchange_stepSite_mem_R0 (B := B) (P := P) (d := d)).mpr h)
-    rw [if_pos hzP1]
+    rw [ite_eq_left hzP1]
     apply Finset.card_le_card
     intro x hx
     rw [Finset.mem_sdiff] at hx ⊢
@@ -191,11 +191,11 @@ lemma pr_exchange_step_sdiff_card_le (P Q : Finset (Site B)) (d : StepDriver) :
     rw [Finset.mem_sdiff] at hx ⊢
     obtain ⟨hxP, hxQ⟩ := hx
     by_cases hc : 1 ≤ (exitSite B (R B 0 ∪ (Q : Set (Site B))) d).2
-    · rw [if_pos hc] at hxP hxQ
+    · rw [ite_eq_left hc] at hxP hxQ
       rcases Finset.mem_insert.mp hxP with hxz | hxP
       · exact absurd (hxz ▸ Finset.mem_insert_self _ _) hxQ
       · exact ⟨hxP, fun hq => hxQ (Finset.mem_insert_of_mem hq)⟩
-    · rw [if_neg hc] at hxP hxQ
+    · rw [ite_eq_right hc] at hxP hxQ
       exact ⟨hxP, hxQ⟩
   · have hτQne : exitTime B (R B 0 ∪ (Q : Set (Site B))) (stepWalk B d) ≠ ⊤ := by
       rw [← hX, ← hτQ]; exact (lt_of_lt_of_le hgt le_top).ne
@@ -222,7 +222,7 @@ lemma pr_exchange_step_sdiff_card_le (P Q : Finset (Site B)) (d : StepDriver) :
       exact hzQ_notR0 ((pr_exchange_stepSite_mem_R0 (B := B) (P := Q) (d := d)).mpr h)
     have hzQ_mem_diff : exitSite B (R B 0 ∪ (Q : Set (Site B))) d ∈ P \ Q :=
       Finset.mem_sdiff.mpr ⟨hzQ_memP, hzQ_notQ⟩
-    rw [if_pos hzQ1]
+    rw [ite_eq_left hzQ1]
     have hsub : (if 1 ≤ (exitSite B (R B 0 ∪ (P : Set (Site B))) d).2
           then insert (exitSite B (R B 0 ∪ (P : Set (Site B))) d) P else P)
         \ (insert (exitSite B (R B 0 ∪ (Q : Set (Site B))) d) Q) ⊆
@@ -235,12 +235,12 @@ lemma pr_exchange_step_sdiff_card_le (P Q : Finset (Site B)) (d : StepDriver) :
       have hxnezQ : x ≠ exitSite B (R B 0 ∪ (Q : Set (Site B))) d :=
         fun h => hxQ (h ▸ Finset.mem_insert_self _ _)
       by_cases hzP : 1 ≤ (exitSite B (R B 0 ∪ (P : Set (Site B))) d).2
-      · rw [if_pos hzP, Finset.mem_insert] at hxP
+      · rw [ite_eq_left hzP, Finset.mem_insert] at hxP
         rcases hxP with hxz | hxP
         · rw [hxz]; exact Finset.mem_union_right _ (Finset.mem_singleton_self _)
         · exact Finset.mem_union_left _ (Finset.mem_erase.mpr
             ⟨hxnezQ, Finset.mem_sdiff.mpr ⟨hxP, hxnQ⟩⟩)
-      · rw [if_neg hzP] at hxP
+      · rw [ite_eq_right hzP] at hxP
         exact Finset.mem_union_left _ (Finset.mem_erase.mpr
           ⟨hxnezQ, Finset.mem_sdiff.mpr ⟨hxP, hxnQ⟩⟩)
     calc
@@ -269,11 +269,11 @@ lemma pr_exchange_step_sdiff_card_le_one (P : Finset (Site B)) (d d' : StepDrive
     by_contra hxz
     rw [pr_exchange_step] at hxP
     by_cases h : 1 ≤ (pr_exchange_stepSite B P d).2
-    · rw [if_pos h] at hxP
+    · rw [ite_eq_left h] at hxP
       rcases Finset.mem_insert.mp hxP with h' | h'
       · exact hxz h'
       · exact hxQ (pr_exchange_subset_step B P d' h')
-    · rw [if_neg h] at hxP
+    · rw [ite_eq_right h] at hxP
       exact hxQ (pr_exchange_subset_step B P d' hxP)
   calc (pr_exchange_step B P d \ pr_exchange_step B P d').card
       ≤ ({pr_exchange_stepSite B P d} : Finset (Site B)).card := Finset.card_le_card hsub
@@ -300,10 +300,10 @@ lemma pr_exchange_coe_step (P : Finset (Site B)) (d : StepDriver) :
       = (P : Set (Site B)) ∪ ({pr_exchange_stepSite B P d} ∩ {p : Site B | 1 ≤ p.2}) := by
   rw [pr_exchange_step]
   by_cases h : 1 ≤ (pr_exchange_stepSite B P d).2
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     ext p
     simp only [Finset.coe_insert, Set.mem_insert_iff, Set.mem_union, Set.mem_singleton_iff,
-      Set.mem_inter_iff, Set.mem_setOf_eq, Finset.mem_coe]
+      Set.mem_inter_iff, Set.mem_ofPred_eq, Finset.mem_coe]
     constructor
     · rintro (rfl | hp)
       · exact Or.inr ⟨rfl, h⟩
@@ -311,9 +311,9 @@ lemma pr_exchange_coe_step (P : Finset (Site B)) (d : StepDriver) :
     · rintro (hp | ⟨rfl, -⟩)
       · exact Or.inr hp
       · exact Or.inl rfl
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     ext p
-    simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_inter_iff, Set.mem_setOf_eq,
+    simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_inter_iff, Set.mem_ofPred_eq,
       Finset.mem_coe]
     constructor
     · intro hp; exact Or.inl hp
@@ -339,7 +339,7 @@ lemma pr_exchange_clusterPlus_succ (ω : Driver) (t : ℕ) :
   unfold clusterPlus
   rw [cluster_succ]
   ext p
-  simp only [Set.mem_inter_iff, Set.mem_union, Set.mem_setOf_eq, Set.mem_singleton_iff]
+  simp only [Set.mem_inter_iff, Set.mem_union, Set.mem_ofPred_eq, Set.mem_singleton_iff]
   tauto
 
 lemma pr_exchange_grow_eq_clusterPlus (ω : Driver) (t : ℕ) :
@@ -349,7 +349,7 @@ lemma pr_exchange_grow_eq_clusterPlus (ω : Driver) (t : ℕ) :
       rw [List.range_zero, List.map_nil, pr_exchange_grow_nil, clusterPlus, cluster_zero]
       ext p
       simp only [Finset.coe_empty, Set.mem_empty_iff_false, Set.mem_inter_iff, mem_R,
-        Set.mem_setOf_eq]
+        Set.mem_ofPred_eq]
       constructor
       · intro h; exact h.elim
       · rintro ⟨h0, h1⟩

@@ -110,7 +110,7 @@ private theorem outerExitCell_cover (B : Base) (a : ℤ) (F : Finset (Site B))
   filter_upwards [outerStackWalk_ae_exit_ne_top B a F p] with r hr
   let n := (exitTime' B (R B (a : ℝ) ∪ (F : Set (Site B))) (outerStackWalk B p r)).toNat
   have hn : exitTime' B (R B (a : ℝ) ∪ (F : Set (Site B))) (outerStackWalk B p r) =
-      (n : ℕ∞) := (ENat.coe_toNat hr).symm
+      (n : ℕ∞) := (ENat.natCast_toNat hr).symm
   refine ⟨⟨n, Preorder.frestrictLe n (outerStackWalk B p r)⟩, hn, ?_⟩
   intro i hi
   exact (ofPrefix_apply_coe B n (Preorder.frestrictLe n (outerStackWalk B p r))
@@ -170,9 +170,9 @@ theorem outerStack_exit_remainder_law (B : Base) (a : ℤ) (F : Finset (Site B))
   have hloc : Measurable loc := (measurable_exitSite' B A).comp (measurable_outerStackWalk B p)
   have hrem : Measurable rem := measurable_outerStackRemainder B A p
   haveI : IsProbabilityMeasure ((outerStackLaw B).map (fun r => (loc r, rem r))) :=
-    Measure.isProbabilityMeasure_map (hloc.prodMk hrem).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (hloc.prodMk hrem).aemeasurable).2 inferInstance
   haveI : IsProbabilityMeasure ((walkPathLaw B p).map (exitSite' B A)) :=
-    Measure.isProbabilityMeasure_map (measurable_exitSite' B A).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (measurable_exitSite' B A).aemeasurable).2 inferInstance
   apply Measure.ext_prod
   intro S U hS hU
   rw [Measure.map_apply (hloc.prodMk hrem) (hS.prod hU), Measure.prod_prod,
@@ -312,7 +312,7 @@ theorem outerStackPair_law (B : Base) (a : ℤ) (F : Finset (Site B)) (p q : Sit
 example (B : Base) (a : ℤ) (F : Finset (Site B)) (p q : Site B) :
     IsProbabilityMeasure ((outerStackLaw B).map (fun r => clusterCode B
       (outerStackPair B (R B (a : ℝ) ∪ (F : Set (Site B))) p q r))) :=
-  Measure.isProbabilityMeasure_map (measurable_outerStackPair B _ p q).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (measurable_outerStackPair B _ p q).aemeasurable).2 inferInstance
 
 end
 end IdlaCyl

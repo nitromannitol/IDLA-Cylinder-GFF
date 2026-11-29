@@ -153,7 +153,7 @@ noncomputable def walkPathLaw (x : Site B) : Measure (ℕ → Site B) :=
 
 instance walkPathLaw_isProbability (x : Site B) : IsProbabilityMeasure (walkPathLaw B x) := by
   rw [walkPathLaw]
-  haveI : IsProbabilityMeasure (Measure.dirac x : Measure (Site B)) := inferInstance
+  have : IsProbabilityMeasure (Measure.dirac x : Measure (Site B)) := inferInstance
   infer_instance
 
 end IdlaCyl

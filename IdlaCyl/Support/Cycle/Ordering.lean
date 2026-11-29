@@ -75,7 +75,7 @@ lemma diagonal_roots {N : ℕ} (v : Fin N → ℂ) :
 lemma spectral_values_perm (N : ℕ) (hN : 3 ≤ N) (S : SpectralData (cycleBase N hN)) :
     (List.ofFn (fun i : Fin N => S.lam (i.val + 1))).Perm
       (List.ofFn (fun i : Fin N => value N i.val)) := by
-  haveI : NeZero N := ⟨by omega⟩
+  have : NeZero N := ⟨by omega⟩
   have h := congrArg (fun p : Polynomial ℝ => p.map Complex.ofRealHom) (spectral_charpoly N hN S)
   rw [← Matrix.charpoly_map, ← Matrix.charpoly_map, Matrix.diagonal_map (map_zero Complex.ofRealHom),
     fourier_charpoly N hN] at h

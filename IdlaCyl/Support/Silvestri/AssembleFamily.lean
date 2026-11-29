@@ -114,8 +114,8 @@ theorem measurable_silvestriCoords (B : Base) :
     Measurable (fun ω : ℕ → (ℕ → Site B) × (ℕ → Site B) =>
       ((fun j => (ω j).1 : TrajSeq B), (fun j => (ω j).2 : TrajSeq B))) := by
   refine Measurable.prodMk ?_ ?_
-  · exact measurable_pi_lambda _ fun j => measurable_fst.comp (measurable_pi_apply j)
-  · exact measurable_pi_lambda _ fun j => measurable_snd.comp (measurable_pi_apply j)
+  · exact Measurable.of_eval fun j => measurable_fst.comp (measurable_pi_apply j)
+  · exact Measurable.of_eval fun j => measurable_snd.comp (measurable_pi_apply j)
 
 /-- The first marginal of `silvestriJ` is the fixed-start process law of the first
 starts. -/
@@ -133,7 +133,7 @@ theorem silvestriJ_map_fst (B : Base)
     funext fun j => pairLawTot_map_fst B Q hQ1 _ _
   have hfst : Measurable (fun ω : ℕ → (ℕ → Site B) × (ℕ → Site B) =>
       (fun j => (ω j).1 : TrajSeq B)) :=
-    measurable_pi_lambda _ fun j => measurable_fst.comp (measurable_pi_apply j)
+    Measurable.of_eval fun j => measurable_fst.comp (measurable_pi_apply j)
   have hcoord : (Measure.infinitePi fun j => silvestriPairLaw B Q T s s' j).map
       (fun ω : ℕ → (ℕ → Site B) × (ℕ → Site B) => (fun j => (ω j).1 : TrajSeq B)) =
       Measure.infinitePi fun j => (silvestriPairLaw B Q T s s' j).map Prod.fst :=
@@ -170,7 +170,7 @@ theorem silvestriJ_map_snd (B : Base)
     funext fun j => pairLawTot_map_snd B Q hQ2 _ _
   have hsnd : Measurable (fun ω : ℕ → (ℕ → Site B) × (ℕ → Site B) =>
       (fun j => (ω j).2 : TrajSeq B)) :=
-    measurable_pi_lambda _ fun j => measurable_snd.comp (measurable_pi_apply j)
+    Measurable.of_eval fun j => measurable_snd.comp (measurable_pi_apply j)
   have hcoord : (Measure.infinitePi fun j => silvestriPairLaw B Q T s s' j).map
       (fun ω : ℕ → (ℕ → Site B) × (ℕ → Site B) => (fun j => (ω j).2 : TrajSeq B)) =
       Measure.infinitePi fun j => (silvestriPairLaw B Q T s s' j).map Prod.snd :=

@@ -36,7 +36,8 @@ theorem layerLawAt_map (σ : B.graph ≃g B.graph) (k : ℤ) :
     (layerLawAt B k).map (horIso B σ) = layerLawAt B k := by
   unfold layerLawAt
   rw [Measure.map_sum (measurable_of_countable (horIso B σ)).aemeasurable]
-  simp_rw [Measure.map_smul, Measure.map_dirac' (measurable_of_countable (horIso B σ))]
+  simp_rw [Measure.map_smul _ (measurable_of_countable (horIso B σ)).aemeasurable,
+    Measure.map_dirac' (measurable_of_countable (horIso B σ))]
   ext s hs
   rw [Measure.sum_apply _ hs, Measure.sum_apply _ hs]
   exact Equiv.tsum_eq σ.toEquiv
@@ -52,7 +53,7 @@ noncomputable def transportTraj (σ : B.graph ≃g B.graph) (w : TrajSeq B) : Tr
   fun j => walkTransport B σ (w j)
 
 theorem walkTransport_measurable (σ : B.graph ≃g B.graph) : Measurable (walkTransport B σ) :=
-  measurable_pi_lambda _ fun n =>
+  Measurable.of_eval fun n =>
     (measurable_of_countable (horIso B σ)).comp (measurable_pi_apply n)
 
 theorem walkPathLaw_walkTransport (σ : B.graph ≃g B.graph) (p : Site B) :
@@ -176,7 +177,7 @@ theorem clusterTraj_horIso (σ : B.graph ≃g B.graph) (ω : TrajSeq B) (t : ℕ
   rwa [horIso_image_R] at h
 
 theorem transportTraj_measurable (σ : B.graph ≃g B.graph) : Measurable (transportTraj B σ) :=
-  measurable_pi_lambda _ fun j =>
+  Measurable.of_eval fun j =>
     (walkTransport_measurable B σ).comp (measurable_pi_apply j)
 
 /-- **Horizontal invariance of the law of the cluster** (`tex:832-836`): for
@@ -193,7 +194,7 @@ theorem idlaMeasure_real_clusterTraj_orbit (σ : B.graph ≃g B.graph) (x x' : B
   have hpre : {w : TrajSeq B | (x, y) ∈ clusterTraj B w T}
       = (transportTraj B σ) ⁻¹' {w : TrajSeq B | (x', y) ∈ clusterTraj B w T} := by
     ext w
-    simp only [Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage]
     rw [clusterTraj_horIso B σ w T]
     constructor
     · intro hw

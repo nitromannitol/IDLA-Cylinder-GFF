@@ -30,10 +30,10 @@ theorem indexedBase_eq (N : ℕ) :
     base (IdlaCylAudit.CycleSpectrum.indexedBase N) = IdlaCyl.CycleSpectrum.indexedBase N := by
   by_cases hN : 3 ≤ N
   · simp only [IdlaCylAudit.CycleSpectrum.indexedBase, IdlaCyl.CycleSpectrum.indexedBase,
-      dif_pos hN]
+      dite_eq_left hN]
     exact cycleBase_eq N hN
   · simp only [IdlaCylAudit.CycleSpectrum.indexedBase, IdlaCyl.CycleSpectrum.indexedBase,
-      dif_neg hN]
+      dite_eq_right hN]
     exact pairBase_eq
 
 /-- The vocabulary's torus base on `(ℤ/N)^d`, read as a library base, is the library's. -/

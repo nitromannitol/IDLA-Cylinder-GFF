@@ -56,7 +56,7 @@ theorem firstHitSite_pred_mem_of_exitSite_eq (B : Base) (S : Set (Site B)) (m : 
   have hne : hitLevel B (m - 1) X ≠ ⊤ := ne_top_of_le_ne_top (by simp) hhit
   set σ : ℕ := (hitLevel B (m - 1) X).toNat with hσ
   have hσeq : ((σ : ℕ) : ℕ∞) = hitLevel B (m - 1) X := by
-    rw [hσ]; exact ENat.coe_toNat hne
+    rw [hσ]; exact ENat.natCast_toNat hne
   have hσle : σ ≤ τ := WithTop.coe_le_coe.mp (hσeq.trans_le hhit)
   have hfirst : firstHitSite B (m - 1) X = X σ :=
     firstHitSite_eq_of_hitLevel_eq B (m - 1) X σ hσeq.symm
@@ -68,7 +68,7 @@ theorem firstHitSite_pred_mem_of_exitSite_eq (B : Base) (S : Set (Site B)) (m : 
     rw [hXτ] at this
     omega
   have hexit : exitTime' B S X = ((τ : ℕ) : ℕ∞) := by
-    rw [hτ]; exact (ENat.coe_toNat hfin).symm
+    rw [hτ]; exact (ENat.natCast_toNat hfin).symm
   have hmem : X σ ∈ S :=
     (exitTime'_eq_coe_iff B S X τ).mp hexit |>.2 σ (lt_of_le_of_ne hσle hσnot)
   rw [hfirst]; exact hmem
@@ -112,14 +112,14 @@ theorem layerLawAt_clusterTraj (B : Base) (ω : TrajSeq B) (t : ℕ) (m : ℤ) :
         = 0 := by
     intro x hx
     rw [hF, Finset.mem_filter] at hx
-    rw [if_neg (fun hc => hx ⟨Finset.mem_univ x, hc⟩), mul_zero]
+    rw [ite_eq_right (fun hc => hx ⟨Finset.mem_univ x, hc⟩), mul_zero]
   rw [tsum_eq_sum (s := F) hsupp]
   have hinner : ∀ x ∈ F,
       ((B.card : ℝ≥0∞))⁻¹ * (if ((x, m) : Site B) ∈ clusterTraj B ω t then (1 : ℝ≥0∞) else 0)
         = ((B.card : ℝ≥0∞))⁻¹ := by
     intro x hx
     rw [hF, Finset.mem_filter] at hx
-    rw [if_pos hx.2, mul_one]
+    rw [ite_eq_left hx.2, mul_one]
   rw [Finset.sum_congr rfl hinner, Finset.sum_const, nsmul_eq_mul, layerCount, ← hF]
 
 /-- **The uniform first hit lands in the cluster with probability `Z_{m-1}/N`.** -/

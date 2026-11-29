@@ -21,20 +21,20 @@ theorem neverReach_hor (B : Base) (k : ℤ) (x x' : B.V) (y : ℤ) :
       = walkPathLaw B (x', y) {X : ℕ → Site B | ∀ n, (X n).2 < k} := by
   obtain ⟨σ, hσ⟩ := B.vertexTransitive x x'
   have hmeas : Measurable (fun (X : ℕ → Site B) (n : ℕ) => horIso B σ (X n)) :=
-    measurable_pi_lambda _ fun n =>
+    Measurable.of_eval fun n =>
       (measurable_of_countable (horIso B σ)).comp (measurable_pi_apply n)
   have hE : MeasurableSet {X : ℕ → Site B | ∀ n, (X n).2 < k} := by
     have h : {X : ℕ → Site B | ∀ n, (X n).2 < k}
         = ⋂ n : ℕ, (fun X : ℕ → Site B => (X n).2) ⁻¹' {z : ℤ | z < k} := by
       ext X
-      simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage]
+      simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage]
     rw [h]
     exact MeasurableSet.iInter fun n =>
       (measurable_snd.comp (measurable_pi_apply n)) (MeasurableSet.of_discrete)
   have hpre : (fun (X : ℕ → Site B) (n : ℕ) => horIso B σ (X n)) ⁻¹'
       {X : ℕ → Site B | ∀ n, (X n).2 < k} = {X : ℕ → Site B | ∀ n, (X n).2 < k} := by
     ext X
-    simp only [Set.mem_preimage, Set.mem_setOf_eq, horIso_apply]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, horIso_apply]
   have hstart : horIso B σ ((x, y) : Site B) = ((x', y) : Site B) := by
     simp only [horIso_apply, hσ]
   have hlaw := walkPathLaw_map_siteEquiv B (horIso B σ) (cylKernel_horIso B σ) ((x, y) : Site B)

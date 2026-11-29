@@ -28,7 +28,7 @@ theorem entrance_singleton (B : Base) (h L : ℤ) (x : B.V) :
   have hm := congrArg (fun μ : Measure (Site B) => μ {(x, L)})
     (stationary_entrance B h L)
   rw [Measure.map_apply (measurable_firstHitSite B L) (measurableSet_singleton _),
-    layerLawAt_singleton, if_pos rfl] at hm
+    layerLawAt_singleton, ite_eq_left rfl] at hm
   exact hm
 
 /-- Exact mass of avoiding one coupon in one walk. -/

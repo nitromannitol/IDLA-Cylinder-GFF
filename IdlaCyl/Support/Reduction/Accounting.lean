@@ -63,9 +63,9 @@ theorem reduce_pos (N M β fuel T : ℕ) (hNM : N < M) (hβ : 0 < β)
   | zero => exact hT
   | succ fuel ih =>
     by_cases hgo : 3 * β ≤ Restart.layers M T
-    · simp only [Restart.reduce, if_pos hgo]
+    · simp only [Restart.reduce, ite_eq_left hgo]
       exact ih _ (remaining_pos N M T hNM (by omega))
-    · simpa only [Restart.reduce, if_neg hgo] using hT
+    · simpa only [Restart.reduce, ite_eq_right hgo] using hT
 
 /-- Number of active reduction rounds, with the same explicit fuel as `Restart.reduce`. -/
 def roundCount (N M β : ℕ) : ℕ → ℕ → ℕ
@@ -82,10 +82,10 @@ theorem roundCount_le_shift (N M β fuel T : ℕ) (hβ : 0 < β) :
   | zero => exact Nat.le_refl 0
   | succ fuel ih =>
     by_cases hgo : 3 * β ≤ Restart.layers M T
-    · simp only [roundCount, Restart.reduce, if_pos hgo]
+    · simp only [roundCount, Restart.reduce, ite_eq_left hgo]
       have hi := ih (Restart.remaining N M T)
       omega
-    · simp only [roundCount, Restart.reduce, if_neg hgo, le_refl]
+    · simp only [roundCount, Restart.reduce, ite_eq_right hgo, le_refl]
 
 /-- The total number of rounds is bounded by the available complete N-particle layers. -/
 theorem roundCount_mul_le (N M β fuel T : ℕ) (hNM : N ≤ M) (hβ : 0 < β) :

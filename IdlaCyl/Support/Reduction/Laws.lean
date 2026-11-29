@@ -27,7 +27,7 @@ noncomputable def layerGrowthLaw (B : Base) (F : ResumeFinite B) (h : ℤ) (n : 
 
 instance layerGrowthLaw_isProbability (B : Base) (F : ResumeFinite B) (h : ℤ) (n : ℕ) :
     IsProbabilityMeasure (layerGrowthLaw B F h n) :=
-  Measure.isProbabilityMeasure_map (measurable_resumeGrow B F n).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (measurable_resumeGrow B F n).aemeasurable).2 inferInstance
 
 /-- The canonical flat-start finite-cluster distribution. -/
 noncomputable def flatClusterLaw (B : Base) (n : ℕ) : Measure (ResumeFinite B) :=

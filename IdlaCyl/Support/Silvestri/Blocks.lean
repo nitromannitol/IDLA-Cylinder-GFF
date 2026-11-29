@@ -83,7 +83,7 @@ theorem measurable_firstBlock (ℓ : ℤ) : Measurable (firstBlock B ℓ) := by
     apply measurable_from_prod_countable_left
     intro n
     exact (measurable_of_countable (fun w : Fin n → Site B => (show Block B from List.ofFn w))).comp
-      (measurable_pi_lambda _ fun i => by dsimp only; exact measurable_pi_apply _)
+      (Measurable.of_eval fun i => by dsimp only; exact measurable_pi_apply _)
   have hτ : Measurable (fun X : ℕ → Site B => WithTop.untopA (exitTime' B (below B ℓ) X)) :=
     measurable_ghostExitIndex B (below B ℓ)
   exact hF.comp (measurable_id.prodMk hτ)
@@ -91,7 +91,7 @@ theorem measurable_firstBlock (ℓ : ℤ) : Measurable (firstBlock B ℓ) := by
 /-- The block law is a probability measure. -/
 instance isProbabilityMeasure_blockLaw (ℓ : ℤ) (p : Site B) :
     IsProbabilityMeasure (blockLaw B ℓ p) :=
-  Measure.isProbabilityMeasure_map (measurable_firstBlock B ℓ).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (measurable_firstBlock B ℓ).aemeasurable).2 inferInstance
 
 /-- The first block of a path that exits at time `n` has `n` entries. -/
 theorem length_firstBlock (ℓ : ℤ) (X : ℕ → Site B) (n : ℕ)
@@ -298,7 +298,7 @@ theorem blockLaw_singleton (ℓ : ℤ) (p : Site B) (c : Block B) (hc : ValidBlo
           rw [hXc (i + 1) (by omega)]
           exact blockPath_succ B p c i h2
       exact hfb
-  rw [measure_congr hae, walkPathLaw_pathCyl B p, if_pos (blockPath_zero B p c), one_mul]
+  rw [measure_congr hae, walkPathLaw_pathCyl B p, ite_eq_left (blockPath_zero B p c), one_mul]
 
 end
 

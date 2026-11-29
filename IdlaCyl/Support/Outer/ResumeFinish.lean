@@ -47,7 +47,7 @@ theorem resume_exit_ver_le (B : Base) (h : ℤ) (hh : 1 ≤ h) (A : Set (Site B)
     (hadm : CylAdmissible B X) (h0 : X 0 ∈ R B 0)
     (hfin : exitTime' B A X ≠ ⊤) : (exitSite' B A X).2 ≤ h := by
   obtain ⟨k, ht⟩ : ∃ k : ℕ, exitTime' B A X = (k : ℕ∞) :=
-    ⟨_, (ENat.coe_toNat hfin).symm⟩
+    ⟨_, (ENat.natCast_toNat hfin).symm⟩
   change (X (WithTop.untopA (exitTime' B A X))).2 ≤ h
   rw [ht, untopA_natCast]
   cases k with
@@ -82,9 +82,9 @@ theorem resumePauseUpdate_finish (B : Base) (h : ℤ) (F : ResumeFinite B)
       resumeRun B (resumeInsert B F z) L := by
   by_cases hlt : z.2 < h
   · have hne : z.2 ≠ h := by omega
-    simp only [resumePauseUpdate, if_pos hlt, if_neg hne]
+    simp only [resumePauseUpdate, ite_eq_left hlt, ite_eq_right hne]
   · have heq : z.2 = h := by omega
-    simp only [resumePauseUpdate, if_neg hlt, if_pos heq]
+    simp only [resumePauseUpdate, ite_eq_right hlt, ite_eq_left heq]
     rw [resumeRun_append]
     have hsingle : (fun G => resumeRun B G [z]) = resumeStep B z := by
       funext G

@@ -50,7 +50,7 @@ adjacent in the cylinder graph to a site of the seed (`tex:1412-1425`). -/
 theorem exitSite'_adj {B : Base} {S : Set (Site B)} {X : ℕ → Site B} (hS0 : X 0 ∈ S)
     (hadm : CylAdmissible B X) (hfin : exitTime' B S X ≠ ⊤) :
     ∃ q ∈ S, (cylGraph B).Adj q (exitSite' B S X) := by
-  obtain ⟨n, hn⟩ : ∃ n : ℕ, exitTime' B S X = n := ⟨_, (ENat.coe_toNat hfin).symm⟩
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, exitTime' B S X = n := ⟨_, (ENat.natCast_toNat hfin).symm⟩
   have hexit : exitSite' B S X = X n := by
     rw [exitSite'_eq_apply_toNat B S hfin, hn]
     simp

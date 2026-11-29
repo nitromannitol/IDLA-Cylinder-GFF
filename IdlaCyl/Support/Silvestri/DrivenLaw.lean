@@ -24,7 +24,7 @@ open MeasureTheory ProbabilityTheory
 theorem walkDriverLaw_eq_consNat :
     walkDriverLaw = ((stepLaw.prod stepLaw).prod walkDriverLaw).map
       (fun q : (ℝ × ℝ) × WalkDriver => LatticeProb.consNat q.1 q.2) := by
-  haveI : IsProbabilityMeasure stepLaw := ⟨by norm_num [stepLaw, Measure.restrict_apply_univ]⟩
+  have : IsProbabilityMeasure stepLaw := ⟨by norm_num [stepLaw, Measure.restrict_apply_univ]⟩
   unfold walkDriverLaw
   exact (LatticeProb.map_consNat (stepLaw.prod stepLaw)).symm
 
@@ -33,8 +33,8 @@ starting site. -/
 theorem cylPath_fdd_zero (B : Base) (x : Site B) :
     walkDriverLaw.map (fun w : WalkDriver => fun i : Finset.Iic 0 => cylPath B x w i.1)
       = (Kernel.partialTraj (X := fun _ : ℕ => Site B) (cylITKernel B) 0 0) (fun _ => x) := by
-  haveI : IsProbabilityMeasure stepLaw := ⟨by norm_num [stepLaw, Measure.restrict_apply_univ]⟩
-  haveI : IsProbabilityMeasure walkDriverLaw := by unfold walkDriverLaw; infer_instance
+  have : IsProbabilityMeasure stepLaw := ⟨by norm_num [stepLaw, Measure.restrict_apply_univ]⟩
+  have : IsProbabilityMeasure walkDriverLaw := by unfold walkDriverLaw; infer_instance
   have hconst : (fun w : WalkDriver => fun i : Finset.Iic 0 => cylPath B x w i.1)
       = fun _ => (fun _ : Finset.Iic 0 => x) := by
     funext w i
@@ -63,14 +63,14 @@ noncomputable def pathOfPrefix (B : Base) (x : Site B) (n : ℕ)
 /-- The prefix path map is measurable. -/
 theorem measurable_pathOfPrefix (B : Base) (x : Site B) (n : ℕ) :
     Measurable (pathOfPrefix B x n) := by
-  refine measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun j => ?_
   have hext : Measurable (fun v : Finset.range n → ℝ × ℝ =>
       fun k : ℕ => if h : k < n then v ⟨k, Finset.mem_range.2 h⟩ else (0, 0)) := by
-    refine measurable_pi_lambda _ fun k => ?_
+    refine Measurable.of_eval fun k => ?_
     by_cases h : k < n
-    · simp only [dif_pos h]
+    · simp only [dite_eq_left h]
       exact measurable_pi_apply _
-    · simp only [dif_neg h]
+    · simp only [dite_eq_right h]
       exact measurable_const
   exact (measurable_pi_apply j.1).comp ((measurable_cylPath B x).comp hext)
 
@@ -87,7 +87,7 @@ has the one-step law. -/
 theorem indepFun_cylPath_prefix_last (B : Base) (x : Site B) (n : ℕ) :
     IndepFun (fun w : WalkDriver => fun i : Finset.Iic n => cylPath B x w i.1)
       (fun w : WalkDriver => w n) walkDriverLaw := by
-  haveI : IsProbabilityMeasure stepLaw := ⟨by norm_num [stepLaw, Measure.restrict_apply_univ]⟩
+  have : IsProbabilityMeasure stepLaw := ⟨by norm_num [stepLaw, Measure.restrict_apply_univ]⟩
   have hind : iIndepFun (fun (i : ℕ) (w : WalkDriver) => w i) walkDriverLaw := by
     unfold walkDriverLaw
     exact iIndepFun_infinitePi (P := fun _ : ℕ => stepLaw.prod stepLaw)
@@ -111,10 +111,10 @@ theorem cylPath_fdd_succ (B : Base) (n : ℕ) (x : Site B)
       = (Kernel.partialTraj (X := fun _ : ℕ => Site B) (cylITKernel B) 0 n) (fun _ => x)) :
     walkDriverLaw.map (fun w : WalkDriver => fun i : Finset.Iic (n + 1) => cylPath B x w i.1)
       = (Kernel.partialTraj (X := fun _ : ℕ => Site B) (cylITKernel B) 0 (n + 1)) (fun _ => x) := by
-  haveI : IsProbabilityMeasure stepLaw := ⟨by norm_num [stepLaw, Measure.restrict_apply_univ]⟩
-  haveI : IsProbabilityMeasure walkDriverLaw := by unfold walkDriverLaw; infer_instance
+  have : IsProbabilityMeasure stepLaw := ⟨by norm_num [stepLaw, Measure.restrict_apply_univ]⟩
+  have : IsProbabilityMeasure walkDriverLaw := by unfold walkDriverLaw; infer_instance
   have hpath : Measurable (fun w : WalkDriver => fun i : Finset.Iic n => cylPath B x w i.1) :=
-    measurable_pi_lambda _ fun i => (measurable_pi_apply i.1).comp (measurable_cylPath B x)
+    Measurable.of_eval fun i => (measurable_pi_apply i.1).comp (measurable_cylPath B x)
   have hpair : Measurable (fun w : WalkDriver =>
       ((fun i : Finset.Iic n => cylPath B x w i.1), w n)) :=
     hpath.prodMk (measurable_pi_apply n)
@@ -135,10 +135,10 @@ theorem cylPath_fdd_succ (B : Base) (n : ℕ) (x : Site B)
       = G ∘ (fun w : WalkDriver => ((fun i : Finset.Iic n => cylPath B x w i.1), w n)) := by
     funext w i
     by_cases h : i.1 ≤ n
-    · simp only [Function.comp, G, IicProdIoc_def, dif_pos h]
+    · simp only [Function.comp, G, IicProdIoc_def, dite_eq_left h]
     · obtain ⟨m, hm⟩ := i
       have hm' : m = n + 1 := by have := Finset.mem_Iic.mp hm; simp only at h; omega
-      simp only [Function.comp, G, IicProdIoc_def, dif_neg (show ¬ m ≤ n by omega)]
+      simp only [Function.comp, G, IicProdIoc_def, dite_eq_right (show ¬ m ≤ n by omega)]
       subst hm'
       rw [cylPath_succ]
       rfl
@@ -150,7 +150,7 @@ theorem cylPath_fdd_succ (B : Base) (n : ℕ) (x : Site B)
   rw [hF, ← Measure.map_map hG hpair, hsplit, hcoord,
     Kernel.partialTraj_succ_of_le (Nat.zero_le n), Kernel.map_apply]
   ext s hs
-  rw [Measure.map_apply hG hs, Measure.map_apply measurable_IicProdIoc hs,
+  rw [Measure.map_apply hG hs, Measure.map_apply (measurable_IicProdIoc (X := fun _ : ℕ => Site B) (m := n) (n := n + 1)) hs,
     Measure.prod_apply (hG hs)]
   have hc := Kernel.comp_apply' (Kernel.id ×ₖ ((cylITKernel B n).map
     (MeasurableEquiv.piSingleton (X := fun _ : ℕ => Site B) n)))
@@ -190,8 +190,8 @@ theorem cylPath_fdd (B : Base) (n : ℕ) (x : Site B) :
 canonical walk `walkPathLaw x`. -/
 theorem drivenPath_law (B : Base) (x : Site B) :
     walkDriverLaw.map (fun w : WalkDriver => cylPath B x w) = walkPathLaw B x := by
-  haveI : IsProbabilityMeasure stepLaw := ⟨by norm_num [stepLaw, Measure.restrict_apply_univ]⟩
-  haveI : IsProbabilityMeasure walkDriverLaw := by unfold walkDriverLaw; infer_instance
+  have : IsProbabilityMeasure stepLaw := ⟨by norm_num [stepLaw, Measure.restrict_apply_univ]⟩
+  have : IsProbabilityMeasure walkDriverLaw := by unfold walkDriverLaw; infer_instance
   let η : Kernel (Finset.Iic 0 → Site B) (ℕ → Site B) := Kernel.ofFunOfCountable
     (fun y : Finset.Iic 0 → Site B =>
       walkDriverLaw.map (fun w : WalkDriver => cylPath B (y ⟨0, Finset.mem_Iic.2 le_rfl⟩) w))

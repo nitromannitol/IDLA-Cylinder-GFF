@@ -65,7 +65,7 @@ theorem horizontalFibre_eq_empty (x y : B.V) (hy : ¬ B.graph.Adj x y) :
     {s : ℝ | s ∈ Set.Ico (0 : ℝ) 1 ∧
       (B.graph.neighborFinset x).toList.getD ⌊(B.deg : ℝ) * s⌋₊ x = y} = ∅ := by
   ext s
-  simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+  simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
   intro hs hget
   obtain ⟨h0, h1⟩ := Set.mem_Ico.mp hs
   apply hy
@@ -119,7 +119,7 @@ theorem horizontalFibre_volume (x y : B.V) (hy : B.graph.Adj x y) :
   have hset : {s : ℝ | s ∈ Set.Ico (0 : ℝ) 1 ∧ L.getD ⌊(B.deg : ℝ) * s⌋₊ x = y}
       = Set.Ico ((i : ℝ) / B.deg) (((i : ℝ) + 1) / B.deg) := by
     ext s
-    simp only [Set.mem_setOf_eq, Set.mem_Ico]
+    simp only [Set.mem_ofPred_eq, Set.mem_Ico]
     constructor
     · rintro ⟨⟨h0, h1⟩, hg⟩
       exact (hkey s h0).mp ((hfib s h0 h1).mp hg)

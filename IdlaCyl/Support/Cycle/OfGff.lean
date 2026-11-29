@@ -21,7 +21,7 @@ namespace CycleSpectrum
 
 lemma indexedBase_eq_cycleBase (N : ℕ) (hN : 3 ≤ N) :
     indexedBase N = cycleBase N hN :=
-  dif_pos hN
+  dite_eq_left hN
 
 lemma cycleSetupOf_lam (S : (N : ℕ) → SpectralData (indexedBase N)) (N : ℕ) (hN : 3 ≤ N)
     (k : ℕ) (hk : 1 ≤ k) (hkN : k ≤ N) :

@@ -81,7 +81,7 @@ theorem stepType_eq_two_iff (u : ℝ) : stepType u = 2 ↔ 1 / 2 ≤ u := by
 theorem stepLaw_stepType_eq_zero : stepLaw {u | stepType u = 0} = ENNReal.ofReal (1 / 4) := by
   have hset : {u : ℝ | stepType u = 0} ∩ Ico 0 1 = Ico 0 (1 / 4) := by
     ext u
-    simp only [mem_inter_iff, mem_setOf_eq, mem_Ico]
+    simp only [mem_inter_iff, mem_ofPred_eq, mem_Ico]
     rw [stepType_eq_zero_iff]
     constructor
     · rintro ⟨h, h0, _⟩
@@ -95,7 +95,7 @@ theorem stepLaw_stepType_eq_zero : stepLaw {u | stepType u = 0} = ENNReal.ofReal
 theorem stepLaw_stepType_eq_one : stepLaw {u | stepType u = 1} = ENNReal.ofReal (1 / 4) := by
   have hset : {u : ℝ | stepType u = 1} ∩ Ico 0 1 = Ico (1 / 4) (1 / 2) := by
     ext u
-    simp only [mem_inter_iff, mem_setOf_eq, mem_Ico]
+    simp only [mem_inter_iff, mem_ofPred_eq, mem_Ico]
     rw [stepType_eq_one_iff]
     constructor
     · rintro ⟨⟨h1, h2⟩, _⟩
@@ -109,7 +109,7 @@ theorem stepLaw_stepType_eq_one : stepLaw {u | stepType u = 1} = ENNReal.ofReal 
 theorem stepLaw_stepType_eq_two : stepLaw {u | stepType u = 2} = ENNReal.ofReal (1 / 2) := by
   have hset : {u : ℝ | stepType u = 2} ∩ Ico 0 1 = Ico (1 / 2) 1 := by
     ext u
-    simp only [mem_inter_iff, mem_setOf_eq, mem_Ico]
+    simp only [mem_inter_iff, mem_ofPred_eq, mem_Ico]
     rw [stepType_eq_two_iff]
     constructor
     · rintro ⟨h, _, h1⟩
@@ -157,7 +157,7 @@ theorem cum_mono (μ : FiniteLaw α) {j j' : ℕ} (h : j ≤ j') : μ.cum j ≤ 
 
 /-- The cumulative weight of all atoms is one. -/
 theorem cum_card (μ : FiniteLaw α) : μ.cum (Fintype.card α) = 1 :=
-  (Finset.sum_congr rfl fun x _ => if_pos (Fintype.equivFin α x).isLt).trans μ.total
+  (Finset.sum_congr rfl fun x _ => ite_eq_left (Fintype.equivFin α x).isLt).trans μ.total
 
 /-- The increment of the cumulative weight across the enumeration index of `a` is
 the weight of `a`. -/
@@ -194,7 +194,7 @@ def sample [Nonempty α] (μ : FiniteLaw α) (u : ℝ) : α :=
 theorem pick_eq_iff [Nonempty α] {j : ℕ} (hj : j < Fintype.card α) (a : α) :
     pick j = a ↔ j = (Fintype.equivFin α a : ℕ) := by
   unfold pick
-  rw [dif_pos hj, Equiv.symm_apply_eq, Fin.ext_iff]
+  rw [dite_eq_left hj, Equiv.symm_apply_eq, Fin.ext_iff]
 
 /-- For `u ≥ 0`, the index equals `i` exactly when `u` lies in `[cum i, cum (i+1))`. -/
 theorem index_eq_iff (μ : FiniteLaw α) {i : ℕ} (hi : i < Fintype.card α) {u : ℝ}
@@ -270,7 +270,7 @@ theorem sample_law [Nonempty α] (μ : FiniteLaw α) (a : α) :
       Ico (μ.cum (Fintype.equivFin α a : ℕ))
         (μ.cum ((Fintype.equivFin α a : ℕ) + 1)) := by
     ext u
-    simp only [mem_inter_iff, mem_setOf_eq, mem_Ico]
+    simp only [mem_inter_iff, mem_ofPred_eq, mem_Ico]
     constructor
     · rintro ⟨hs, hu0, hu1⟩
       exact (μ.sample_eq_iff a hu0 hu1).1 hs
@@ -378,19 +378,19 @@ theorem stepLaw_map_stepIncr :
     rfl | rfl | rfl | ⟨h1, h2, h3⟩
   · have hp : (fun u => stepIncr (stepType u)) ⁻¹' {-1} = {u | stepType u = 0} := by
       ext u
-      simp only [mem_preimage, mem_singleton_iff, mem_setOf_eq]
+      simp only [mem_preimage, mem_singleton_iff, mem_ofPred_eq]
       exact stepIncr_eq_neg_one_iff _
     rw [hp, stepLaw_stepType_eq_zero]
     simp [Measure.add_apply, Measure.smul_apply, Measure.dirac_apply']
   · have hp : (fun u => stepIncr (stepType u)) ⁻¹' {1} = {u | stepType u = 1} := by
       ext u
-      simp only [mem_preimage, mem_singleton_iff, mem_setOf_eq]
+      simp only [mem_preimage, mem_singleton_iff, mem_ofPred_eq]
       exact stepIncr_eq_one_iff _
     rw [hp, stepLaw_stepType_eq_one]
     simp [Measure.add_apply, Measure.smul_apply, Measure.dirac_apply']
   · have hp : (fun u => stepIncr (stepType u)) ⁻¹' {0} = {u | stepType u = 2} := by
       ext u
-      simp only [mem_preimage, mem_singleton_iff, mem_setOf_eq]
+      simp only [mem_preimage, mem_singleton_iff, mem_ofPred_eq]
       exact stepIncr_eq_zero_iff _
     rw [hp, stepLaw_stepType_eq_two]
     simp [Measure.add_apply, Measure.smul_apply, Measure.dirac_apply']

@@ -244,7 +244,7 @@ theorem pausedCluster_succ (B : Base) (h : ℤ) (ω : TrajSeq B) (T : ℕ) :
     rw [mem_R, Int.cast_le]
     omega
   by_cases hlt : (stoppedSettleSite B h ω T).2 < h
-  · rw [if_pos hlt]
+  · rw [ite_eq_left hlt]
     ext p
     simp only [Set.mem_inter_iff, Set.mem_union, Set.mem_singleton_iff]
     constructor
@@ -254,7 +254,7 @@ theorem pausedCluster_succ (B : Base) (h : ℤ) (ω : TrajSeq B) (T : ℕ) :
     · rintro (⟨hp, hq⟩ | rfl)
       · exact ⟨Or.inl hp, hq⟩
       · exact ⟨Or.inr rfl, hR.mpr hlt⟩
-  · rw [if_neg hlt]
+  · rw [ite_eq_right hlt]
     ext p
     simp only [Set.mem_inter_iff, Set.mem_union, Set.mem_singleton_iff]
     constructor
@@ -312,8 +312,8 @@ theorem measurable_pausedStart (B : Base) (h : ℤ) (T : ℕ) :
     intro L
     dsimp only
     by_cases hi : i < L.length
-    · simpa only [dif_pos hi] using measurable_stoppedSettleSite B h (L[i])
-    · simpa only [dif_neg hi] using
+    · simpa only [dite_eq_left hi] using measurable_stoppedSettleSite B h (L[i])
+    · simpa only [dite_eq_right hi] using
         (measurable_const : Measurable (fun _ : TrajSeq B => (B.pt, h)))
   exact hf.comp ((measurable_pauseList B h T).prodMk measurable_id)
 
@@ -340,7 +340,7 @@ instance resumeLaw_isProbability (B : Base) (h : ℤ) (T : ℕ) :
   apply isProbabilityMeasure_bind (measurable_resume_kernel B h T).aemeasurable
   apply Filter.Eventually.of_forall
   intro ω
-  exact Measure.isProbabilityMeasure_map measurable_prodMk_left.aemeasurable
+  exact (Measure.isProbabilityMeasure_map_iff measurable_prodMk_left.aemeasurable).2 inferInstance
 
 /-- The first-stage marginal of the fresh-tail experiment is exactly the canonical law. -/
 theorem resumeLaw_map_fst (B : Base) (h : ℤ) (T : ℕ) :
@@ -478,7 +478,7 @@ theorem integral_outerHitIndicator_uniform (B : Base) (h : ℤ) (x : B.V) :
       (unif_first_hit B 0 h External.lazyRwRecurrent_holds)
     rw [Measure.map_apply (measurable_firstHitSite B h) (measurableSet_singleton (x, h)),
       layerLawAt_singleton] at hh
-    exact hh.trans (if_pos rfl)
+    exact hh.trans (ite_eq_left rfl)
   have hfun : outerHitIndicator B h x =
       {Y : ℕ → Site B | firstHitSite B h Y = (x, h)}.indicator (fun _ => (1 : ℝ)) := by
     funext X

@@ -55,7 +55,7 @@ theorem integral_stoppedValue_of_ae_finite
   have key : ∀ ω, τ ω ≠ ⊤ → ∀ n : ℕ, (τ ω).toNat ≤ n →
       stoppedValue M (fun ω' => min (τ ω') (n : ℕ∞)) ω = M (τ ω).toNat ω := by
     intro ω hω n hn
-    have hcoe : ((τ ω).toNat : ℕ∞) = τ ω := ENat.coe_toNat hω
+    have hcoe : ((τ ω).toNat : ℕ∞) = τ ω := ENat.natCast_toNat hω
     have hle : τ ω ≤ (n : ℕ∞) := by rw [← hcoe]; exact_mod_cast hn
     have hmin : min (τ ω) (n : ℕ∞) = ((τ ω).toNat : ℕ∞) := by
       rw [hcoe]; exact min_eq_left hle

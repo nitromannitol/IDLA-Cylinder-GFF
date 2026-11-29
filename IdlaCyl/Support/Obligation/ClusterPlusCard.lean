@@ -55,7 +55,7 @@ theorem clusterPlus_succ (ω : Driver) (t : ℕ)
   have hnew := newSite_level B ω t hω
   ext p
   simp only [clusterPlus, cluster_succ, Set.mem_inter_iff, Set.mem_union, Set.mem_singleton_iff,
-    Set.mem_insert_iff, Set.mem_setOf_eq]
+    Set.mem_insert_iff, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨hp | hp, hp1⟩
     · exact Or.inr ⟨hp, hp1⟩
@@ -107,9 +107,9 @@ example (B : Base) : ∀ᵐ ω ∂driverLaw, (clusterPlus B ω 1).ncard = 1 :=
 /-- The driver law is a probability measure, so the almost-sure statements are not
 vacuous: the zero measure would satisfy every one of them. -/
 example : IsProbabilityMeasure driverLaw := by
-  haveI : IsProbabilityMeasure stepLaw := ⟨by norm_num [stepLaw, Measure.restrict_apply_univ]⟩
-  haveI : IsProbabilityMeasure walkDriverLaw := by unfold walkDriverLaw; infer_instance
-  haveI : IsProbabilityMeasure stepDriverLaw := by unfold stepDriverLaw; infer_instance
+  have : IsProbabilityMeasure stepLaw := ⟨by norm_num [stepLaw, Measure.restrict_apply_univ]⟩
+  have : IsProbabilityMeasure walkDriverLaw := by unfold walkDriverLaw; infer_instance
+  have : IsProbabilityMeasure stepDriverLaw := by unfold stepDriverLaw; infer_instance
   unfold driverLaw; infer_instance
 
 end IdlaCyl.Obligation

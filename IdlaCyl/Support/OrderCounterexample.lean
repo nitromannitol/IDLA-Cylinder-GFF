@@ -35,7 +35,7 @@ def q : EscapingPath (flatSeed Bool) := escapingOfCofinal qPosition (by
   obtain ⟨n, hn⟩ := exists_nat_gt h
   refine ⟨n + 2, ?_⟩
   have hn2 : ¬ n + 2 < 2 := by omega
-  simp only [qPosition, if_neg hn2, Nat.cast_add, Nat.cast_ofNat]
+  simp only [qPosition, ite_eq_right hn2, Nat.cast_add, Nat.cast_ofNat]
   omega)
 
 @[simp] theorem p_position (n : ℕ) : p.position n = pPosition n := rfl
@@ -67,7 +67,7 @@ theorem q_admissible : CylinderAdmissible twoVertexGraph q := by
         left
         refine ⟨?_, Or.inl ?_⟩
         · simp [qPosition, hn, hn']
-        · simp only [q_position, qPosition, if_neg hn, if_neg hn']
+        · simp only [q_position, qPosition, ite_eq_right hn, ite_eq_right hn']
           push_cast
           ring
 

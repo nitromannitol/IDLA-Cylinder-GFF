@@ -28,7 +28,7 @@ theorem mix_cluster_couplings_ae {S : Type*} [MeasurableSpace S] [Countable S]
   have hbound : ∀ᵐ s ∂σ, J s (matchShift B k)ᶜ ≤ ENNReal.ofReal ε := by
     filter_upwards [hc] with s hs
     dsimp only [J]
-    rw [dif_pos hs]
+    rw [dite_eq_left hs]
     exact (Classical.choose_spec hs).2.2
   refine ⟨σ.bind J, ?_, ?_, ?_⟩
   · rw [resume_map_bind _ _ _ (measurable_of_countable _) measurable_fst]

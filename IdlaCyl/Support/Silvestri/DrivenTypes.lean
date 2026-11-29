@@ -73,7 +73,7 @@ theorem typeLaw_eq : typeLaw = (stepLaw.prod stepLaw).map inc :=
 genuine product and not its junk value. -/
 instance typeLaw_isProbability : IsProbabilityMeasure typeLaw := by
   rw [typeLaw_eq]
-  exact Measure.isProbabilityMeasure_map measurable_inc.aemeasurable
+  exact (Measure.isProbabilityMeasure_map_iff measurable_inc.aemeasurable).2 inferInstance
 
 /-- The vertical types of the driven walk are i.i.d.: pushing the driver
 `walkDriverLaw` forward by `w ↦ (n ↦ inc (w n))` gives the infinite product of

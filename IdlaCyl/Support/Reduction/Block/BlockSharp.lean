@@ -144,7 +144,7 @@ theorem blockPause_stage_good_sharp (B : Base) (M H : ℕ) (hH : 1 ≤ H) (hM : 
         · have hnone : ¬ ∃ i : ℕ, 1 ≤ i ∧ i ≤ 0 ∧ k = (((j + i) * H : ℕ) : ℤ) := by
             rintro ⟨i, h1, h2, -⟩
             omega
-          rw [if_neg hnone, add_zero]
+          rw [ite_eq_right hnone, add_zero]
       show Measure.dirac (s, M * 0 + ρ) (blockStageGood B M H 0 j s ρ)ᶜ ≤ _
       rw [Measure.dirac_apply' _ (Set.to_countable _).measurableSet,
         Set.indicator_of_notMem hnot]
@@ -155,7 +155,7 @@ theorem blockPause_stage_good_sharp (B : Base) (M H : ℕ) (hH : 1 ≤ H) (hM : 
         rw [Nat.mul_succ]
         omega
       have hcond : R B ((j * H : ℕ) : ℝ) ⊆ resumeSeed B s.1 := by rw [hs]
-      rw [blockPause, if_pos hcond, hremain]
+      rw [blockPause, ite_eq_left hcond, hremain]
       have hc : (j + 1) * H = j * H + H := by ring
       have hbatch := blockBatch_hit_fail_le_sharp B (j * H) H ((j + 1) * H) hH hc s hs M hM
       have hgood : ∀ t ∈ blockStageHit B M H ((j + 1) * H) s,

@@ -64,7 +64,7 @@ theorem exitTime'_ne_top_of_height (B : Base) {S : Set (Site B)} {h : ℤ}
   have hle : exitTime' B S X ≤ (n : ℕ∞) :=
     MeasureTheory.hittingAfter_le_of_mem (u := fun (k : ℕ) (Y : ℕ → Site B) => Y k)
       (s := Sᶜ) (n := 0) (i := n) (ω := X) (Nat.zero_le n) hmem
-  exact ne_top_of_le_ne_top (ENat.coe_ne_top n) hle
+  exact ne_top_of_le_ne_top (ENat.natCast_ne_top n) hle
 
 /-- The stopped process leaves every set `Ā_h(t) ∩ R_{h-1}` in finite time, almost surely, for
 every time `t` and every height `h ≥ 1` (`tex:1151`, `tex:600-604`). -/

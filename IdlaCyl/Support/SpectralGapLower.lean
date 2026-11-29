@@ -160,8 +160,8 @@ theorem gap_energy (hN : 2 ≤ B.card) :
         = -(if B.graph.Adj x' x then (S.f 2 x' - S.f 2 x) * S.f 2 x' else 0) := by
       intro x x'
       by_cases h : B.graph.Adj x x'
-      · rw [if_pos h, if_pos h.symm]; ring
-      · rw [if_neg h, if_neg (fun hc => h hc.symm)]; ring
+      · rw [ite_eq_left h, ite_eq_left h.symm]; ring
+      · rw [ite_eq_right h, ite_eq_right (fun hc => h hc.symm)]; ring
     have hT2 : ∑ x : B.V, ∑ x' : B.V,
           (if B.graph.Adj x x' then (S.f 2 x - S.f 2 x') * S.f 2 x' else 0)
         = -∑ x : B.V, ∑ x' : B.V,
@@ -208,14 +208,14 @@ variable {B : Base} (S : SpectralData B)
 theorem gap_mass_sq (hN : 2 ≤ B.card) : ∑ x : B.V, S.f 2 x ^ 2 = B.card := by
   have hcne : (B.card : ℝ) ≠ 0 := by exact_mod_cast (by omega : B.card ≠ 0)
   have h := S.orthonormal 2 2 (by norm_num) hN (by norm_num) hN
-  rw [if_pos rfl, one_div, inv_mul_eq_iff_eq_mul₀ hcne] at h
+  rw [ite_eq_left rfl, one_div, inv_mul_eq_iff_eq_mul₀ hcne] at h
   simpa [sq] using h
 
 /-- `f₂` is orthogonal to the constant eigenfunction: `∑_x f₂(x) = 0`. -/
 theorem gap_mass_sum (hN : 2 ≤ B.card) : ∑ x : B.V, S.f 2 x = 0 := by
   have hcne : (B.card : ℝ) ≠ 0 := by exact_mod_cast (by omega : B.card ≠ 0)
   have h := S.orthonormal 1 2 le_rfl (by omega) (by norm_num) hN
-  rw [if_neg (show ¬ (1 : ℕ) = 2 by norm_num)] at h
+  rw [ite_eq_right (show ¬ (1 : ℕ) = 2 by norm_num)] at h
   simp only [S.f_one, one_mul] at h
   rcases mul_eq_zero.mp h with h0 | h0
   · exact absurd h0 (one_div_ne_zero hcne)

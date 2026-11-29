@@ -89,7 +89,7 @@ theorem exitIdx_eq_zero_of_notMem (B : Base) (S : Set (Site B)) :
   intro m
   cases m with
   | zero => intro X _; rfl
-  | succ m => intro X hX; rw [exitIdx_succ, if_neg hX]
+  | succ m => intro X hX; rw [exitIdx_succ, ite_eq_right hX]
 
 /-- **The pathwise height bound.**  For an admissible path whose start is at
 height at most `h + 1`, the truncated exit position never rises above
@@ -106,7 +106,7 @@ theorem ver_exitIdx_le (B : Base) (S : Set (Site B)) (h : ℤ)
       intro X hXadm hX0
       rw [exitIdx_succ]
       by_cases h0 : X 0 ∈ S
-      · rw [if_pos h0]
+      · rw [ite_eq_left h0]
         have hS0 : (X 0).2 ≤ h := by
           have := hSh h0
           rw [mem_R] at this
@@ -117,7 +117,7 @@ theorem ver_exitIdx_le (B : Base) (S : Set (Site B)) (h : ℤ)
           rcases this with h1 | h1 | h1 <;> omega
         have := ih (pathShift B X) (fun n => hXadm (n + 1)) hshift0
         simpa [pathShift] using this
-      · rw [if_neg h0]; exact hX0
+      · rw [ite_eq_right h0]; exact hX0
 
 /-- The a.s. version of `ver_exitIdx_le` under `walkPathLaw`. -/
 theorem ae_ver_exitIdx_le (B : Base) (S : Set (Site B)) (h : ℤ)
@@ -190,7 +190,7 @@ theorem walkLawUniform_ae_ver_zero (B : Base) :
     filter_upwards [layerLawAt_ae_ver B 0] with p hp
     refine measure_mono_null ?_ (walkPathLaw_ae_zero B p)
     intro X hX hXp
-    simp only [Set.mem_setOf_eq] at hX
+    simp only [Set.mem_ofPred_eq] at hX
     rw [hXp] at hX
     exact hX hp
   rw [lintegral_congr_ae hzero_ae, lintegral_zero]
@@ -267,7 +267,7 @@ theorem integral_psi_exitIdx (B : Base) (ψ : Site B → ℝ)
             =ᵐ[walkPathLaw B q]
               fun X => ψ ((pathShift B X) (exitIdx B S m (pathShift B X))) := by
           filter_upwards [walkPathLaw_ae_start B q] with X hX
-          rw [exitIdx_succ, if_pos (by rw [hX]; exact hq)]
+          rw [exitIdx_succ, ite_eq_left (by rw [hX]; exact hq)]
           rfl
         rw [integral_congr_ae hcongr]
         have hmap : ∫ X, ψ ((pathShift B X) (exitIdx B S m (pathShift B X)))
@@ -325,11 +325,11 @@ theorem integral_exitSite_eq (B : Base) (ψ : Site B → ℝ)
     refine tendsto_atTop_of_eventually_const (i₀ := (exitTime' B S X).toNat) (fun m hm => ?_)
     have hout : X (exitTime' B S X).toNat ∉ S :=
       ((exitTime'_eq_coe_iff B S X (exitTime' B S X).toNat).mp
-        (ENat.coe_toNat hfin).symm).1
+        (ENat.natCast_toNat hfin).symm).1
     have hmem : ∃ j ≤ m, X j ∉ S := ⟨(exitTime' B S X).toNat, hm, hout⟩
     have hspec := exitIdx_spec B S m X hmem
     congr 1
-    rw [exitSite'_eq_apply_toNat B S hfin, hspec, ENat.toNat_coe]
+    rw [exitSite'_eq_apply_toNat B S hfin, hspec, ENat.toNat_natCast]
   have hDCT := tendsto_integral_of_dominated_convergence (μ := walkPathLaw B x)
     (F := fun (m : ℕ) (X : ℕ → Site B) => ψ (X (exitIdx B S m X)))
     (f := fun X : ℕ → Site B => ψ (exitSite' B S X))
@@ -413,11 +413,11 @@ theorem integral_exitSite_uniform_eq_zero (B : Base) (ψ : Site B → ℝ)
     refine tendsto_atTop_of_eventually_const (i₀ := (exitTime' B S X).toNat) (fun m hm => ?_)
     have hout : X (exitTime' B S X).toNat ∉ S :=
       ((exitTime'_eq_coe_iff B S X (exitTime' B S X).toNat).mp
-        (ENat.coe_toNat hfin).symm).1
+        (ENat.natCast_toNat hfin).symm).1
     have hmem : ∃ j ≤ m, X j ∉ S := ⟨(exitTime' B S X).toNat, hm, hout⟩
     have hspec := exitIdx_spec B S m X hmem
     congr 1
-    rw [exitSite'_eq_apply_toNat B S hfin, hspec, ENat.toNat_coe]
+    rw [exitSite'_eq_apply_toNat B S hfin, hspec, ENat.toNat_natCast]
   have hDCT := tendsto_integral_of_dominated_convergence (μ := walkLawUniform B)
     (F := fun (m : ℕ) (X : ℕ → Site B) => ψ (X (exitIdx B S m X)))
     (f := fun X : ℕ → Site B => ψ (exitSite' B S X))

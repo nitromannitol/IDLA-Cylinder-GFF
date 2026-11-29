@@ -45,7 +45,7 @@ instance fiberLaw_isProbability {Ω C : Type*} [MeasurableSpace Ω] [MeasurableS
 theorem fiberLaw_ae {Ω C : Type*} [MeasurableSpace Ω] [MeasurableSpace C]
     [MeasurableSingletonClass C] (μ : Measure Ω) (f : Ω → C) (hf : Measurable f)
     (c : C) (hc : μ (f ⁻¹' {c}) ≠ 0) : ∀ᵐ ω ∂fiberLaw μ f c, f ω = c := by
-  rw [ae_iff, fiberLaw, if_neg hc, Measure.smul_apply]
+  rw [ae_iff, fiberLaw, ite_eq_right hc, Measure.smul_apply]
   change (μ (f ⁻¹' {c}))⁻¹ • (μ.restrict (f ⁻¹' {c})) (f ⁻¹' {c})ᶜ = 0
   rw [Measure.restrict_apply (hf (measurableSet_singleton c)).compl,
     Set.compl_inter_self, measure_empty, smul_zero]
@@ -63,7 +63,7 @@ theorem fiberLaw_weight {Ω C : Type*} [MeasurableSpace Ω] [MeasurableSpace C]
     μ (f ⁻¹' {c}) • fiberLaw μ f c = μ.restrict (f ⁻¹' {c}) := by
   by_cases hc : μ (f ⁻¹' {c}) = 0
   · rw [hc, zero_smul, (Measure.restrict_eq_zero.mpr hc)]
-  · rw [fiberLaw, if_neg hc, smul_smul,
+  · rw [fiberLaw, ite_eq_right hc, smul_smul,
       ENNReal.mul_inv_cancel hc (measure_ne_top _ _), one_smul]
 
 /-- The countable fibers form a measurable partition of the entire original probability space. -/

@@ -120,7 +120,7 @@ theorem horizontalFibre_volume_half (B : Base) (x y : B.V) (hy : B.graph.Adj x y
   have hset : {u : ℝ | u ∈ Set.Ico (1 / 2 : ℝ) 1 ∧ baseNeighbor B x (2 * u - 1) = y}
       = (fun u : ℝ => 2 * u) ⁻¹' ((fun t : ℝ => t - 1) ⁻¹' S) := by
     ext u
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, hSdef, Set.mem_Ico]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage, hSdef, Set.mem_Ico]
     constructor
     · rintro ⟨⟨h0, h1⟩, h⟩
       exact ⟨⟨by linarith, by linarith⟩, h⟩
@@ -184,7 +184,7 @@ theorem cylStep_preimage_horizontal (B : Base) (p : Site B) (q₁ : B.V)
   have hne : p.1 ≠ q₁ := B.graph.ne_of_adj hadj
   ext ⟨a, b⟩
   simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_prod,
-    Set.mem_Ico, Set.mem_setOf_eq]
+    Set.mem_Ico, Set.mem_ofPred_eq]
   unfold cylStep
   split_ifs <;> grind
 
@@ -244,7 +244,7 @@ theorem stepLaw_map_cylStep_singleton (B : Base) (p q : Site B) :
           norm_num [cylKernel, Base.P, hadj, hx]
     · apply map_cylStep_singleton_of_kernel_zero
       simp only [cylKernel]
-      rw [if_neg hv, if_neg (fun h => hy h.symm)]
+      rw [ite_eq_right hv, ite_eq_right (fun h => hy h.symm)]
 
 /-- The driven one-step law of the walk from `p` is the canonical one-step law `cylMeasure B p`:
 the image of two independent uniforms under `cylStep B p` is the cylinder kernel

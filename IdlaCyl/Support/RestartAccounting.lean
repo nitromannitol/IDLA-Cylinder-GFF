@@ -86,7 +86,7 @@ theorem reduce_volume (N M B fuel T : ℕ) (hNM : N ≤ M) :
   | zero => simp [reduce]
   | succ fuel ih =>
       by_cases hgo : 3*B ≤ layers M T
-      · simp only [reduce, if_pos hgo]
+      · simp only [reduce, ite_eq_left hgo]
         have hi := ih (remaining N M T)
         have hv := volume_identity N M T hNM
         rw [Nat.mul_add]
@@ -98,7 +98,7 @@ theorem reduce_time_le (N M B fuel T : ℕ) : (reduce N M B fuel T).1 ≤ T := b
   | zero => simp [reduce]
   | succ fuel ih =>
       by_cases hgo : 3*B ≤ layers M T
-      · simp only [reduce, if_pos hgo]
+      · simp only [reduce, ite_eq_left hgo]
         exact (ih _).trans (remaining_le _ _ _)
       · simp [reduce, hgo]
 
@@ -114,11 +114,11 @@ theorem reduce_terminates (N M B fuel T : ℕ) (hN : 0 < N) (hB : 0 < B)
       omega
   | succ fuel ih =>
       by_cases hgo : 3*B ≤ layers M T
-      · simp only [reduce, if_pos hgo]
+      · simp only [reduce, ite_eq_left hgo]
         apply ih (remaining N M T)
         have ht := remaining_lt N M B T hN hB hNM hgo
         omega
-      · simp only [reduce, if_neg hgo]
+      · simp only [reduce, ite_eq_right hgo]
         omega
 
 /-- The terminal comparison time is below 3BM, with all integer remainders retained. -/

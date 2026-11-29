@@ -42,19 +42,19 @@ theorem exit_finite_iff (B : Base) (S : Set (Site B)) (X : ℕ → Site B) :
     intro h
     have he : {a : ℕ∞ | ∃ n : ℕ, a = n ∧ X n ∉ S} = ∅ := by
       ext a
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨n, _, hn⟩
       exact hn (h n)
     simp only [exitTime, he, sInf_empty]
   · rintro ⟨n, hn⟩ he
     have hb : exitTime B S X ≤ (n : ℕ∞) := sInf_le ⟨n, rfl, hn⟩
     rw [he] at hb
-    exact (ENat.coe_ne_top n) (top_le_iff.mp hb)
+    exact (ENat.natCast_ne_top n) (top_le_iff.mp hb)
 
 theorem exitSite_outside (B : Base) (S : Set (Site B)) (d : StepDriver)
     (h : exitTime B S (stepWalk B d) ≠ ⊤) : exitSite B S d ∉ S := by
   obtain ⟨n, he, hn, _⟩ := first_exit B S (stepWalk B d) ((exit_finite_iff B S _).mp h)
-  simpa only [exitSite, he, ENat.toNat_coe] using hn
+  simpa only [exitSite, he, ENat.toNat_natCast] using hn
 
 theorem exitSite_height_le (B : Base) (S : Set (Site B)) (d : StepDriver)
     (t : ℕ) (hS : S ⊆ R B t) : (exitSite B S d).2 ≤ (t : ℤ) + 1 := by
@@ -62,7 +62,7 @@ theorem exitSite_height_le (B : Base) (S : Set (Site B)) (d : StepDriver)
   by_cases h : ∃ n, stepWalk B d n ∉ S
   · obtain ⟨n, he, _, hprev⟩ := first_exit B S (stepWalk B d) h
     change (stepWalk B d (exitTime B S (stepWalk B d)).toNat).2 ≤ _
-    rw [he, ENat.toNat_coe]
+    rw [he, ENat.toNat_natCast]
     cases n with
     | zero => simp only [stepWalk, cylPath_zero]; omega
     | succ k =>
@@ -264,7 +264,7 @@ noncomputable def never (k y : ℤ) : Set WalkDriver := {w | ∀ n, verticalPath
 theorem measurable_never (k y : ℤ) : MeasurableSet (never k y) := by
   have he : never k y = ⋂ n : ℕ, (fun w : WalkDriver => verticalPath y w n) ⁻¹' Set.Iio k := by
     ext w
-    simp only [never, Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_Iio]
+    simp only [never, Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_Iio]
   rw [he]
   exact MeasurableSet.iInter fun n => (measurable_vertical y n) measurableSet_Iio
 
@@ -303,7 +303,7 @@ theorem vertical_reaches (y k : ℤ) :
   have hzero (y : ℤ) (hy : k ≤ y) : walkDriverLaw (never k y) = 0 := by
     have he : never k y = ∅ := by
       ext w
-      simp only [never, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [never, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       intro h
       have hh := h 0
       change y < k at hh
@@ -332,7 +332,7 @@ theorem vertical_reaches (y k : ℤ) :
   rw [ae_iff]
   have he : {w : WalkDriver | ¬ ∃ n, k ≤ verticalPath y w n} = never k y := by
     ext w
-    simp only [never, Set.mem_setOf_eq, not_exists, not_le]
+    simp only [never, Set.mem_ofPred_eq, not_exists, not_le]
   rw [he]
   exact hz
 

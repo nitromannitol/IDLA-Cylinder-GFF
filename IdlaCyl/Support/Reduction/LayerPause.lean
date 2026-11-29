@@ -25,8 +25,8 @@ noncomputable def freezeLayerStep (B : Base) (j : ℤ) (s : ResumeState B) :
 
 instance freezeLayerStep_isProbability (B : Base) (j : ℤ) (s : ResumeState B) :
     IsProbabilityMeasure (freezeLayerStep B j s) :=
-  Measure.isProbabilityMeasure_map ((measurable_of_countable (freezeCoupon B s)).comp
-    (measurable_firstHitSite B j)).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff ((measurable_of_countable (freezeCoupon B s)).comp
+    (measurable_firstHitSite B j)).aemeasurable).2 inferInstance
 
 /-- Exactly M fresh releases are used for a layer, even after that layer has filled. -/
 noncomputable def freezeBatch (B : Base) (j : ℤ) : ℕ → ResumeState B →
@@ -98,11 +98,11 @@ theorem freezeCoupon_queue_occupied (B : Base) (s : ResumeState B)
     ∀ w ∈ (freezeCoupon B s z).2, w ∈ resumeSeed B (freezeCoupon B s z).1 := by
   intro w hw
   by_cases hz : z ∈ resumeSeed B s.1
-  · simp only [freezeCoupon, if_pos hz] at hw ⊢
+  · simp only [freezeCoupon, ite_eq_left hz] at hw ⊢
     rcases List.mem_append.mp hw with hw | hw
     · exact hs w hw
     · exact (List.mem_singleton.mp hw) ▸ hz
-  · simp only [freezeCoupon, if_neg hz] at hw ⊢
+  · simp only [freezeCoupon, ite_eq_right hz] at hw ⊢
     rw [resumeSeed_insert]
     exact Or.inl (hs w hw)
 

@@ -75,7 +75,7 @@ theorem sum_eigen_two_eq_zero (S : SpectralData B) (hN : 2 ≤ B.card) :
   have hd := S.orthonormal 1 2 le_rfl (by omega) (by norm_num) hN
   have hne : (1 : ℕ) ≠ 2 := by norm_num
   have hpos : (0 : ℝ) < B.card := by exact_mod_cast (by omega : 0 < B.card)
-  simp only [S.f_one, one_mul, if_neg hne] at hd
+  simp only [S.f_one, one_mul, ite_eq_right hne] at hd
   rcases mul_eq_zero.mp hd with h0 | h0
   · exact absurd h0 (one_div_pos.mpr hpos).ne'
   · exact h0
@@ -83,7 +83,7 @@ theorem sum_eigen_two_eq_zero (S : SpectralData B) (hN : 2 ≤ B.card) :
 /-- A vertex where `|f_2|` is maximal, and `|f_2|` is positive there. -/
 theorem exists_max_abs_two (S : SpectralData B) (hN : 2 ≤ B.card) :
     ∃ x0 : B.V, (∀ y : B.V, |S.f 2 y| ≤ |S.f 2 x0|) ∧ 0 < |S.f 2 x0| := by
-  haveI : Nonempty B.V := ⟨B.pt⟩
+  have : Nonempty B.V := ⟨B.pt⟩
   obtain ⟨x0, -, hx0⟩ :=
     Finset.exists_max_image Finset.univ (fun y => |S.f 2 y|) Finset.univ_nonempty
   refine ⟨x0, fun y => hx0 y (Finset.mem_univ y), ?_⟩

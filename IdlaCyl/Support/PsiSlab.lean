@@ -59,8 +59,8 @@ theorem psiExt_psiCoeff_eq_modeSumPsi (S : SpectralData B) (h : ℤ) (K : ℕ)
     = ∑ k ∈ Finset.Icc 2 K, α k ((h : ℝ) / a) *
         exponentialMode B (S.f k) (S.qk k) (h : ℝ) p
   rw [← Finset.sum_subset (Finset.Icc_subset_Icc_right hK)
-    (fun k _ hk => by rw [if_neg hk, zero_mul])]
-  exact Finset.sum_congr rfl fun k hk => by rw [if_pos hk]
+    (fun k _ hk => by rw [ite_eq_right hk, zero_mul])]
+  exact Finset.sum_congr rfl fun k hk => by rw [ite_eq_left hk]
 
 /-- **The `psiExt` slab estimate** (`tex:1019-1026`), over an arbitrary finite
 set of heights `Y` lying within `Δ` of the reference height `h`.  The

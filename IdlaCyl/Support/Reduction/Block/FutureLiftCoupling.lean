@@ -169,13 +169,13 @@ omit [MeasurableSpace X] in
 theorem splitAppend_lt (T : ℕ) (q : (Fin T → X) × (ℕ → X)) (i : Fin T) :
     splitAppend T q i = q.1 i := by
   unfold splitAppend
-  rw [dif_pos i.2]
+  rw [dite_eq_left i.2]
 
 omit [MeasurableSpace X] in
 theorem splitAppend_ge (T : ℕ) (q : (Fin T → X) × (ℕ → X)) {j : ℕ} (hj : T ≤ j) :
     splitAppend T q j = q.2 (j - T) := by
   unfold splitAppend
-  rw [dif_neg (by omega)]
+  rw [dite_eq_right (by omega)]
 
 /-- Concatenating an independent finite product and infinite product gives the infinite product. -/
 theorem infinitePi_split (T : ℕ) (μ : Measure X) [IsProbabilityMeasure μ] :
@@ -212,7 +212,7 @@ theorem infinitePi_split (T : ℕ) (μ : Measure X) [IsProbabilityMeasure μ] :
           simp [splitFin, hjs]
         have := ha ⟨j, hjT⟩ hmem
         have h2 : splitAppend T (a, b) j = a ⟨j, hjT⟩ := by
-          unfold splitAppend; rw [dif_pos hjT]
+          unfold splitAppend; rw [dite_eq_left hjT]
         rw [h2]; exact this
       · have hmem : j - T ∈ (↑(splitTail T s) : Set ℕ) := by
           simp only [splitTail, Finset.coe_image, Finset.coe_filter, Set.mem_image,

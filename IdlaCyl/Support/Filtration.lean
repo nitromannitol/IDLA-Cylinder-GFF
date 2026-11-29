@@ -93,9 +93,9 @@ theorem measurableSet_clusterTraj_filtration {j k : ℕ} (h : j ≤ k) (p : Site
       = {ω : TrajSeq B | p ∈ R B 0} ∪
         ⋃ i ∈ Finset.range j, {ω : TrajSeq B | settleSite B ω i = p} := by
     ext ω
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [clusterTraj_eq_union]
-    simp only [Finset.mem_coe, Set.mem_setOf_eq, Set.mem_union, Finset.mem_image,
+    simp only [Finset.mem_coe, Set.mem_ofPred_eq, Set.mem_union, Finset.mem_image,
       Finset.mem_range, Set.mem_iUnion, exists_prop]
   rw [hset]
   refine MeasurableSet.union (MeasurableSet.const (p ∈ R B 0)) ?_

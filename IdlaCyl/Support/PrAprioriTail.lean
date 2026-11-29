@@ -43,7 +43,7 @@ theorem layerMean_zero (B : Base) (m : ℤ) (hm : 1 ≤ m) : layerMean B 0 m = 0
   refine Finset.sum_eq_zero fun x _ => ?_
   have hempty : {ω : TrajSeq B | (x, m) ∈ clusterTraj B ω 0} = ∅ := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
     rw [show clusterTraj B ω 0 = R B 0 from rfl, mem_R]
     intro h
     have h1 : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm

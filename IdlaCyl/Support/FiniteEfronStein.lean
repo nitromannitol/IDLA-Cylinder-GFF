@@ -61,7 +61,7 @@ theorem efron_stein_twice (μ : FiniteLaw α) (n : ℕ)
   induction n with
   | zero =>
       show 2 * unitLaw.variance f ≤ (0 : ℝ)
-      rw [variance_unit]
+      rw [variance_unit f]
       norm_num
   | succ n ih =>
       let ν := μ.productLaw n

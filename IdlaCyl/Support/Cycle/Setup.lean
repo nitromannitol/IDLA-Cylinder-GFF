@@ -31,7 +31,7 @@ def indexedBase (N : ℕ) : Base :=
 
 lemma indexedBase_card (N : ℕ) (hN : 2 ≤ N) : (indexedBase N).card = N := by
   by_cases h3 : 3 ≤ N
-  · simp only [indexedBase, dif_pos h3, cycleBase_card]
+  · simp only [indexedBase, dite_eq_left h3, cycleBase_card]
   · have h2 : N = 2 := by omega
     subst N
     rfl
@@ -50,7 +50,7 @@ noncomputable def cycleSetup : Setup where
 
 /-- Reindexing the setup by `n+3` gives exactly the cycle family. -/
 theorem cycleSetup_base_bridge (n : ℕ) : cycleSetup.B (n + 3) = cycleSeq n := by
-  simp only [cycleSetup, CycleSpectrum.indexedBase, dif_pos (by omega : 3 ≤ n + 3), cycleSeq]
+  simp only [cycleSetup, CycleSpectrum.indexedBase, dite_eq_left (by omega : 3 ≤ n + 3), cycleSeq]
 
 /-- The normalizing sequence on the cofinal cycle tail is `n+3`. -/
 theorem cycleSetup_scale_bridge (n : ℕ) : cycleSetup.a (n + 3) = ((n + 3 : ℕ) : ℝ) := by
@@ -68,7 +68,7 @@ lemma setup_lam (N : ℕ) (hN : 3 ≤ N) (k : ℕ) (hk : 1 ≤ k) (hkN : k ≤ N
     (cycleSetup.S N).lam k = value N (k / 2) := by
   have hb : cycleSetup.B N = cycleBase N hN := by
     change indexedBase N = _
-    exact dif_pos hN
+    exact dite_eq_left hN
   have h := cycle_lam_eq N hN (hb ▸ cycleSetup.S N) k hk hkN
   rw [lam_transport] at h
   exact h

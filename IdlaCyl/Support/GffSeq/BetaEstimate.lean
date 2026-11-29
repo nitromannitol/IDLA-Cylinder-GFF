@@ -124,7 +124,7 @@ theorem eventually_error_layerMeanSquare_le (U : SequenceSetup) (y₀ : ℝ) (hy
       have hpos : 0 ≤ c ⟨k, hk⟩ * (d N / U.a N) :=
         mul_nonneg (hc ⟨k, hk⟩) (div_nonneg (hd N).le (U.a_pos N).le)
       have hs := (sq_le_sq₀ (abs_nonneg _) hpos).mpr hcoeff
-      have hcc : cc k = c ⟨k, hk⟩ := dif_pos hk
+      have hcc : cc k = c ⟨k, hk⟩ := dite_eq_left hk
       rw [hcc]
       simpa only [sq_abs, mul_pow] using hs
     _ = C * (d N / U.a N) ^ 2 := by rw [Finset.sum_mul]

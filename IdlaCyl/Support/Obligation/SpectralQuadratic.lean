@@ -110,7 +110,7 @@ theorem P_quadratic_R_form (B : Base) (v : B.V → ℝ) :
     split_ifs <;> ring
   rw [Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun x' _ => e x x']
   simp only [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_ite_eq, Finset.mem_univ,
-    if_true]
+    ite_true]
   simp [sq]
 
 theorem P_quadratic_nonneg (B : Base) (v : B.V → ℝ) :

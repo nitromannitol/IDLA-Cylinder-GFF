@@ -161,7 +161,7 @@ theorem coupling_agreement (μ ν : FiniteLaw S) :
     · simp [coupling_diagonal]
     · intro y _ hyx
       dsimp only
-      rw [if_neg (Ne.symm hyx), mul_zero]
+      rw [ite_eq_right (Ne.symm hyx), mul_zero]
     · intro hx
       exact absurd (Finset.mem_univ x) hx
   rw [hsum, deficit_eq]

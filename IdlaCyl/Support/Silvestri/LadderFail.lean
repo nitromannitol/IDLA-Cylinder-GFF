@@ -141,10 +141,10 @@ theorem ladderLaw_fail_le {Q : ℤ → Site B → Site B → Measure (Block B ×
       by_cases hE : blockEnd B p cc.1 = blockEnd B p' cc.2
       · have hnot : cc ∉ {cc : Block B × Block B | blockEnd B p cc.1 ≠ blockEnd B p' cc.2} :=
           fun hD' => hD' hE
-        rw [if_pos hE, Set.indicator_of_notMem hnot]
+        rw [ite_eq_left hE, Set.indicator_of_notMem hnot]
         exact (prepend_pair_fail_eq B p p' cc.1 cc.2 hHℓ hv1 hv2 hE).le
       · have hmem : cc ∈ {cc : Block B × Block B | blockEnd B p cc.1 ≠ blockEnd B p' cc.2} := hE
-        rw [if_neg hE, Set.indicator_of_mem hmem]
+        rw [ite_eq_right hE, Set.indicator_of_mem hmem]
         have hlte : ((blockEnd B p cc.1).2 : ℝ) + h ≤ ((ℓ + h : ℤ) : ℝ) := by
           simp [hv1.2.2.1]
         have hlte' : ((blockEnd B p' cc.2).2 : ℝ) + h ≤ ((ℓ + h : ℤ) : ℝ) := by

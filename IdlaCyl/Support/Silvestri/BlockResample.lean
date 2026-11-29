@@ -140,15 +140,15 @@ theorem map_snd_assemble_skel (p : Site B) (c : List (Site B)) (ws : List B.V) :
     · have hq : q.2 = p.2 := by omega
       rcases ws with _ | ⟨w, ws⟩
       · have e := map_snd_assemble (skel q c) p q [] [] (by simp [hq])
-        simp only [skel, assemble, h, if_true, List.map_cons]
+        simp only [skel, assemble, h, ite_true, List.map_cons]
         rw [e.trans (ih q [])]
         simp [hq]
       · have e := map_snd_assemble (skel q c) (w, p.2) q ws ws (by simp [hq])
-        simp only [skel, assemble, h, if_true, List.map_cons]
+        simp only [skel, assemble, h, ite_true, List.map_cons]
         rw [e.trans (ih q ws)]
         simp [hq]
     · have e := map_snd_assemble (skel q c) (p.1, p.2 + (q.2 - p.2)) q ws ws (by simp)
-      simp only [skel, assemble, h, if_false, List.map_cons]
+      simp only [skel, assemble, h, ite_false, List.map_cons]
       rw [e.trans (ih q ws)]
       congr 1
       show p.2 + (q.2 - p.2) = q.2
@@ -237,9 +237,9 @@ theorem sum_window_eq (x : B.V) (l : List B.V) {s : ℕ} (hl : l.length = s) :
   classical
   subst hl
   rw [Finset.sum_eq_single (l.get)]
-  · rw [if_pos (List.ofFn_get l), ← listPathWeight_ofFn, List.ofFn_get]
+  · rw [ite_eq_left (List.ofFn_get l), ← listPathWeight_ofFn, List.ofFn_get]
   · intro w _ hw
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     exact hw (List.ofFn_injective (h.trans (List.ofFn_get l).symm))
   · intro h

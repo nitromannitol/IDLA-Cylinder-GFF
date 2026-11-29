@@ -90,7 +90,7 @@ theorem resumeQueue_eq_ofFn_pausedStart (B : Base) (h : ℤ) (T : ℕ) (ω : Tra
   · intro i _ hi'
     have hi : i < (pauseList B h T ω).length := by
       simpa only [List.length_ofFn] using hi'
-    simp only [resumeQueue, List.getElem_map, List.getElem_ofFn, pausedStart, dif_pos hi]
+    simp only [resumeQueue, List.getElem_map, List.getElem_ofFn, pausedStart, dite_eq_left hi]
 
 /-- The finite representation agrees with the literal paused cluster on every input. -/
 theorem resumePauseGrow_seed_queue (B : Base) (h : ℤ) (hh : 1 ≤ h)
@@ -133,8 +133,8 @@ def resumePauseStep (B : Base) (h : ℤ) (s : ResumeState B) : Measure (ResumeSt
 
 instance resumePauseStep_isProbability (B : Base) (h : ℤ) (s : ResumeState B) :
     IsProbabilityMeasure (resumePauseStep B h s) :=
-  Measure.isProbabilityMeasure_map ((measurable_resumePausePathStep B h).comp
-    measurable_prodMk_left).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff ((measurable_resumePausePathStep B h).comp
+    measurable_prodMk_left).aemeasurable).2 inferInstance
 
 /-- This is a derived transition law at the actual chronological pause times. -/
 theorem idlaMeasure_map_resumePauseGrow_succ (B : Base) (h : ℤ) (T : ℕ) :

@@ -74,7 +74,7 @@ theorem spectralData_exists_of_op_mem_W (B : Base) :
 theorem spectralData_exists_of_finrank (B : Base) :
     Module.finrank ℝ (specW B) = B.card - 1 := by
   have h2 : 2 ≤ B.card := B.nontrivial
-  haveI : Fact (Module.finrank ℝ (EuclideanSpace ℝ B.V) = B.card - 1 + 1) :=
+  have : Fact (Module.finrank ℝ (EuclideanSpace ℝ B.V) = B.card - 1 + 1) :=
     ⟨by rw [finrank_euclideanSpace]; show B.card = B.card - 1 + 1; omega⟩
   exact Submodule.finrank_orthogonal_span_singleton (spectralData_exists_of_one_ne_zero B)
 
@@ -212,7 +212,7 @@ theorem spectralData_exists_of_lam_idx (B : Base) (ev : Fin (B.card - 1) → ℝ
     (i : Fin (B.card - 1)) : specLam B ev (i.val + 2) = ev i := by
   have h : 2 ≤ i.val + 2 ∧ i.val + 2 ≤ B.card := by have := i.2; omega
   unfold specLam
-  rw [if_neg (by omega), dif_pos h]
+  rw [ite_eq_right (by omega), dite_eq_left h]
   simp
 
 theorem spectralData_exists_of_F_idx (B : Base) (e : Fin (B.card - 1) → EuclideanSpace ℝ B.V)
@@ -220,7 +220,7 @@ theorem spectralData_exists_of_F_idx (B : Base) (e : Fin (B.card - 1) → Euclid
     specF B e (i.val + 2) x = Real.sqrt B.card * WithLp.ofLp (e i) x := by
   have h : 2 ≤ i.val + 2 ∧ i.val + 2 ≤ B.card := by have := i.2; omega
   unfold specF
-  rw [if_neg (by omega), dif_pos h]
+  rw [ite_eq_right (by omega), dite_eq_left h]
   simp
 
 theorem spectralData_exists_of_card_pos (B : Base) : (0 : ℝ) < B.card := by
@@ -296,11 +296,11 @@ theorem spectralData_exists_of_assemble (B : Base) (ev : Fin (B.card - 1) → �
       simpa using spectralData_exists_of_orth_one_one B e
     · subst hj
       obtain ⟨i, rfl⟩ := spectralData_exists_of_exists_idx B (by omega) hkN
-      rw [spectralData_exists_of_orth_one_idx B e hsum i, if_neg (by omega)]
+      rw [spectralData_exists_of_orth_one_idx B e hsum i, ite_eq_right (by omega)]
     · subst hk
       obtain ⟨i, rfl⟩ := spectralData_exists_of_exists_idx B (by omega) hjN
       have := spectralData_exists_of_orth_one_idx B e hsum i
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       simpa [mul_comm] using this
     · obtain ⟨i, rfl⟩ := spectralData_exists_of_exists_idx B (by omega) hjN
       obtain ⟨l, rfl⟩ := spectralData_exists_of_exists_idx B (by omega) hkN

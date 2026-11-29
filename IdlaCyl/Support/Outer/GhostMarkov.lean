@@ -32,9 +32,9 @@ theorem measurable_ghostSplicePath (B : Base) :
   intro k
   dsimp only [ghostSplicePath]
   by_cases hn : n ≤ k
-  · simp only [if_pos hn]
+  · simp only [ite_eq_left hn]
     exact (measurable_pi_apply n).comp measurable_fst
-  · simp only [if_neg hn]
+  · simp only [ite_eq_right hn]
     exact (measurable_pi_apply (n - k)).comp measurable_snd
 
 
@@ -87,7 +87,7 @@ theorem walkPathLaw_restrict_pathCyl_splice (B : Base) (p : Site B) (k : ℕ)
         ext Y
         simp only [Set.mem_preimage, pathCyl, Set.mem_setOf_eq, Set.mem_univ, iff_true]
         intro i hi
-        exact (if_pos (hi.trans hb)).trans (hc i hi)
+        exact (ite_eq_left (hi.trans hb)).trans (hc i hi)
       rw [hleft, hright, measure_univ, mul_one]
     · obtain ⟨i, hi⟩ := not_forall.mp hc
       have hi' : i ≤ b := by
@@ -102,7 +102,7 @@ theorem walkPathLaw_restrict_pathCyl_splice (B : Base) (p : Site B) (k : ℕ)
         apply Set.eq_empty_iff_forall_notMem.mpr
         intro Y hY
         have h := hY i hi'
-        have heq : ghostSplicePath B f Y k i = f i := if_pos (hi'.trans hb)
+        have heq : ghostSplicePath B f Y k i = f i := ite_eq_left (hi'.trans hb)
         exact hne' (heq.symm.trans h)
       simp only [hleft, hright, measure_empty, mul_zero]
   · have hkb : k ≤ b := by omega
@@ -131,15 +131,15 @@ theorem walkPathLaw_restrict_pathCyl_splice (B : Base) (p : Site B) (k : ℕ)
             simpa only [zero_add] using hY.trans (hc k le_rfl)
           · have hik : ¬ i + k ≤ k := by omega
             have h := hX (i + k) (by omega)
-            simpa only [ghostSplicePath, if_neg hik, Nat.add_sub_cancel_right] using h
+            simpa only [ghostSplicePath, ite_eq_right hik, Nat.add_sub_cancel_right] using h
         · intro hX i hi
           by_cases hik : i ≤ k
-          · exact (if_pos hik).trans (hc i hik)
+          · exact (ite_eq_left hik).trans (hc i hik)
           · have h := hX (i - k) (by omega)
-            simpa only [ghostSplicePath, if_neg hik, Nat.sub_add_cancel (by omega : k ≤ i)] using h
+            simpa only [ghostSplicePath, ite_eq_right hik, Nat.sub_add_cancel (by omega : k ≤ i)] using h
       rw [hleft, hright, hprefix, walkPathLaw_pathCyl, walkPathLaw_pathCyl,
         walkPathLaw_pathCyl]
-      simp only [zero_add, if_pos (hc k le_rfl).symm, one_mul]
+      simp only [zero_add, ite_eq_left (hc k le_rfl).symm, one_mul]
       have hw := ghost_pathWeight_add B k (b - k) g
       rw [Nat.add_sub_of_le hkb] at hw
       rw [hw]
@@ -157,7 +157,7 @@ theorem walkPathLaw_restrict_pathCyl_splice (B : Base) (p : Site B) (k : ℕ)
         apply Set.eq_empty_iff_forall_notMem.mpr
         intro Y hY
         have h := hY i (hi'.trans hkb)
-        have heq : ghostSplicePath B f Y k i = f i := if_pos hi'
+        have heq : ghostSplicePath B f Y k i = f i := ite_eq_left hi'
         exact hne (heq.symm.trans h)
       simp only [hleft, hright, measure_empty, mul_zero]
 
@@ -289,7 +289,7 @@ theorem walkPathLaw_eq_sum_ghostStoppedPrefix (B : Base) (p : Site B) (S : Set (
   have hcover : ∀ᵐ X ∂walkPathLaw B p, X ∈ ⋃ c, E c := by
     filter_upwards [hfin] with X hX
     let k := (exitTime' B S X).toNat
-    have hk : exitTime' B S X = (k : ℕ∞) := (ENat.coe_toNat hX).symm
+    have hk : exitTime' B S X = (k : ℕ∞) := (ENat.natCast_toNat hX).symm
     let f : Finset.Iic k → Site B := Preorder.frestrictLe k X
     have hprefix : ofPrefix B k f ∈ pathCyl B k X := by
       intro n hn
@@ -299,7 +299,7 @@ theorem walkPathLaw_eq_sum_ghostStoppedPrefix (B : Base) (p : Site B) (S : Set (
     apply Set.mem_iUnion.mpr
     refine ⟨⟨k, f⟩, ?_⟩
     dsimp only [E, ghostStoppedPrefixEvent]
-    rw [if_pos hcut]
+    rw [ite_eq_left hcut]
     intro n hn
     exact (hprefix n hn).symm
   have hsum : Measure.sum (fun c => (walkPathLaw B p).restrict (E c)) = walkPathLaw B p := by

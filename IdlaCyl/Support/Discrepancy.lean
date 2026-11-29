@@ -74,7 +74,7 @@ theorem coe_clusterPlusFinset (ω : TrajSeq B) (t : ℕ) :
   unfold clusterPlusFinset clusterPlusTraj
   rw [clusterTraj_eq_union]
   ext p
-  simp only [Finset.coe_filter, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_union,
+  simp only [Finset.coe_filter, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_union,
     Finset.mem_coe, Finset.mem_image, Finset.mem_range]
   constructor
   · rintro ⟨⟨i, hi, rfl⟩, hp1⟩
@@ -267,17 +267,17 @@ theorem pairingTraj_eq_sum (ω : TrajSeq B) (t : ℕ) (f : Site B → ℝ) :
     · have hcl : p ∈ clusterTraj B ω t := h1.mp hcp
       have hR : p ∈ R B ((t : ℝ) / B.card) := h2.mp hrect
       rw [discrepancyTraj, Set.indicator_of_mem hcl, Set.indicator_of_mem hR,
-        if_pos hcp, if_pos hrect]
+        ite_eq_left hcp, ite_eq_left hrect]
       ring
     · have hcl : p ∈ clusterTraj B ω t := h1.mp hcp
       have hR : p ∉ R B ((t : ℝ) / B.card) := fun h => hrect (h2.mpr h)
       rw [discrepancyTraj, Set.indicator_of_mem hcl, Set.indicator_of_notMem hR,
-        if_pos hcp, if_neg hrect]
+        ite_eq_left hcp, ite_eq_right hrect]
       ring
     · have hcl : p ∉ clusterTraj B ω t := fun h => hcp (h1.mpr h)
       have hR : p ∈ R B ((t : ℝ) / B.card) := h2.mp hrect
       rw [discrepancyTraj, Set.indicator_of_notMem hcl, Set.indicator_of_mem hR,
-        if_neg hcp, if_pos hrect]
+        ite_eq_right hcp, ite_eq_left hrect]
       ring
     · exact absurd hp_cases (by tauto)
   rw [Finset.sum_congr rfl hpoint, Finset.sum_sub_distrib]
@@ -347,9 +347,9 @@ theorem measurable_sum_image (t : ℕ) (f : Site B → ℝ) :
       have hfalse : ¬ (∀ k ∈ Finset.range t, k < j → settleSite B ω k ≠ settleSite B ω j) := by
         intro hcon
         exact hcon i₀ hi₀_range hlt (by rw [hji, hi₀_eq])
-      rw [if_neg hfalse]
+      rw [ite_eq_right hfalse]
     rw [Finset.sum_eq_single_of_mem i₀ hi₀_mem hzero]
-    rw [if_pos hcond₀, hi₀_eq]
+    rw [ite_eq_left hcond₀, hi₀_eq]
   rw [show (fun ω : TrajSeq B => ∑ p ∈ (Finset.range t).image (settleSite B ω), f p)
       = fun ω => ∑ i ∈ Finset.range t,
           if (∀ j ∈ Finset.range t, j < i → settleSite B ω j ≠ settleSite B ω i)

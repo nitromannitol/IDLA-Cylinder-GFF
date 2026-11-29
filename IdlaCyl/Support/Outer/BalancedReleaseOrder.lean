@@ -81,7 +81,7 @@ theorem balancedExtractOf_map (B : Base) (m : ℕ) (σ : Fin (B.card * m) ≃ B.
   congr 1
   funext i
   have hj := (σ.symm i).isLt
-  simp only [outerQueueStart, balancedQueueOf, List.length_ofFn, dif_pos hj,
+  simp only [outerQueueStart, balancedQueueOf, List.length_ofFn, dite_eq_left hj,
     List.getElem_ofFn]
   change walkPathLaw B ((σ (σ.symm i)).1, 0) = _
   rw [Equiv.apply_symm_apply]
@@ -90,7 +90,7 @@ theorem balancedExtractOf_map (B : Base) (m : ℕ) (σ : Fin (B.card * m) ≃ B.
 theorem balancedExtractOf_prefix (B : Base) (m : ℕ) (σ : Fin (B.card * m) ≃ B.V × Fin m)
     (ω : TrajSeq B) (j : ℕ) (hj : j < B.card * m) :
     balancedTrajSeqOf B m σ (balancedExtractOf B m σ ω) j = ω j := by
-  simp only [balancedTrajSeqOf, dif_pos hj, balancedExtractOf, Equiv.symm_apply_apply]
+  simp only [balancedTrajSeqOf, dite_eq_left hj, balancedExtractOf, Equiv.symm_apply_apply]
 
 /-- The fresh product family read along `σ`, shifted to `h`, has the prescribed-queue law. -/
 theorem balancedLaw_map_resumeGrow_of (B : Base) (h : ℤ) (m : ℕ)
@@ -123,7 +123,7 @@ theorem balancedLaw_map_resumeGrow_of (B : Base) (h : ℤ) (m : ℕ)
   apply congrArg List.ofFn
   funext i
   simp only [start, outerQueueStart, balancedQueueOf, List.length_ofFn,
-    dif_pos i.isLt, List.getElem_ofFn, outerShift, Equiv.coe_fn_mk, zero_add]
+    dite_eq_left i.isLt, List.getElem_ofFn, outerShift, Equiv.coe_fn_mk, zero_add]
 
 /-- Under the order-`σ` product law, the enlarged output is the translated order-`σ` cluster. -/
 theorem balancedFlatGrow_of (B : Base) (h : ℤ) (hh : 0 ≤ h) (m : ℕ)

@@ -15,7 +15,7 @@ def outerQueueStart (B : Base) (L : List (Site B)) (j : ℕ) : Site B :=
 
 theorem outerQueueStart_ofFn (B : Base) (L : List (Site B)) :
     List.ofFn (fun i : Fin L.length => outerQueueStart B L i) = L := by
-  simp only [outerQueueStart, dif_pos (Fin.isLt _)]
+  simp only [outerQueueStart, dite_eq_left (Fin.isLt _)]
   exact List.ofFn_getElem
 
 /-- Every prescribed trajectory visits every height, simultaneously over all labels. -/

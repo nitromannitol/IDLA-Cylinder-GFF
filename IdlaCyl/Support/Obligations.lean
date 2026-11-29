@@ -273,7 +273,7 @@ theorem step_law_eq_cylKernel (B : Base) (p q : Site B) :
           · have hs₀ : 0 ≤ 2 * b - 1 := by nlinarith [hb₀, hb]
             have hs₁ : 2 * b - 1 < 1 := by nlinarith [hb₁]
             have hne := baseNeighbor_ne_self_of_range B p.1 (2 * b - 1) hs₀ hs₁
-            simp only [cylStep, if_neg ha, if_neg hb] at hz'
+            simp only [cylStep, ite_eq_right ha, ite_eq_right hb] at hz'
             exact False.elim (hne (Prod.mk.inj hz').1)
         · rintro ⟨⟨ha₀, ha₁⟩, ⟨hb₀, hb₁⟩⟩
           have ha : ¬ a < 1 / 2 := not_lt.mpr ha₀
@@ -347,10 +347,10 @@ theorem step_law_eq_cylKernel (B : Base) (p q : Site B) :
             have ha : ¬ a < 1 / 2 :=
               (cylStep_level_same_iff B p (a, b)).mp (hlevel.trans hy)
             by_cases hb : b < 1 / 2
-            · simp only [cylStep, if_neg ha, if_pos hb] at hz'
+            · simp only [cylStep, ite_eq_right ha, ite_eq_left hb] at hz'
               exact False.elim (hx ((Prod.mk.inj hz').1.symm))
             · have hbase : baseNeighbor B p.1 (2 * b - 1) = q.1 := by
-                simp only [cylStep, if_neg ha, if_neg hb] at hz'
+                simp only [cylStep, ite_eq_right ha, ite_eq_right hb] at hz'
                 exact (Prod.mk.inj hz').1
               have hbRange : b ∈ Set.Ico (1 / 2 : ℝ) 1 := ⟨le_of_not_gt hb, hb₁⟩
               have hbJ := (baseNeighbor_eq_iff_interval B p.1 q.1 i hi' hidx' hbRange).mp hbase
@@ -368,7 +368,7 @@ theorem step_law_eq_cylKernel (B : Base) (p q : Site B) :
               simpa using (not_lt.mpr ha₀)
             have hB : ¬ (a, b).2 < 1 / 2 := by
               simpa using (not_lt.mpr hbRange.1)
-            simp only [cylStep, if_neg hA, if_neg hB]
+            simp only [cylStep, ite_eq_right hA, ite_eq_right hB]
             exact Prod.ext hbase hy.symm
         have hvol : volume (Set.Ico (1 / 2 : ℝ) 1) *
             volume (Set.Ico (1 / 2 + (i : ℝ) / (2 * (B.deg : ℝ)))
@@ -402,13 +402,13 @@ theorem step_law_eq_cylKernel (B : Base) (p q : Site B) :
             have ha : ¬ a < 1 / 2 :=
               (cylStep_level_same_iff B p (a, b)).mp (hlevel.trans hy)
             by_cases hb : b < 1 / 2
-            · simp only [cylStep, if_neg ha, if_pos hb] at hz'
+            · simp only [cylStep, ite_eq_right ha, ite_eq_left hb] at hz'
               exact False.elim (hx ((Prod.mk.inj hz').1.symm))
             · have hs₀ : 0 ≤ 2 * b - 1 := by nlinarith [hb₀, hb]
               have hs₁ : 2 * b - 1 < 1 := by nlinarith [hb₁]
               have hadjBase := baseNeighbor_adj_of_range B p.1 (2 * b - 1) hs₀ hs₁
               have hz' : baseNeighbor B p.1 (2 * b - 1) = q.1 := by
-                simp only [cylStep, if_neg ha, if_neg hb] at hz'
+                simp only [cylStep, ite_eq_right ha, ite_eq_right hb] at hz'
                 exact (Prod.mk.inj hz').1
               rw [hz'] at hadjBase
               exact False.elim (hadj hadjBase)
@@ -711,7 +711,7 @@ private theorem exitTime_eq_top_iff_legacy (B : Base) (S : Set (Site B))
   · intro h
     have hEmpty : {k : ℕ∞ | ∃ m : ℕ, k = (m : ℕ∞) ∧ X m ∉ S} = ∅ := by
       ext k
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨m, rfl, hnot⟩
       exact hnot (h m)
     rw [hEmpty, sInf_empty]
@@ -756,7 +756,7 @@ private theorem measurable_exitSite_driver_legacy (B : Base) (S : Set (Site B)) 
   have htop_set : {d : StepDriver | exitTime B S (stepWalk B d) = ⊤} =
       ⋂ n : ℕ, (fun d : StepDriver => stepWalk B d n) ⁻¹' S := by
     ext d
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage]
     exact exitTime_eq_top_iff_legacy B S (stepWalk B d)
   have htop_meas : MeasurableSet {d : StepDriver | exitTime B S (stepWalk B d) = ⊤} := by
     rw [htop_set]
@@ -767,7 +767,7 @@ private theorem measurable_exitSite_driver_legacy (B : Base) (S : Set (Site B)) 
         (fun d : StepDriver => stepWalk B d n) ⁻¹' Sᶜ ∩
           ⋂ m ∈ Set.Iio n, (fun d : StepDriver => stepWalk B d m) ⁻¹' S := by
     ext d
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter₂, Set.mem_preimage,
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter₂, Set.mem_preimage,
       Set.mem_compl_iff, Set.mem_Iio]
     exact exitTime_eq_nat_iff_legacy B S (stepWalk B d) n
   have hfinite_meas (n : ℕ) :
@@ -782,7 +782,7 @@ private theorem measurable_exitSite_driver_legacy (B : Base) (S : Set (Site B)) 
         (fun d : StepDriver => stepWalk B d t.toNat) ⁻¹' {q} := by
     ext d
     simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iUnion, Set.mem_inter_iff,
-      Set.mem_setOf_eq, exitSite]
+      Set.mem_ofPred_eq, exitSite]
     constructor
     · intro hq
       exact ⟨exitTime B S (stepWalk B d), rfl, hq⟩
@@ -808,7 +808,7 @@ private theorem measurable_legacySettleSite (B : Base) (t : ℕ) :
               {ω : Driver | exitSite B (R B 0 ∪ Set.range s) (ω t) = q}) := by
         ext ω
         simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iUnion, Set.mem_inter_iff,
-          Set.mem_setOf_eq]
+          Set.mem_ofPred_eq]
         constructor
         · intro hq
           refine ⟨fun j => legacySettleSite B ω j.1, fun j => rfl, ?_⟩
@@ -824,7 +824,7 @@ private theorem measurable_legacySettleSite (B : Base) (t : ℕ) :
       · have hhistory : {ω : Driver | ∀ j : Fin t, legacySettleSite B ω j.1 = s j} =
             ⋂ j : Fin t, (fun ω : Driver => legacySettleSite B ω j.1) ⁻¹' {s j} := by
           ext ω
-          simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff]
+          simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff]
         rw [hhistory]
         exact MeasurableSet.iInter fun j => ih j.1 j.2 (measurableSet_singleton (s j))
       · exact ((measurable_exitSite_driver_legacy B (R B 0 ∪ Set.range s)).comp
@@ -836,7 +836,7 @@ private theorem measurableSet_mem_cluster_legacy (B : Base) (t : ℕ) (p : Site 
       {ω : Driver | p ∈ R B 0} ∪
         ⋃ j ∈ Finset.range t, (fun ω : Driver => legacySettleSite B ω j) ⁻¹' {p} := by
     ext ω
-    simp only [cluster_eq_image_legacy, Set.mem_setOf_eq, Set.mem_union, Finset.coe_image,
+    simp only [cluster_eq_image_legacy, Set.mem_ofPred_eq, Set.mem_union, Finset.coe_image,
       Finset.coe_range, Set.mem_image, Set.mem_Iio, Set.mem_iUnion, Set.mem_preimage,
       Set.mem_singleton_iff, Finset.mem_range, exists_prop]
   rw [hset]
@@ -853,7 +853,7 @@ theorem measurableSet_shape (B : Base) (t : ℕ) (j k : ℝ) :
       = (⋂ p ∈ R B j, {ω : Driver | p ∈ cluster B ω t}) ∩
         (⋂ p ∈ (R B k)ᶜ, {ω : Driver | p ∈ cluster B ω t}ᶜ) := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter₂, Set.mem_compl_iff,
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter₂, Set.mem_compl_iff,
       Set.subset_def]
     refine and_congr Iff.rfl ⟨fun h p hp hpc => hp (h p hpc), fun h p hpc => ?_⟩
     by_contra hp
@@ -921,9 +921,9 @@ private theorem measurable_sum_legacy_image (B : Base) (t : ℕ) (f : Site B →
           legacySettleSite B ω k ≠ legacySettleSite B ω j) := by
         intro hcon
         exact hcon i₀ hi₀_range hlt (by rw [hji, hi₀_eq])
-      rw [if_neg hfalse]
+      rw [ite_eq_right hfalse]
     rw [Finset.sum_eq_single_of_mem i₀ hi₀_mem hzero]
-    rw [if_pos hcond₀, hi₀_eq]
+    rw [ite_eq_left hcond₀, hi₀_eq]
   rw [show (fun ω : Driver =>
       ∑ p ∈ (Finset.range t).image (legacySettleSite B ω), f p) =
       fun ω => ∑ i ∈ Finset.range t,
@@ -1048,17 +1048,17 @@ theorem measurable_pairing (B : Base) (t : ℕ) (f : Site B → ℝ) :
       · have hcl := hcluster.mp hplus'
         have hRt := hR.mp hrect'
         rw [discrepancy, Set.indicator_of_mem hcl, Set.indicator_of_mem hRt,
-          if_pos hplus', if_pos hrect']
+          ite_eq_left hplus', ite_eq_left hrect']
         ring
       · have hcl := hcluster.mp hplus'
         have hRt : p ∉ R B ((t : ℝ) / B.card) := fun h => hrect' (hR.mpr h)
         rw [discrepancy, Set.indicator_of_mem hcl, Set.indicator_of_notMem hRt,
-          if_pos hplus', if_neg hrect']
+          ite_eq_left hplus', ite_eq_right hrect']
         ring
       · have hcl : p ∉ cluster B ω t := fun h => hplus' (hcluster.mpr h)
         have hRt := hR.mp hrect'
         rw [discrepancy, Set.indicator_of_notMem hcl, Set.indicator_of_mem hRt,
-          if_neg hplus', if_pos hrect']
+          ite_eq_right hplus', ite_eq_left hrect']
         ring
       · exact (hcases.elim hplus' hrect').elim
     rw [Finset.sum_congr rfl hpoint, Finset.sum_sub_distrib]

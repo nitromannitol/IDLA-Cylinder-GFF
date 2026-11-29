@@ -34,7 +34,7 @@ def blockEndLaw (ℓ : ℤ) (p : Site B) : Measure B.V :=
 /-- The end law is a probability measure. -/
 instance isProbabilityMeasure_blockEndLaw (ℓ : ℤ) (p : Site B) :
     IsProbabilityMeasure (blockEndLaw B ℓ p) :=
-  Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (measurable_of_countable _).aemeasurable).2 inferInstance
 
 /-- The mass of the blocks whose end vertex is `z` is the end law at `z`. -/
 theorem blockLaw_end_preimage (ℓ : ℤ) (p : Site B) (z : B.V) :
@@ -165,7 +165,7 @@ law of that vertex. -/
 theorem condBlock_end_null (ℓ : ℤ) (p : Site B) (z : B.V) (hz : blockEndLaw B ℓ p {z} ≠ 0) :
     condBlock B ℓ p z {c | (blockEnd B p c).1 ≠ z} = 0 := by
   unfold condBlock
-  rw [if_neg hz, Measure.smul_apply, Measure.restrict_apply' MeasurableSpace.measurableSet_top]
+  rw [ite_eq_right hz, Measure.smul_apply, Measure.restrict_apply' MeasurableSpace.measurableSet_top]
   have hempty : {c : Block B | (blockEnd B p c).1 ≠ z} ∩ {c | (blockEnd B p c).1 = z} = ∅ := by
     ext c
     simp
@@ -277,7 +277,7 @@ theorem endCoupledPair_end_ne (ℓ : ℤ) (p p' : Site B) (hp : p.2 < ℓ) (hp' 
       obtain ⟨hz, hz'⟩ := hpos z hw
       rw [prod_condBlock_end_ne_null B ℓ p p' z hz hz', zero_mul]
       exact zero_le
-    · rw [if_pos (show (z, z').1 ≠ (z, z').2 from hzz)]
+    · rw [ite_eq_left (show (z, z').1 ≠ (z, z').2 from hzz)]
       exact mul_le_of_le_one_left zero_le prob_le_one
   -- the deficit of the end laws is the half total variation distance
   have hreal : ∑ zz : B.V × B.V, (if zz.1 ≠ zz.2 then (endCoupling B ℓ p p').weight zz else 0) =

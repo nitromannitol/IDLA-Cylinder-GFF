@@ -26,7 +26,7 @@ theorem freezeCoupon_layer_mass (B : Base) (s : ResumeState B) (z : Site B) (k :
         mobileOnLayer B (freezeCoupon B s z).2 k =
       occupiedOnLayer B s.1 k + mobileOnLayer B s.2 k + if z.2 = k then 1 else 0 := by
   by_cases hz : z ∈ resumeSeed B s.1
-  · simp only [freezeCoupon, if_pos hz, occupiedOnLayer, mobileOnLayer,
+  · simp only [freezeCoupon, ite_eq_left hz, occupiedOnLayer, mobileOnLayer,
       List.filter_append, List.filter_singleton, List.length_append]
     by_cases hzk : z.2 = k
     · simp [hzk, Nat.add_assoc]
@@ -35,12 +35,12 @@ theorem freezeCoupon_layer_mass (B : Base) (s : ResumeState B) (z : Site B) (k :
     have hzF : z ∉ s.1.val := fun h => hz (Or.inr h)
     have hzfilter : z ∉ s.1.val.filter (fun w => w.2 = k) :=
       fun h => hzF (Finset.mem_filter.mp h).1
-    simp only [freezeCoupon, if_neg hz, resumeInsert, dif_neg hz0,
+    simp only [freezeCoupon, ite_eq_right hz, resumeInsert, dite_eq_right hz0,
       occupiedOnLayer, mobileOnLayer, Finset.filter_insert]
     by_cases hzk : z.2 = k
-    · simp only [if_pos hzk, Finset.card_insert_of_notMem hzfilter]
+    · simp only [ite_eq_left hzk, Finset.card_insert_of_notMem hzfilter]
       omega
-    · simp only [if_neg hzk]
+    · simp only [ite_eq_right hzk]
       omega
 
 /-- A batch of M coupons at j increases only layer j's settled/mobile ledger by M. -/
@@ -58,9 +58,9 @@ theorem freezeGrow_layer_mass (B : Base) (j : ℤ) (s : ResumeState B)
       change occupiedOnLayer B (freezeCoupon B _ _).1 k +
         mobileOnLayer B (freezeCoupon B _ _).2 k = _
       by_cases hjk : j = k
-      · rw [if_pos hjk] at hi hstep ⊢
+      · rw [ite_eq_left hjk] at hi hstep ⊢
         omega
-      · rw [if_neg hjk] at hi hstep ⊢
+      · rw [ite_eq_right hjk] at hi hstep ⊢
         omega
 
 /-- The actual batch kernel has the same layerwise mass ledger almost surely. -/
@@ -92,11 +92,11 @@ theorem layeredPause_layer_mass (B : Base) (M n j : ℕ) (s : ResumeState B)
       apply (ae_dirac_iff (Set.to_countable _).measurableSet).mpr
       intro _
       have hfalse : ¬ ((j : ℤ) < k ∧ k ≤ (j + 0 : ℕ)) := by omega
-      rw [if_neg hfalse, Nat.add_zero]
+      rw [ite_eq_right hfalse, Nat.add_zero]
   | succ n ih =>
       have hremain : M * (n + 1) + ρ - M = M * n + ρ := by rw [Nat.mul_succ]; omega
       by_cases hF : R B (j : ℝ) ⊆ resumeSeed B s.1
-      · rw [layeredPause, if_pos hF, hremain]
+      · rw [layeredPause, ite_eq_left hF, hremain]
         apply ae_bind_of_ae_ae _ _ (measurable_of_countable _) _
           (Set.to_countable _).measurableSet
         filter_upwards [freezeBatch_layer_mass B (j + 1 : ℕ) M s k] with t ht
@@ -109,7 +109,7 @@ theorem layeredPause_layer_mass (B : Base) (M n j : ℕ) (s : ResumeState B)
           split_ifs <;> omega
         simp only [Nat.cast_add, Nat.cast_one] at ht hi hsum ⊢
         omega
-      · rw [layeredPause, if_neg hF]
+      · rw [layeredPause, ite_eq_right hF]
         apply (ae_dirac_iff (Set.to_countable _).measurableSet).mpr
         intro hr
         have hMle : M ≤ M * (n + 1) := Nat.le_mul_of_pos_right M (by omega)

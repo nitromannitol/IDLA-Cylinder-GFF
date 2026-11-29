@@ -95,7 +95,7 @@ theorem tsum_cylKernel_mul (p : Site B) (ψ : Site B → ℝ) :
   simp_rw [hsplit, hbot, hmid, htop]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
   simp_rw [ite_mul, zero_mul, Finset.sum_ite_eq]
-  simp only [Finset.mem_univ, if_true]
+  simp only [Finset.mem_univ, ite_true]
   rw [show (∑ x : B.V, (1 / 2) * B.P p.1 x * ψ (x, p.2))
       = (1 / 2) * ∑ x : B.V, B.P p.1 x * ψ (x, p.2) by
         rw [Finset.mul_sum]

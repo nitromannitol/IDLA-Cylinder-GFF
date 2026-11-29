@@ -78,7 +78,7 @@ noncomputable def pathLaw (B : Base) (s : ℕ) (x : B.V) : FiniteLaw (Fin s → 
 theorem sum_basePow_row (B : Base) (s : ℕ) (x : B.V) : ∑ e, basePow B s x e = 1 := by
   simp only [← sum_paths_end_eq_basePow B x s]
   rw [Finset.sum_comm]
-  simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   exact sum_pathWeight B x s
 
 /-- The law of the endpoint of the base chain after `s` steps from `x`. -/
@@ -266,7 +266,7 @@ theorem pathEnd_eq_of_bridgeLaw_ne (B : Base) (s : ℕ) (x e : B.V) (w : Fin s �
   apply h
   change bridgeLawWeight B s x e w = 0
   unfold bridgeLawWeight
-  rw [if_neg hb]
+  rw [ite_eq_right hb]
   simp [bridgeWeight, hne]
 
 /-- The agreement mass of the bridges from the endpoint pair `z`: the total weight of the pairs
@@ -302,7 +302,7 @@ theorem agreeMass_diag_eq_one (B : Base) (s s' : ℕ) (x x' e : B.V)
       have h2 : (bridgeLaw B s' x' e).weight ww.2 ≠ 0 := right_ne_zero_of_mul h
       have e1 := pathEnd_eq_of_bridgeLaw_ne B s x e ww.1 hs h1
       have e2 := pathEnd_eq_of_bridgeLaw_ne B s' x' e ww.2 hs' h2
-      rw [if_pos (e1.trans e2.symm), mul_one]
+      rw [ite_eq_left (e1.trans e2.symm), mul_one]
   rw [Finset.sum_congr rfl fun ww _ => hpt ww,
     sum_mul_pair (bridgeLaw B s x e).weight (bridgeLaw B s' x' e).weight,
     (bridgeLaw B s x e).total, (bridgeLaw B s' x' e).total, mul_one]

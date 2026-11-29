@@ -104,12 +104,12 @@ theorem tsum_geom_tail (h : ℝ) (hh : 0 ≤ h) (C A : ℝ≥0∞) (hA : A ≠ 0
       rw [Function.mem_support] at hm
       have hmh : h < (m : ℝ) := by
         by_contra hlt
-        rw [if_neg hlt] at hm
+        rw [ite_eq_right hlt] at hm
         exact hm rfl
       have hm0 : 0 ≤ m := by
         have : (0 : ℝ) ≤ (m : ℝ) := le_trans hh (le_of_lt hmh)
         exact_mod_cast this
-      rw [if_pos hmh] at hm
+      rw [ite_eq_left hmh] at hm
       have hCm : C ≠ 0 := by
         intro hC; exact hm (by rw [hC, zero_mul])
       have hmh' : (m.toNat : ℝ) = (m : ℝ) := by
@@ -129,7 +129,7 @@ theorem tsum_geom_tail (h : ℝ) (hh : 0 ≤ h) (C A : ℝ≥0∞) (hA : A ≠ 0
         push_cast
         have : (0 : ℝ) ≤ (x.val : ℝ) := Nat.cast_nonneg x.val
         linarith
-      rw [if_pos hx]
+      rw [ite_eq_left hx]
       have htoNat : ((x.val : ℤ) + (c : ℤ)).toNat = x.val + c := by
         rw [← Nat.cast_add, Int.toNat_natCast]
       rw [htoNat, pow_add]
@@ -152,7 +152,7 @@ theorem apriori_tsum_le (B : Base) (T : ℕ) (β : ℝ) (hβ : Real.exp 2 < β)
   have heβ : 0 < Real.exp 1 / β := div_pos (Real.exp_pos 1) hβpos
   refine ENNReal.tsum_le_tsum fun m => ?_
   by_cases hm : h < (m : ℝ)
-  · rw [if_pos hm, if_pos hm]
+  · rw [ite_eq_left hm, ite_eq_left hm]
     have hN : 0 < B.card := lt_of_lt_of_le (by norm_num) B.nontrivial
     have hmpos : (0 : ℤ) < m := by
       have : (0 : ℝ) < (m : ℝ) := lt_of_le_of_lt hh hm
@@ -173,7 +173,7 @@ theorem apriori_tsum_le (B : Base) (T : ℕ) (β : ℝ) (hβ : Real.exp 2 < β)
     rw [hrhs]
     apply ENNReal.ofReal_le_ofReal
     exact hbound.trans_eq (by rw [hjeq])
-  · rw [if_neg hm, if_neg hm]
+  · rw [ite_eq_right hm, ite_eq_right hm]
 
 theorem apriori_tsum_le_exp (B : Base) (hrec : External.LazyRwRecurrent) (T : ℕ) (β : ℝ)
     (hβ : Real.exp 2 < β) (h : ℝ) (hh : 0 ≤ h)

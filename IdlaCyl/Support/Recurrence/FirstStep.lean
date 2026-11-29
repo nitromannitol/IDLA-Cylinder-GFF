@@ -132,7 +132,7 @@ theorem neverReach_harmonic (B : Base) (k : ℤ) (p : Site B) (hp : p.2 < k) :
         = if p.1 = x then (1/4 : ℝ) * h x else 0 := by
       intro x; split_ifs <;> ring
     rw [Finset.sum_congr rfl (fun x _ => hrw x),
-      Finset.sum_ite_eq Finset.univ p.1 (fun x => (1/4 : ℝ) * h x), if_pos (Finset.mem_univ _)]
+      Finset.sum_ite_eq Finset.univ p.1 (fun x => (1/4 : ℝ) * h x), ite_eq_left (Finset.mem_univ _)]
   have hmid2 : ∑ x : B.V, (1/2 : ℝ) * B.P p.1 x * g (x, p.2)
       = (1/2 : ℝ) * ∑ x : B.V, B.P p.1 x * g (x, p.2) := by
     rw [Finset.mul_sum]

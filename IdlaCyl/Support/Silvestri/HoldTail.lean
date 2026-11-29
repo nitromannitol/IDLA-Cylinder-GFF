@@ -33,7 +33,7 @@ theorem cylPath_incr (B : Base) (x : Site B) (w : WalkDriver) (i : ℕ) :
 /-- The vertical increment map on paths is measurable. -/
 theorem measurable_incr (B : Base) :
     Measurable (fun (X : ℕ → Site B) (i : ℕ) => (X (i + 1)).2 - (X i).2) := by
-  refine measurable_pi_lambda _ fun i => ?_
+  refine Measurable.of_eval fun i => ?_
   exact (measurable_snd.comp (measurable_pi_apply (i + 1))).sub
     (measurable_snd.comp (measurable_pi_apply i))
 
@@ -86,13 +86,13 @@ theorem walkPathLaw_holdCount_lt (B : Base) (ℓ : ℤ) (p : Site B) (h : ℝ) (
     -- The walk reaches level `ℓ`, so the exit time is finite.
     obtain ⟨n, hn⟩ := hX (ℓ - 1)
     have hn' : X n ∈ ({q : Site B | q.2 < ℓ})ᶜ := by
-      simp only [Set.mem_compl_iff, Set.mem_setOf_eq]
+      simp only [Set.mem_compl_iff, Set.mem_ofPred_eq]
       omega
     have hle : exitTime' B {q : Site B | q.2 < ℓ} X ≤ (n : ℕ∞) := by
       unfold exitTime'
       exact MeasureTheory.hittingAfter_le_iff.mpr ⟨n, ⟨Nat.zero_le n, le_rfl⟩, hn'⟩
     have hne : exitTime' B {q : Site B | q.2 < ℓ} X ≠ ⊤ :=
-      ne_top_of_le_ne_top (ENat.coe_ne_top n) hle
+      ne_top_of_le_ne_top (ENat.natCast_ne_top n) hle
     obtain ⟨t, ht⟩ := ENat.ne_top_iff_exists.mp hne
     obtain ⟨hXt, -⟩ := (exitTime'_eq_coe_iff B {q : Site B | q.2 < ℓ} X t).mp ht.symm
     have hhold : holdCount B ℓ X =
@@ -100,9 +100,9 @@ theorem walkPathLaw_holdCount_lt (B : Base) (ℓ : ℤ) (p : Site B) (h : ℝ) (
       unfold holdCount
       rw [← ht, untopA_natCast]
     have hXt' : ℓ ≤ (X t).2 := by
-      simp only [Set.mem_setOf_eq, not_lt] at hXt
+      simp only [Set.mem_ofPred_eq, not_lt] at hXt
       exact hXt
-    simp only [Set.mem_union, Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_preimage, Set.mem_ofPred_eq]
     rcases lt_or_ge t (4 * m) with htm | htm
     · -- The walk climbs by `h` within `4 m` steps.
       left

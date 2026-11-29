@@ -114,7 +114,7 @@ theorem torusGraph_transitive (d N : ℕ) (hN : 3 ≤ N) (x y : Fin d → ZMod N
 /-- The torus graph is connected: any vertex is reached from `0` by moving one coordinate at a
 time, one unit step at a time (`tex:502-514`). -/
 theorem torusGraph_connected (d N : ℕ) (hN : 3 ≤ N) : (torusGraph d N hN).Connected := by
-  haveI : NeZero N := ⟨by omega⟩
+  have : NeZero N := ⟨by omega⟩
   -- Moving coordinate `i` up by `n` unit steps, one edge at a time.
   have step : ∀ (x : Fin d → ZMod N) (i : Fin d) (n : ℕ),
       (torusGraph d N hN).Reachable x (x + Pi.single i (n : ZMod N)) := by
@@ -248,13 +248,13 @@ def torusBase (d N : ℕ) (hd : 1 ≤ d) (hN : 3 ≤ N) : Base := by
 /-- The vertex count of `torusBase d N` is `N ^ d` (`tex:502-514`). -/
 theorem torusBase_card (d N : ℕ) (hd : 1 ≤ d) (hN : 3 ≤ N) :
     (torusBase d N hd hN).card = N ^ d := by
-  haveI : NeZero N := ⟨by omega⟩
+  have : NeZero N := ⟨by omega⟩
   exact torus_card d N
 
 /-- The common degree of `torusBase d N` is `2d` (`tex:229`, `tex:502-514`). -/
 theorem torusBase_deg (d N : ℕ) (hd : 1 ≤ d) (hN : 3 ≤ N) :
     (torusBase d N hd hN).deg = 2 * d := by
-  haveI : NeZero N := ⟨by omega⟩
+  have : NeZero N := ⟨by omega⟩
   rw [← Base.degree_eq (torusBase d N hd hN) (0 : Fin d → ZMod N)]
   exact torusGraph_degree_zero d N hN
 

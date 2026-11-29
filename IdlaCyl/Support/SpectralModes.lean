@@ -41,10 +41,10 @@ theorem modeSumOn_norm (s : Finset ι) (f : ι → B.V → ℝ)
   have collapse (i : ι) (hi : i ∈ s) :
       (∑ j ∈ s, c i * c j * (if i = j then N else 0)) = c i ^ 2 * N := by
     rw [Finset.sum_eq_single_of_mem i hi]
-    · rw [if_pos rfl]
+    · rw [ite_eq_left rfl]
       ring
     · intro j _ hji
-      rw [if_neg (Ne.symm hji)]
+      rw [ite_eq_right (Ne.symm hji)]
       ring
   calc
     (∑ x : B.V, modeSumOn B s f c x ^ 2)

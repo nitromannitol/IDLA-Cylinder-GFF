@@ -79,7 +79,7 @@ example (B : Base) (a : ℤ) (F : Finset (Site B)) (p : Site B) :
     IsProbabilityMeasure (((walkPathLaw B p).prod (walkPathLaw B p)).map
       (fun XY => clusterCode B
         (addWalk B (addWalk B (R B (a : ℝ) ∪ (F : Set (Site B))) XY.1) XY.2))) :=
-  Measure.isProbabilityMeasure_map (addWalk_commute_measurable B a F).1.aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (addWalk_commute_measurable B a F)).2 inferInstance.1.aemeasurable
 
 end
 end IdlaCyl

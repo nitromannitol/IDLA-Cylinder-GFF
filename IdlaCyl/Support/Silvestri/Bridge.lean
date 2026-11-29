@@ -116,10 +116,11 @@ theorem sum_paths_end_eq_basePow (x : B.V) (s : ℕ) : ∀ e : B.V,
   | zero =>
     intro e
     simp [pathEnd, pathWeight, basePow]
+    exact if_congr Iff.rfl rfl rfl
   | succ s ih =>
     intro e
     rw [sum_succ_paths]
-    simp only [pathEnd_snoc, pathWeight_snoc, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [pathEnd_snoc, pathWeight_snoc, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     show _ = ∑ z : B.V, basePow B s x z * B.P z e
     simp only [← ih, Finset.sum_mul, ite_mul, zero_mul]
     rw [Finset.sum_comm]
@@ -168,7 +169,7 @@ theorem sum_bridgeWeight (x e : B.V) (s : ℕ) (h : basePow B s x e ≠ 0) :
 theorem bridge_mixture (x : B.V) (s : ℕ) (w : Fin s → B.V) :
     ∑ e : B.V, basePow B s x e * bridgeWeight B s x e w = pathWeight B x s w := by
   rw [Finset.sum_eq_single (pathEnd B x s w)]
-  · simp only [bridgeWeight, if_true]
+  · simp only [bridgeWeight, ite_true]
     split_ifs with h
     · linarith [pathWeight_le_basePow B x s w, pathWeight_nonneg B x s w]
     · field_simp

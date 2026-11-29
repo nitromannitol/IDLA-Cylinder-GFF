@@ -31,10 +31,10 @@ theorem length_hors_cons {B : Base} (p q : Site B) (c : List (Site B)) :
     (hors p (q :: c)).length = (if q.2 = p.2 then 1 else 0) + (hors q c).length := by
   by_cases h : q.2 - p.2 = 0
   · have h' : q.2 = p.2 := by omega
-    simp only [hors, if_pos h, if_pos h', List.length_cons]
+    simp only [hors, ite_eq_left h, ite_eq_left h', List.length_cons]
     omega
   · have h' : ¬ q.2 = p.2 := by omega
-    simp only [hors, if_neg h, if_neg h', zero_add]
+    simp only [hors, ite_eq_right h, ite_eq_right h', zero_add]
 
 /-- The horizontal steps of the first `n` entries `X 1, …, X n` of a path, read from a start
 `p` at the height of `X 0`, are the indices `i < n` at which the height does not change. -/

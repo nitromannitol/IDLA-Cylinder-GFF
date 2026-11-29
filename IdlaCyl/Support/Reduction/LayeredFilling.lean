@@ -29,7 +29,7 @@ theorem layeredPause_fill_bound (B : Base) (M n j : ℕ) (s : ResumeState B)
       have hremain : M * (n + 1) + ρ - M = M * n + ρ := by
         rw [Nat.mul_succ]
         omega
-      rw [layeredPause, if_pos hF, hremain]
+      rw [layeredPause, ite_eq_left hF, hremain]
       have hgood (t : ResumeState B) (ht : R B ((j + 1 : ℕ) : ℝ) ⊆ resumeSeed B t.1) :
           layeredPause B M n (j + 1) t (M * n + ρ)
               {u | R B ((j + (n + 1) : ℕ) : ℝ) ⊆ resumeSeed B u.1.1 ∧ u.2 = ρ}ᶜ ≤

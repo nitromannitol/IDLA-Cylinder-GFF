@@ -104,7 +104,7 @@ theorem blockPair_end_ne_le (ℓ : ℤ) (p p' : Site B) (hp : p.2 < ℓ) (hp' : 
     have hprob : IsProbabilityMeasure
         ((windowCouple B (hcount B p z.1) (hcount B p' z.2) p.1 p'.1).toMeasure.map
           fun ww => (reassemble B p z.1 ww.1, reassemble B p' z.2 ww.2)) :=
-      Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable
+      (Measure.isProbabilityMeasure_map_iff (measurable_of_countable _).aemeasurable).2 inferInstance
     by_cases h1 : hcount B p z.1 < m
     · have hind : (Prod.fst ⁻¹' {c | hcount B p c < m}).indicator
           (1 : Block B × Block B → ℝ≥0∞) z = 1 :=

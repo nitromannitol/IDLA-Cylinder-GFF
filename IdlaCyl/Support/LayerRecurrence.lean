@@ -89,15 +89,15 @@ theorem sum_indicator_eq_single (B : Base) (m : ℤ) (s : Site B) :
   have key : (∑ x : B.V, (if ((x, m) : Site B) = s then (1 : ℝ) else 0))
       = (if ((s.1, m) : Site B) = s then (1 : ℝ) else 0) :=
     Finset.sum_eq_single s.1
-      (fun x _ hx => by rw [if_neg]; intro hc; exact hx (congrArg Prod.fst hc))
+      (fun x _ hx => by rw [ite_eq_right]; intro hc; exact hx (congrArg Prod.fst hc))
       (fun hnot => absurd (Finset.mem_univ s.1) hnot)
   rw [key]
   by_cases hm : m = s.2
   · have hcond : ((s.1, m) : Site B) = s := by rw [hm]
-    simp only [if_pos hcond, if_pos hm.symm]
+    simp only [ite_eq_left hcond, ite_eq_left hm.symm]
   · have hcond : ¬ (((s.1, m) : Site B) = s) := fun hc => hm (congrArg Prod.snd hc)
     have hcond2 : ¬ (s.2 = m) := fun hc => hm hc.symm
-    simp only [if_neg hcond, if_neg hcond2]
+    simp only [ite_eq_right hcond, ite_eq_right hcond2]
 
 /-- **The one-step layer increment.**  On the a.s. event that the walk exits the
 cluster, `Z_M(t+1) − Z_M(t)` is the indicator that the new settling site lies on
@@ -121,15 +121,15 @@ theorem layerCount_succ_sub (B : Base) (ω : TrajSeq B) (t : ℕ) (M : ℤ)
     · have hmem : ((x, M) : Site B) ∈ clusterTraj B ω t ∪ {settleSite B ω t} :=
         Set.mem_union_right _ hs
       have hnot : ((x, M) : Site B) ∉ clusterTraj B ω t := by rw [hs]; exact h
-      rw [if_pos hmem, if_neg hnot, if_pos hs]; ring
+      rw [ite_eq_left hmem, ite_eq_right hnot, ite_eq_left hs]; ring
     · by_cases hmem : ((x, M) : Site B) ∈ clusterTraj B ω t
-      · rw [if_pos (Set.mem_union_left _ hmem), if_pos hmem, if_neg hs]; ring
+      · rw [ite_eq_left (Set.mem_union_left _ hmem), ite_eq_left hmem, ite_eq_right hs]; ring
       · have hnot : ((x, M) : Site B) ∉ clusterTraj B ω t ∪ {settleSite B ω t} := by
           rw [Set.mem_union, Set.mem_singleton_iff]
           rintro (h1 | h2)
           · exact hmem h1
           · exact hs h2
-        rw [if_neg hnot, if_neg hmem, if_neg hs]; ring]
+        rw [ite_eq_right hnot, ite_eq_right hmem, ite_eq_right hs]; ring]
   exact sum_indicator_eq_single B M (settleSite B ω t)
 
 /-- **`eq:mu-recurrence`** (`tex:590`): `μ_M(t+1) − μ_M(t) ≤ (1/N) μ_{M-1}(t)`
@@ -190,21 +190,21 @@ theorem layerCount_succ_le (B : Base) (ω : TrajSeq B) (t : ℕ) (m : ℤ) :
             · have hsm : ((x, m) : Site B) = settleSite B ω t := hs
               by_cases hc : x ∈ {x : B.V | (x, m) ∈ clusterTraj B ω t}
               · have h1 : x ∈ {x : B.V | (x, m) ∈ clusterTraj B ω t ∪ {settleSite B ω t}} := Or.inl hc
-                rw [Set.indicator_of_mem h1, Set.indicator_of_mem hc, if_pos hsm]
+                rw [Set.indicator_of_mem h1, Set.indicator_of_mem hc, ite_eq_left hsm]
                 norm_num
               · have h1 : x ∈ {x : B.V | (x, m) ∈ clusterTraj B ω t ∪ {settleSite B ω t}} := Or.inr hsm
-                rw [Set.indicator_of_mem h1, Set.indicator_of_notMem hc, if_pos hsm]
+                rw [Set.indicator_of_mem h1, Set.indicator_of_notMem hc, ite_eq_left hsm]
                 norm_num
             · have hsm : ((x, m) : Site B) ≠ settleSite B ω t := hs
               by_cases hc : x ∈ {x : B.V | (x, m) ∈ clusterTraj B ω t}
               · have h1 : x ∈ {x : B.V | (x, m) ∈ clusterTraj B ω t ∪ {settleSite B ω t}} := Or.inl hc
-                rw [Set.indicator_of_mem h1, Set.indicator_of_mem hc, if_neg hsm]
+                rw [Set.indicator_of_mem h1, Set.indicator_of_mem hc, ite_eq_right hsm]
                 norm_num
               · have hnot : x ∉ {x : B.V | (x, m) ∈ clusterTraj B ω t ∪ {settleSite B ω t}} := by
                   rintro (h | h)
                   · exact hc h
                   · exact hsm h
-                rw [Set.indicator_of_notMem hnot, Set.indicator_of_notMem hc, if_neg hsm]
+                rw [Set.indicator_of_notMem hnot, Set.indicator_of_notMem hc, ite_eq_right hsm]
                 norm_num
         _ = if (settleSite B ω t).2 = m then (1 : ℝ) else 0 :=
             sum_indicator_eq_single B m (settleSite B ω t)

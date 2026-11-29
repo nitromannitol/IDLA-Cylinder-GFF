@@ -80,6 +80,7 @@ lemma kernel (N : ℕ) [NeZero N] (hN : 3 ≤ N) (x y : Fin N) :
   by_cases h0 : y = x
   · subst y
     simp [Ne.symm hp, Ne.symm hm]
+    rfl
   · by_cases hplus : y = x + 1
     · subst y
       simp [hp, hpm]
@@ -89,7 +90,7 @@ lemma kernel (N : ℕ) [NeZero N] (hN : 3 ≤ N) (x y : Fin N) :
         simp [hm, Ne.symm hpm]
         norm_num
       · simp only [hplus, hminus, or_self, ite_false, h0, zero_add]
-        exact if_neg (Ne.symm h0)
+        exact ite_eq_right (Ne.symm h0)
 
 lemma kernel_apply (N : ℕ) [NeZero N] (hN : 3 ≤ N) (v : Fin N → ℂ) (x : Fin N) :
     ∑ y, ((cycleBase N hN).P x y : ℂ) * v y =
@@ -211,7 +212,7 @@ lemma fourier_charpoly (N : ℕ) [NeZero N] (hN : 3 ≤ N) :
       fourier N * Matrix.diagonal (fun j : Fin N => (value N j.val : ℂ)) := by
     ext x j
     rw [Matrix.mul_diagonal]
-    simp only [Matrix.mul_apply, Matrix.map_apply, transition, Complex.ofRealHom_eq_coe]
+    simp only [Matrix.mul_apply, transition]
     exact (fourier_eigen N hN j x).trans (mul_comm _ _)
   rw [charpoly_conjugate _ (fourier N) hF, mul_assoc, heig,
     ← mul_assoc, Matrix.nonsing_inv_mul _ hd, one_mul]

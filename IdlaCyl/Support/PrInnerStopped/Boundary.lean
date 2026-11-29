@@ -37,7 +37,7 @@ theorem subset_R_zero_stoppedCluster (h : ℤ) (ω : TrajSeq B) (t : ℕ) {p : S
 theorem hitProb_eq_zero_of_layer (ζ p : Site B) (hp : p.2 = ζ.2) (hne : p ≠ ζ) :
     hitProb B ζ p = 0 := by
   have hpx : p = (p.1, ζ.2) := Prod.ext rfl hp
-  rw [hpx, hitProb_at_layer, if_neg]
+  rw [hpx, hitProb_at_layer, ite_eq_right]
   intro hx
   exact hne (Prod.ext hx hp)
 

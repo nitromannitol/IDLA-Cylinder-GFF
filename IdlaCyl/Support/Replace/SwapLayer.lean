@@ -27,7 +27,7 @@ def swapped (j : ℕ) (z : TrajSeq B × (ℕ → Site B)) : TrajSeq B :=
 
 /-- Coordinate replacement is measurable. -/
 theorem measurable_swapped (j : ℕ) : Measurable (swapped B j) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   by_cases hi : i = j
   · subst i

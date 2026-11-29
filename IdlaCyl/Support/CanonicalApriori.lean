@@ -62,7 +62,7 @@ theorem idlaMeasure_not_subset_le_tsum (B : Base) (T : ℕ) (h : ℝ) :
   rw [hE]
   refine (measure_iUnion_le _).trans (ENNReal.tsum_le_tsum fun m => ?_)
   by_cases hm : h < (m : ℝ)
-  · rw [if_pos hm]
+  · rw [ite_eq_left hm]
     calc idlaMeasure B ({ω : TrajSeq B | h < (m : ℝ)}
             ∩ {ω : TrajSeq B | ∃ x : B.V, (x, m) ∈ clusterTraj B ω T})
         ≤ idlaMeasure B {ω : TrajSeq B | ∃ x : B.V, (x, m) ∈ clusterTraj B ω T} :=
@@ -73,7 +73,7 @@ theorem idlaMeasure_not_subset_le_tsum (B : Base) (T : ℕ) (h : ℝ) :
                   {ω : TrajSeq B | (x, m) ∈ clusterTraj B ω T} from by
             ext ω; simp]
           exact measure_biUnion_finset_le _ _
-  · rw [if_neg hm]
+  · rw [ite_eq_right hm]
     exact le_of_eq (measure_mono_null (fun ω hω => absurd hω.1 hm) measure_empty)
 
 /-- **Layer-union tail bound, against the expected occupation.**  Combining the
@@ -84,8 +84,8 @@ theorem idlaMeasure_not_subset_le_tsum_layerMean (B : Base) (T : ℕ) (h : ℝ) 
           (if h < (m : ℝ) then ENNReal.ofReal (layerMean B T m) else 0) := by
   refine (idlaMeasure_not_subset_le_tsum B T h).trans (ENNReal.tsum_le_tsum fun m => ?_)
   by_cases hm : h < (m : ℝ)
-  · rw [if_pos hm, if_pos hm, layerMass_eq_ofReal_layerMean]
-  · rw [if_neg hm, if_neg hm]
+  · rw [ite_eq_left hm, ite_eq_left hm, layerMass_eq_ofReal_layerMean]
+  · rw [ite_eq_right hm, ite_eq_right hm]
 
 /-- **Layer-union tail bound, against the binomial estimate.**  Each occupied
 layer above `h` contributes at most `N^{-(m-1)} C(T,m)` (`layerMean_le_binom`),
@@ -100,7 +100,7 @@ theorem idlaMeasure_not_subset_le_tsum_binom (B : Base) (hrec : External.LazyRwR
   refine (idlaMeasure_not_subset_le_tsum_layerMean B T h).trans
     (ENNReal.tsum_le_tsum fun m => ?_)
   by_cases hm : h < (m : ℝ)
-  · rw [if_pos hm, if_pos hm]
+  · rw [ite_eq_left hm, ite_eq_left hm]
     refine ENNReal.ofReal_le_ofReal ?_
     have hm0 : 0 < m := by
       have : (0 : ℝ) < (m : ℝ) := lt_of_le_of_lt hh hm
@@ -108,6 +108,6 @@ theorem idlaMeasure_not_subset_le_tsum_binom (B : Base) (hrec : External.LazyRwR
     have hcast : (((m - 1).toNat : ℤ) + 1) = m := by omega
     have h := layerMean_le_binom B hrec (m - 1).toNat T
     rwa [hcast] at h
-  · rw [if_neg hm, if_neg hm]
+  · rw [ite_eq_right hm, ite_eq_right hm]
 
 end IdlaCyl

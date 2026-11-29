@@ -46,7 +46,7 @@ theorem occupiedOnLayer_rectangle (B : Base) (F : ResumeFinite B) (ℓ : ℕ)
         refine ⟨(finite_rectangle_mem B F ℓ hF z).mpr ?_, hz⟩
         rwa [hz]
     rw [occupiedOnLayer, heq, Finset.card_product, Finset.card_univ,
-      Finset.card_singleton, Nat.mul_one, if_pos hk]
+      Finset.card_singleton, Nat.mul_one, ite_eq_left hk]
     rfl
   · have heq : F.val.filter (fun z => z.2 = k) = ∅ := by
       apply Finset.eq_empty_iff_forall_notMem.mpr
@@ -54,7 +54,7 @@ theorem occupiedOnLayer_rectangle (B : Base) (F : ResumeFinite B) (ℓ : ℕ)
       obtain ⟨hzF, hzk⟩ := Finset.mem_filter.mp hz
       have h := (finite_rectangle_mem B F ℓ hF z).mp hzF
       exact hk (by rwa [hzk] at h)
-    rw [occupiedOnLayer, heq, Finset.card_empty, if_neg hk]
+    rw [occupiedOnLayer, heq, Finset.card_empty, ite_eq_right hk]
 
 /-- Exact successful paused-state ledger, including the entire integer height axis. -/
 def goodPaused (B : Base) (M ℓ ρ : ℕ) : Set (ResumeState B × ℕ) :=
@@ -72,9 +72,9 @@ theorem layeredPause_good_ae (B : Base) (M ℓ ρ : ℕ) :
   have hm := hs k hρ
   rw [occupiedOnLayer_rectangle B s.1.1 ℓ hrect k] at hm
   by_cases hk : 1 ≤ k ∧ k ≤ (ℓ : ℤ)
-  · simp only [if_pos hk] at hm ⊢
+  · simp only [ite_eq_left hk] at hm ⊢
     omega
-  · simp only [if_neg hk] at hm ⊢
+  · simp only [ite_eq_right hk] at hm ⊢
     omega
 
 /-- The full successful paused-state ledger has the same unconditional coupon failure bound. -/
@@ -97,7 +97,7 @@ theorem goodPaused_queue_heights (B : Base) (M ℓ ρ : ℕ) (s : ResumeState B 
     1 ≤ z.2 ∧ z.2 ≤ (ℓ : ℤ) := by
   by_contra hbad
   have hc := hs.2.2 z.2
-  rw [if_neg hbad] at hc
+  rw [ite_eq_right hbad] at hc
   have hm : z ∈ s.1.2.filter (fun w => w.2 = z.2) := by
     simp only [List.mem_filter, decide_eq_true_eq]
     exact ⟨hz, True.intro⟩

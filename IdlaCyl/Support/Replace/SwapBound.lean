@@ -21,10 +21,10 @@ theorem sum_sub_sq_le {ι : Type*} [DecidableEq ι] (s t : Finset ι) (f : ι �
   have hsum : (∑ p ∈ symmDiff s t, g p) = (∑ p ∈ s, f p) - ∑ p ∈ t, f p := by
     rw [Finset.symmDiff_def, Finset.sum_union hdis]
     have hs : ∑ p ∈ s \ t, g p = ∑ p ∈ s \ t, f p :=
-      Finset.sum_congr rfl (fun p hp => if_pos (Finset.mem_sdiff.mp hp).1)
+      Finset.sum_congr rfl (fun p hp => ite_eq_left (Finset.mem_sdiff.mp hp).1)
     have ht : ∑ p ∈ t \ s, g p = -∑ p ∈ t \ s, f p := by
       rw [← Finset.sum_neg_distrib]
-      exact Finset.sum_congr rfl (fun p hp => if_neg (Finset.mem_sdiff.mp hp).2)
+      exact Finset.sum_congr rfl (fun p hp => ite_eq_right (Finset.mem_sdiff.mp hp).2)
     rw [hs, ht, ← sub_eq_add_neg, Finset.sum_sdiff_sub_sum_sdiff]
   have hsq (p : ι) : g p ^ 2 = f p ^ 2 := by
     dsimp only [g]

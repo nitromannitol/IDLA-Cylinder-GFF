@@ -64,7 +64,7 @@ theorem resumeRecord_eq_of_prefix (B : Base) (S : Set (Site B))
 private theorem resume_splice_prefix (B : Base) (k : ℕ) (f Y : ℕ → Site B) :
     ghostSplicePath B f Y k ∈ pathCyl B k f := by
   intro n hn
-  exact if_pos hn
+  exact ite_eq_left hn
 
 private theorem resumeTail_splice (B : Base) (S : Set (Site B)) (k : ℕ)
     (f Y : ℕ → Site B) (hcut : exitTime' B S f = (k : ℕ∞)) (hY : Y 0 = f k) :
@@ -76,9 +76,9 @@ private theorem resumeTail_splice (B : Base) (S : Set (Site B)) (k : ℕ)
   rw [ht, untopA_natCast]
   by_cases hn : n = 0
   · subst n
-    simp only [Nat.add_zero, ghostSplicePath, if_pos le_rfl]
+    simp only [Nat.add_zero, ghostSplicePath, ite_eq_left le_rfl]
     exact hY.symm
-  · simp only [ghostSplicePath, if_neg (by omega : ¬ k + n ≤ k),
+  · simp only [ghostSplicePath, ite_eq_right (by omega : ¬ k + n ≤ k),
       Nat.add_sub_cancel_left]
 
 private def resumeContinuationKernel (B : Base) (S : Set (Site B)) :

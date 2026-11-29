@@ -29,7 +29,7 @@ theorem CylAdmissible.ver_step_aux (B : Base) (p q : Site B)
     · exact Or.inl h2.symm
     · exfalso
       have hz : cylKernel B p q = 0 := by
-        simp only [cylKernel, if_neg h1, if_neg h2]
+        simp only [cylKernel, ite_eq_right h1, ite_eq_right h2]
       rw [hz] at h
       exact absurd h (lt_irrefl (0 : ℝ))
 
@@ -49,7 +49,7 @@ theorem walkPathLaw_ae_pos_step (B : Base) (x : Site B) (n : ℕ) :
   have hset : {X : ℕ → Site B | ¬ 0 < cylKernel B (X n) (X (n + 1))}
       = {X : ℕ → Site B | cylKernel B (X n) (X (n + 1)) = 0} := by
     ext X
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     exact ⟨fun h => le_antisymm (not_lt.mp h) (cylKernel_nonneg (X n) (X (n + 1))),
            fun h => by rw [h]; exact lt_irrefl 0⟩
   rw [hset]

@@ -21,7 +21,7 @@ theorem silvestri_endpoint_law (B : Base) (T : ℕ) (F : ResumeFinite B)
       List.ofFn s := by
     congr 1
     funext i
-    exact dif_pos i.isLt
+    exact dite_eq_left i.isLt
   exact (prescribedMeasure_map_resumeGrow B F (External.silvestriStarts B T s) T).trans
     (congrArg (resumeRun B F) hqueue)
 

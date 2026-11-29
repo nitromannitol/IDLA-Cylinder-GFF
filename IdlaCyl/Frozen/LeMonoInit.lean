@@ -64,7 +64,7 @@ theorem le_mono_init_exitTime_eq_top_iff (B : Base) (S : Set (Site B)) (X : ℕ 
       unfold exitTime
       exact sInf_le hmem
     rw [h] at hle
-    exact (not_le_of_gt (ENat.coe_lt_top n)) hle
+    exact (not_le_of_gt (ENat.natCast_lt_top n)) hle
   · intro h
     have hP : {k : ℕ∞ | ∃ m : ℕ, (k : ℕ∞) = m ∧ X m ∉ S} = ∅ := by
       ext k
@@ -102,7 +102,7 @@ theorem le_mono_init_toNat_mem (B : Base) (S : Set (Site B)) (X : ℕ → Site B
     have hEq : exitTime B S X = ((m : ℕ) : ℕ∞) := by
       unfold exitTime
       exact hm_eq
-    rw [hEq, ENat.toNat_coe]
+    rw [hEq, ENat.toNat_natCast]
   rw [htoNat]
   exact hmS
 
@@ -129,7 +129,7 @@ theorem le_mono_init_settle_mem (B : Base) {S S' : Set (Site B)} (hss : S ⊆ S'
         · have hle : exitTime B S' X ≤ ((exitTime B S X).toNat : ℕ∞) := by
             unfold exitTime
             exact sInf_le ⟨(exitTime B S X).toNat, rfl, hmem⟩
-          rwa [ENat.coe_toNat htop] at hle
+          rwa [ENat.natCast_toNat htop] at hle
         · exact le_mono_init_exitTime_mono B hss X
       rw [ht']
       exact Set.mem_singleton _
