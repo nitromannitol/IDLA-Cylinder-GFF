@@ -21,7 +21,7 @@ theorem outerStackPair_ae_finite (B : Base) (a : ℤ) (F : Finset (Site B)) (p q
         (outerStackWalk B q (outerStackRemainder B (R B (a : ℝ) ∪ (F : Set (Site B))) p r)) ≠ ⊤ := by
   let A := R B (a : ℝ) ∪ (F : Set (Site B))
   let μ := (walkPathLaw B p).map (exitSite' B A)
-  haveI : IsProbabilityMeasure μ :=
+  have : IsProbabilityMeasure μ :=
     (Measure.isProbabilityMeasure_map_iff (measurable_exitSite' B A).aemeasurable).2 inferInstance
   have htime : Measurable (fun sr : Site B × OuterStacks B =>
       exitTime' B (A ∪ {sr.1}) (outerStackWalk B q sr.2)) := by
@@ -106,7 +106,8 @@ example : IsProbabilityMeasure
             (R PrInnerTail.K2 0 ∪ (↑(∅ : Finset (Site PrInnerTail.K2)) : Set (Site PrInnerTail.K2)))
               XY.1) XY.2))) :=
   (Measure.isProbabilityMeasure_map_iff (measurable_addWalk_orders PrInnerTail.K2
-      (R PrInnerTail.K2 0 ∪ (↑(∅ : Finset (Site PrInnerTail.K2)) : Set (Site PrInnerTail.K2))))).2 inferInstance.1.aemeasurable
+      (R PrInnerTail.K2 0 ∪ (↑(∅ : Finset (Site PrInnerTail.K2)) : Set (Site PrInnerTail.K2)))).1.aemeasurable).2
+    inferInstance
 
 end
 end IdlaCyl

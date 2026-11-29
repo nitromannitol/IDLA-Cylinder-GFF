@@ -279,7 +279,7 @@ private theorem preimage_seed_insert (B : Base) (D : Finset (Site B)) (d₀ : �
     {d : ↥D | d.val ∈ A ∪ {x}} =
       {d : ↥D | d.val ∈ A} ∪ {encodeSite B D d₀ x} := by
   ext d
-  simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_singleton_iff]
+  simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_singleton_iff]
   rw [Subtype.ext_iff, encodeSite_val B D d₀ x hx]
 
 private def pathRange (B : Base) (X : ℕ → Site B) (n : ℕ) : Finset (Site B) :=
