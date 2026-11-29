@@ -65,7 +65,7 @@ theorem delta_eq (B : IdlaCylAudit.Base) (C : ℝ) (T : ℕ) :
 theorem eventAt_eq (B : IdlaCylAudit.Base) (T : ℕ) (d : ℝ) :
     IdlaCylAudit.Defs.eventAt B T d = IdlaCyl.Defs.eventAt (base B) T d := by
   ext ω
-  simp only [IdlaCylAudit.Defs.eventAt, IdlaCyl.Defs.eventAt, Set.mem_setOf_eq, R_eq,
+  simp only [IdlaCylAudit.Defs.eventAt, IdlaCyl.Defs.eventAt, Set.mem_ofPred_eq, R_eq,
     clusterTraj_eq, card_eq]
   exact Iff.rfl
 
