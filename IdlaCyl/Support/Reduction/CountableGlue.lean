@@ -21,7 +21,7 @@ theorem glue_edges {C D E : Type*} [MeasurableSpace C] [MeasurableSpace D]
     ∃ τ : Measure ((C × D) × (D × E)), τ.map Prod.fst = μ ∧ τ.map Prod.snd = ν ∧
       ∀ᵐ q ∂τ, q.1.2 = q.2.1 := by
   let P := μ.map (Prod.snd : C × D → D)
-  haveI : IsProbabilityMeasure P := (Measure.isProbabilityMeasure_map_iff measurable_snd.aemeasurable).2 inferInstance
+  have : IsProbabilityMeasure P := (Measure.isProbabilityMeasure_map_iff measurable_snd.aemeasurable).2 inferInstance
   let δ := P.map (fun d => (d, d))
   have hdiag : Measurable (fun d : D => (d, d)) := measurable_id.prodMk measurable_id
   have hδf : δ.map Prod.fst = μ.map Prod.snd := by
@@ -39,7 +39,7 @@ theorem glue_edges {C D E : Type*} [MeasurableSpace C] [MeasurableSpace D]
     rw [Measure.map_apply hdiag (Set.to_countable _).measurableSet]
     have he : (fun d : D => (d, d)) ⁻¹' {p | p.1 ≠ p.2} = ∅ := by
       ext d
-      simp only [Set.mem_preimage, Set.mem_setOf_eq, ne_eq, not_true_eq_false,
+      simp only [Set.mem_preimage, Set.mem_ofPred_eq, ne_eq, not_true_eq_false,
         Set.mem_empty_iff_false]
     rw [he, measure_empty]
   have h := congrArg (fun ρ : Measure (D × D) => ρ {p | p.1 ≠ p.2}) hτm
@@ -55,8 +55,8 @@ theorem clusterCoupling_comp (B : Base) (P Q R : Measure (ResumeFinite B))
     ClusterCoupling B P R (k + l) (ε + η) := by
   obtain ⟨μ, hμf, hμs, hμe⟩ := hc
   obtain ⟨ν, hνf, hνs, hνe⟩ := hd
-  haveI : IsProbabilityMeasure μ := probability_of_first_marginal μ P hμf
-  haveI : IsProbabilityMeasure ν := probability_of_first_marginal ν Q hνf
+  have : IsProbabilityMeasure μ := probability_of_first_marginal μ P hμf
+  have : IsProbabilityMeasure ν := probability_of_first_marginal ν Q hνf
   obtain ⟨τ, hτf, hτs, hmid⟩ := glue_edges μ ν (hμs.trans hνf.symm)
   let out : (ResumeFinite B × ResumeFinite B) × (ResumeFinite B × ResumeFinite B) →
       ResumeFinite B × ResumeFinite B := fun q => (q.1.1, q.2.2)
@@ -112,7 +112,7 @@ theorem glue_cluster_couplings (B : Base) (R : ℕ)
     ClusterCoupling B (P 0) (P (Fin.last R)) (∑ i, k i) (∑ i, ε i) := by
   induction R with
   | zero =>
-      haveI : IsProbabilityMeasure (P 0) := hP 0
+      have : IsProbabilityMeasure (P 0) := hP 0
       simpa only [Fin.sum_univ_zero, Fin.last_zero] using clusterCoupling_diagonal B (P 0)
   | succ R ih =>
       have hprefix : ClusterCoupling B (P 0) (P (Fin.last R).castSucc)
@@ -121,8 +121,8 @@ theorem glue_cluster_couplings (B : Base) (R : ℕ)
           (fun i => k i.castSucc) (fun i => ε i.castSucc) (fun i => hε i.castSucc)
         intro i
         simpa only [Fin.castSucc_succ] using hc i.castSucc
-      haveI : IsProbabilityMeasure (P 0) := hP 0
-      haveI : IsProbabilityMeasure (P (Fin.last R).castSucc) := hP _
+      have : IsProbabilityMeasure (P 0) := hP 0
+      have : IsProbabilityMeasure (P (Fin.last R).castSucc) := hP _
       have hcomp := clusterCoupling_comp B (P 0) (P (Fin.last R).castSucc)
         (P (Fin.last (R + 1))) _ _ _ _
         (Finset.sum_nonneg (fun i _ => hε i.castSucc)) (hε (Fin.last R))

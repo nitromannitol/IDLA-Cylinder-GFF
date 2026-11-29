@@ -14,10 +14,11 @@ open MeasureTheory
 theorem probability_of_first_marginal {α β : Type*} [MeasurableSpace α]
     [MeasurableSpace β] (μ : Measure (α × β)) (P : Measure α) [IsProbabilityMeasure P]
     (hμ : μ.map Prod.fst = P) : IsProbabilityMeasure μ := by
-  haveI : IsProbabilityMeasure (μ.map (Prod.fst : α × β → α)) := by
+  have : IsProbabilityMeasure (μ.map (Prod.fst : α × β → α)) := by
     rw [hμ]
     infer_instance
-  exact Measure.isProbabilityMeasure_of_map Prod.fst
+  exact (Measure.isProbabilityMeasure_map_iff (μ := μ) (f := (Prod.fst : α × β → α))
+    measurable_fst.aemeasurable).1 this
 
 /-- Convert a real success lower bound to a complement upper bound without truncation loss. -/
 theorem failure_le_of_success {α : Type*} [MeasurableSpace α] (μ : Measure α)

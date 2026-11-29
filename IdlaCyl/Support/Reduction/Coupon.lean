@@ -49,7 +49,7 @@ theorem missing_one_coupon (B : Base) (h L : ℤ) (M : ℕ) (x : B.V) :
   have heq : {ω : TrajSeq B | ∀ i < M, firstHitSite B L (ω i) ≠ (x, L)} =
       ⋂ i ∈ Finset.range M, {ω : TrajSeq B | firstHitSite B L (ω i) ≠ (x, L)} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Finset.mem_range]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, Finset.mem_range]
   rw [heq]
   calc
     _ = ∏ i ∈ Finset.range M, layerDrivingLaw B h
@@ -77,7 +77,7 @@ theorem measurableSet_missingCoupons (B : Base) (L : ℤ) (M : ℕ) :
   have heq : missingCoupons B L M =
       ⋃ x : B.V, ⋂ i : Fin M, {ω : TrajSeq B | firstHitSite B L (ω i) ≠ (x, L)} := by
     ext ω
-    simp only [missingCoupons, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_iInter]
+    simp only [missingCoupons, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_iInter]
     exact exists_congr (fun _ => ⟨fun h i => h i i.2, fun h i hi => h ⟨i, hi⟩⟩)
   rw [heq]
   exact MeasurableSet.iUnion (fun x => MeasurableSet.iInter (fun i =>
@@ -95,7 +95,7 @@ theorem missing_coupons_le (B : Base) (h L : ℤ) (M : ℕ) :
   have heq : missingCoupons B L M =
       ⋃ x : B.V, {ω : TrajSeq B | ∀ i < M, firstHitSite B L (ω i) ≠ (x, L)} := by
     ext ω
-    simp only [missingCoupons, Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [missingCoupons, Set.mem_ofPred_eq, Set.mem_iUnion]
   rw [heq]
   calc
     _ ≤ ∑ x : B.V, layerDrivingLaw B h

@@ -112,7 +112,7 @@ theorem blockBatch_hit_fail_le (B : Base) (a H c : ℕ) (hH : 1 ≤ H) (hc : c =
           ∀ k : ℤ, mobileOnLayer B (blockGrow B ((a + H : ℕ) : ℤ) s ω M).2 k =
             mobileOnLayer B s.2 k + if k = ((a + H : ℕ) : ℤ) then M - B.card * H else 0)} := by
     intro ω hω
-    simp only [Set.mem_preimage, Set.mem_compl_iff, blockStageHit, Set.mem_setOf_eq] at hω
+    simp only [Set.mem_preimage, Set.mem_compl_iff, blockStageHit, Set.mem_ofPred_eq] at hω
     by_cases hR : R B ((a + H : ℕ) : ℝ) ⊆ resumeSeed B (blockGrow B ((a + H : ℕ) : ℤ) s ω M).1
     · exact Or.inr (fun hP => hω (hP hR))
     · left
@@ -134,7 +134,7 @@ theorem blockBatch_fail_le (B : Base) (a H : ℕ) (hH : 1 ≤ H) (F : ResumeFini
     refine le_trans (measure_mono ?_) (blockBatch_hit_fail_le B a H (a + H) hH rfl (F, L) hF M hM)
     intro t ht hit
     obtain ⟨hit1, -⟩ := hit
-    simp only [Set.mem_setOf_eq] at ht
+    simp only [Set.mem_ofPred_eq] at ht
     exact ht (le_of_eq hit1.symm)
 
 /-- Splitting the stage indicator at its first layer `(j+1)H`: the indicator over `n + 1` stages

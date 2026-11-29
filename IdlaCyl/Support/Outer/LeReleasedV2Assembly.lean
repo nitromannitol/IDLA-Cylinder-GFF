@@ -49,7 +49,7 @@ theorem measurableSet_clusterTraj_not_subset (B : Base) (t : ℕ) (r : ℝ) :
   have hset : {ω : TrajSeq B | ¬ clusterTraj B ω t ⊆ R B r} =
       ⋃ p : Site B, {ω : TrajSeq B | p ∈ clusterTraj B ω t ∧ p ∉ R B r} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.not_subset]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.not_subset]
   rw [hset]
   apply MeasurableSet.iUnion
   intro p
@@ -73,7 +73,7 @@ theorem measurableSet_outerStartBad (B : Base) (t m : ℕ) :
   have hset : {s : ℕ → Site B | ∃ x : B.V, outerStartCount B t s x < m} =
       ⋃ x : B.V, {s : ℕ → Site B | outerStartCount B t s x < m} := by
     ext s
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
   rw [hset]
   exact MeasurableSet.iUnion fun x =>
     measurableSet_lt (measurable_outerStartCount B t x) measurable_const
@@ -290,7 +290,7 @@ theorem le_released_v2_fixed (B : Base) (m : ℕ) (s : ℕ → Site B)
   have hset : (fun ω : TrajSeq B => resumeGrow B (outerFlatSeed B 0) ω (4 * m * B.card)) ⁻¹'
       outerHeightEvent B r = {ω : TrajSeq B | ¬ clusterTraj B ω (4 * m * B.card) ⊆ R B r} := by
     ext ω
-    simp only [Set.mem_preimage, outerHeightEvent, Set.mem_setOf_eq, resumeSeed_grow, hseed,
+    simp only [Set.mem_preimage, outerHeightEvent, Set.mem_ofPred_eq, resumeSeed_grow, hseed,
       clusterTraj]
   have hlist : List.ofFn (fun i : Fin (4 * m * B.card) => s i) =
       (List.range (4 * m * B.card)).map s := by

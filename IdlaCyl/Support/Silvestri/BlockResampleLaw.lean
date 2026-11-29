@@ -114,20 +114,23 @@ theorem snd_getD_eq (p : Site B) (c d : List (Site B)) (h : c.map Prod.snd = d.m
 theorem blockPath_eq_getD (p : Site B) (c : Block B) (i : ℕ)
     (hi : i ≤ (c : List (Site B)).length) :
     blockPath B p c i = (p :: (c : List (Site B))).getD i p :=
-  getD_congr_default _ (by simp only [List.length_cons]; omega) _ _
+  getD_congr_default _ (by
+    have h' : (p :: (c : List (Site B))).length = (c : List (Site B)).length + 1 := rfl
+    omega) _ _
 
 /-- The length of a rebuilt block is the length of the block. -/
 theorem length_reassemble (p : Site B) (c : Block B) {s : ℕ} (w : Fin s → B.V) :
     (reassemble B p c w : List (Site B)).length = (c : List (Site B)).length := by
   unfold reassemble
-  rw [length_assemble, length_skel]
+  rw [length_assemble]
+  exact length_skel B p (c : List (Site B))
 
 /-- The horizontal list of a rebuilt block is the window. -/
 theorem hors_reassemble (p : Site B) (c : Block B) (w : Fin (hcount B p c) → B.V) :
     hors p (reassemble B p c w : List (Site B)) = List.ofFn w := by
   have hws : (List.ofFn w).length = (skel p (c : List (Site B))).count 0 := by
-    rw [List.length_ofFn, count_skel_zero]
-    rfl
+    rw [List.length_ofFn]
+    exact (count_skel_zero B p (c : List (Site B))).symm
   exact hors_assemble p _ _ hws
 
 /-- A rebuilt block of a valid block is height-valid. -/
@@ -159,8 +162,8 @@ theorem blockLaw_reassemble (ℓ : ℤ) (p : Site B) (hp : p.2 < ℓ) (c : Block
       ENNReal.ofReal (skelWeight (skel p (c : List (Site B))) * pathWeight B p.1 (hcount B p c) w) := by
   have hτ := skel_mem_of_isChain B (c : List (Site B)) p (isChain_of_validBlock B ℓ p c hc)
   have hws : (List.ofFn w).length = (skel p (c : List (Site B))).count 0 := by
-    rw [List.length_ofFn, count_skel_zero]
-    rfl
+    rw [List.length_ofFn]
+    exact (count_skel_zero B p (c : List (Site B))).symm
   have hf : ∀ i ≤ (assemble p (skel p (c : List (Site B))) (List.ofFn w)).length,
       blockPath B p (reassemble B p c w) i
         = (p :: assemble p (skel p (c : List (Site B))) (List.ofFn w)).getD i p :=
@@ -215,7 +218,8 @@ theorem resample_apply_singleton_eq (ℓ : ℤ) (p : Site B) (c cs : Block B)
   rw [resample_apply_singleton]
   have hlen : (hors p (cs : List (Site B))).length = hcount B p c := by
     unfold hcount
-    rw [← count_skel_zero, ← count_skel_zero, hsk]
+    exact (count_skel_zero B p (cs : List (Site B))).symm.trans
+      ((congrArg (List.count 0) hsk.symm).trans (count_skel_zero B p (c : List (Site B))))
   have hcond : ∀ w : Fin (hcount B p c) → B.V,
       (reassemble B p c w = cs ↔ List.ofFn w = hors p (cs : List (Site B))) := by
     intro w
@@ -266,7 +270,8 @@ theorem blockLaw_class_mass (ℓ : ℤ) (p : Site B) (hp : p.2 < ℓ) (cs : Bloc
         exact hne (blockLaw_singleton_eq_zero B ℓ p hp c hnv)
       have hlen : (hors p (c : List (Site B))).length = hcount B p cs := by
         unfold hcount
-        rw [← count_skel_zero, ← count_skel_zero, hsk]
+        exact (count_skel_zero B p (c : List (Site B))).symm.trans
+          ((congrArg (List.count 0) hsk).trans (count_skel_zero B p (cs : List (Site B))))
       obtain ⟨W, hW⟩ := exists_ofFn_eq (hors p (c : List (Site B))) (hcount B p cs) hlen
       refine ⟨W, ?_⟩
       show reassemble B p cs W = c

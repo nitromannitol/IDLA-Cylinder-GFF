@@ -47,7 +47,7 @@ theorem blockEnd_firstBlock_ae (B : Base) (ℓ : ℤ) (p : Site B) (hp : p.2 < �
     ae_hitLevel_ne_top External.lazyRwRecurrent_holds B p ℓ] with X ha h0 hf
   have hset : below B ℓ = R B ((ℓ : ℝ) - 1) := by
     ext q
-    simp only [below, R, Set.mem_setOf_eq]
+    simp only [below, R, Set.mem_ofPred_eq]
     constructor
     · intro h
       have h' : q.2 + 1 ≤ ℓ := h
@@ -263,7 +263,7 @@ theorem explicit_endpoint (B : Base) (S : SpectralData B) (hN : 2 ≤ B.card) (H
     exact explicitPair_fail_le B S hN H hH _ _ (hstart s hs t) (hstart s' hs' t)
   have hdiag := silvestriJ_diag_ge B (explicitPair B H) hQ T F s s' (H : ℝ) hF
     (ENNReal.ofReal (explicitEta B S H)) hε
-  haveI : IsProbabilityMeasure (silvestriJ B (explicitPair B H) hQ T F s s') :=
+  have : IsProbabilityMeasure (silvestriJ B (explicitPair B H) hQ T F s s') :=
     probability_of_first_marginal _ _ (silvestriJ_map_fst B (explicitPair B H) hQ hQ1 T F s s')
   let e : External.SilvestriHistory B T × External.SilvestriHistory B T →
       ResumeFinite B × ResumeFinite B := fun p => (p.1 (Fin.last T), p.2 (Fin.last T))

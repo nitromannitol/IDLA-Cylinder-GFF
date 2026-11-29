@@ -37,7 +37,7 @@ theorem mem_filled_shiftFinite (L H : ℕ) (F : ResumeFinite B) :
     push_cast
     ring
   unfold filled
-  rw [Set.mem_setOf_eq, Set.mem_setOf_eq, hR, resumeSeed_shiftFinite,
+  rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, hR, resumeSeed_shiftFinite,
     Set.image_subset_image_iff (outerShift B (L : ℤ)).injective, Int.cast_natCast]
 
 /-- Growth from the shifted empty seed, observed on the rectangle of height `L + H`, has the
@@ -54,13 +54,13 @@ theorem layerGrowthLaw_shiftFinite_filled_compl (L H : ℕ) (n : ℕ) :
   have hset : shiftFinite B L ⁻¹' (filled B ((L : ℤ) + (H : ℤ)))ᶜ =
       {G : ResumeFinite B | G ∉ filled B (H : ℤ)} := by
     ext G
-    simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_setOf_eq, mem_filled_shiftFinite]
+    simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_ofPred_eq, mem_filled_shiftFinite]
   rw [hshift, Measure.map_apply (measurable_of_countable _) (Set.to_countable _).measurableSet,
     hset, flatClusterLaw_eq_map,
     Measure.map_apply (measurable_resumeGrow B (resumeEmpty B) n) (Set.to_countable _).measurableSet]
   congr 1
   ext ω
-  simp only [Set.mem_preimage, Set.mem_setOf_eq, filled, resumeSeed_grow, resumeSeed_empty,
+  simp only [Set.mem_preimage, Set.mem_ofPred_eq, filled, resumeSeed_grow, resumeSeed_empty,
     clusterTraj, Int.cast_natCast]
 
 /-- **Canonical block filling** (`tex:1227-1251`).  Canonical additions from the shifted empty

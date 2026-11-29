@@ -167,8 +167,8 @@ theorem blockEnd_reassemble (p : Site B) (c : Block B) {s : ℕ} (w : Fin s → 
     blockEnd B p (reassemble B p c w) = (pathEnd B p.1 s w, (blockEnd B p c).2) := by
   subst hs
   have hws : (List.ofFn w).length = (skel p (c : List (Site B))).count 0 := by
-    rw [List.length_ofFn, count_skel_zero]
-    rfl
+    rw [List.length_ofFn]
+    exact (count_skel_zero B p (c : List (Site B))).symm
   have h1 : blockEnd B p (reassemble B p c w)
       = (p :: assemble p (skel p (c : List (Site B))) (List.ofFn w)).getLast
           (List.cons_ne_nil _ _) :=
@@ -181,7 +181,9 @@ theorem blockEnd_reassemble (p : Site B) (c : Block B) {s : ℕ} (w : Fin s → 
   · have hmap := map_snd_assemble_skel B p (c : List (Site B)) (List.ofFn w)
     rw [← List.getLast_map (f := Prod.snd), ← List.getLast_map (f := Prod.snd)]
     congr 1
-    all_goals simp [hmap]
+    all_goals first
+      | (simp [hmap]; done)
+      | exact congrArg (List.cons p.2) hmap
 
 /-- A valid block is a chain of positive kernel steps from its start. -/
 theorem isChain_of_validBlock (ℓ : ℤ) (p : Site B) (c : Block B) (hc : ValidBlock B ℓ p c) :
@@ -189,8 +191,7 @@ theorem isChain_of_validBlock (ℓ : ℤ) (p : Site B) (c : Block B) (hc : Valid
   rw [List.isChain_iff_getElem]
   intro i hi
   have hi' : i < (c : List (Site B)).length := by
-    simp only [List.length_cons] at hi
-    omega
+    exact Nat.lt_of_succ_lt_succ hi
   rcases Nat.eq_zero_or_pos i with rfl | hpos
   · have h0 : (p :: (c : List (Site B)))[0] = blockPath B p c 0 := by
       rw [blockPath_zero]

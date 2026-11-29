@@ -107,7 +107,7 @@ theorem futurePair_splice (B : Base) (k : ℕ) :
           ⋂ n : ℕ, {p : (ℕ → Site B) × (ℕ → Site B) |
             p.1 (τ + n) = outerShift B (k : ℤ) (p.2 n)}) := by
       ext p
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_iInter]
+      simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_iInter]
     rw [hsplit]
     refine MeasurableSet.iUnion fun τ => MeasurableSet.inter (MeasurableSet.iInter fun i => ?_)
       (MeasurableSet.iInter fun n => ?_)
@@ -216,7 +216,7 @@ theorem infinitePi_split (T : ℕ) (μ : Measure X) [IsProbabilityMeasure μ] :
         rw [h2]; exact this
       · have hmem : j - T ∈ (↑(splitTail T s) : Set ℕ) := by
           simp only [splitTail, Finset.coe_image, Finset.coe_filter, Set.mem_image,
-            Set.mem_setOf_eq]
+            Set.mem_ofPred_eq]
           exact ⟨j, ⟨hj, by omega⟩, rfl⟩
         have : (a, b).2 (j - T) ∈ t (j - T + T) := hb (j - T) hmem
         rw [Nat.sub_add_cancel (by omega : T ≤ j)] at this

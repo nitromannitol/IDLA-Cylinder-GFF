@@ -181,7 +181,7 @@ theorem prod_condBlock_end_ne_null (ℓ : ℤ) (p p' : Site B) (z : B.V)
       Prod.fst ⁻¹' {c | (blockEnd B p c).1 ≠ z} ∪ Prod.snd ⁻¹' {c | (blockEnd B p' c).1 ≠ z} := by
     intro cc hcc
     by_contra hh
-    simp only [Set.mem_union, Set.mem_preimage, Set.mem_setOf_eq, not_or, not_not] at hh hcc
+    simp only [Set.mem_union, Set.mem_preimage, Set.mem_ofPred_eq, not_or, not_not] at hh hcc
     exact hcc (hh.1.trans hh.2.symm)
   refine measure_mono_null hsub (measure_union_null ?_ ?_)
   · rw [← Measure.map_apply measurable_fst MeasurableSpace.measurableSet_top, Measure.map_fst_prod,

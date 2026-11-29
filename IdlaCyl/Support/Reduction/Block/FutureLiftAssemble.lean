@@ -51,7 +51,7 @@ theorem measurableSet_splice_pair (B : Base) (k a b : ℕ) :
       ⋃ τ : ℕ, ((⋂ i : ℕ, {p : TrajSeq B × TrajSeq B | i < τ → (p.1 a i).2 ≤ (k : ℤ)}) ∩
         ⋂ n : ℕ, {p : TrajSeq B × TrajSeq B | p.1 a (τ + n) = outerShift B (k : ℤ) (p.2 b n)}) := by
     ext p
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_iInter]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_iInter]
   rw [hsplit]
   refine MeasurableSet.iUnion fun τ => MeasurableSet.inter (MeasurableSet.iInter fun i => ?_)
     (MeasurableSet.iInter fun n => ?_)
@@ -80,7 +80,7 @@ theorem measurableSet_iff_sets {α : Type*} [MeasurableSpace α] {s t : Set α}
     (hs : MeasurableSet s) (ht : MeasurableSet t) : MeasurableSet {x | x ∈ s ↔ x ∈ t} := by
   have h : {x | x ∈ s ↔ x ∈ t} = (s ∩ t) ∪ (sᶜ ∩ tᶜ) := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_inter_iff, Set.mem_compl_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_inter_iff, Set.mem_compl_iff]
     tauto
   rw [h]
   exact (hs.inter ht).union (hs.compl.inter ht.compl)
@@ -93,7 +93,7 @@ theorem measurableSet_shift_endpoint (B : Base) (T T' k : ℕ) :
       ⋂ z : Site B, {p : TrajSeq B × TrajSeq B |
         z ∈ clusterTraj B p.1 T ↔ z ∈ shiftCluster B k (clusterTraj B p.2 T')} := by
     ext p
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.ext_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.ext_iff]
   rw [hset]
   refine MeasurableSet.iInter fun z => ?_
   have hA : MeasurableSet {p : TrajSeq B × TrajSeq B | z ∈ clusterTraj B p.1 T} :=
@@ -243,7 +243,7 @@ theorem lift_cluster_coupling_future (B : Base) (T T' k : ℕ) (ε : ℝ)
       μ {p | ∀ s : ℕ, clusterTraj B p.1 (T + s) = shiftCluster B k (clusterTraj B p.2 (T' + s))}ᶜ
         ≤ ENNReal.ofReal ε := by
   obtain ⟨μ₀, hμf, hμg, hμe⟩ := lift_cluster_coupling B T T' k ε hc
-  haveI : IsProbabilityMeasure μ₀ := isProbabilityMeasure_of_map_fst μ₀ (idlaMeasure B) hμf
+  have : IsProbabilityMeasure μ₀ := isProbabilityMeasure_of_map_fst μ₀ (idlaMeasure B) hμf
   have hpre1 : Measurable (fun y : TrajSeq B × TrajSeq B => fun i : Fin T => y.1 i) :=
     measurable_pi_iff.mpr fun i => (measurable_pi_apply (i : ℕ)).comp measurable_fst
   have hpre2 : Measurable (fun y : TrajSeq B × TrajSeq B => fun i : Fin T' => y.2 i) :=
@@ -278,7 +278,7 @@ theorem lift_cluster_coupling_future (B : Base) (T T' k : ℕ) (ε : ℝ)
       have h2 : clusterTraj B (futureSplice B T T' x).2 T' = clusterTraj B x.1.2 T' :=
         clusterTraj_congr B (fun j hj => futureSplice_snd_lt B T T' x j hj)
       simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_prod, Set.mem_univ, and_true,
-        Set.mem_setOf_eq, h1, h2]
+        Set.mem_ofPred_eq, h1, h2]
     rw [hset, Measure.prod_prod, measure_univ, mul_one]
     exact hμe
   have hsp : ∀ s : ℕ, ∀ᵐ p ∂μ, ∃ τ : ℕ, (∀ i < τ, (p.1 (T + s) i).2 ≤ (k : ℤ)) ∧

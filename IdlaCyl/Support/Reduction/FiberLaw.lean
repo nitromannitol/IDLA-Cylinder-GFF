@@ -24,7 +24,8 @@ theorem countable_bind_eq_sum {α β : Type*} [MeasurableSpace α] [MeasurableSp
     _ = Measure.sum (fun a => (μ {a} • Measure.dirac a).bind κ) :=
       Measure.bind_sum _ _ (measurable_of_countable κ).aemeasurable
     _ = _ := by
-      simp only [Measure.bind_smul, Measure.dirac_bind (measurable_of_countable κ)]
+      simp only [Measure.bind_smul _ _ (measurable_of_countable κ).aemeasurable,
+        Measure.dirac_bind (measurable_of_countable κ)]
 
 /-- Normalize the actual fiber when it has positive mass, and use μ at zero atoms. -/
 noncomputable def fiberLaw {Ω C : Type*} [MeasurableSpace Ω] [MeasurableSpace C]

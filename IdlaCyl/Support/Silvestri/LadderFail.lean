@@ -43,7 +43,7 @@ theorem measurableSet_mergedBelow (H : ℝ) :
           (⋂ k : ℕ, ⋂ (_ : k < a), {pp : (ℕ → Site B) × (ℕ → Site B) | pp.1 k ∈ R B H}) ∩
           (⋂ k : ℕ, ⋂ (_ : k < b), {pp : (ℕ → Site B) × (ℕ → Site B) | pp.2 k ∈ R B H})) := by
     ext pp
-    simp only [MergedBelow, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_iInter,
+    simp only [MergedBelow, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_iInter,
       and_assoc]
   rw [hset]
   refine MeasurableSet.iUnion fun a => MeasurableSet.iUnion fun b => ?_

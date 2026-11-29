@@ -81,7 +81,7 @@ example : resumeRun PrInnerTail.K2 (resumeEmpty PrInnerTail.K2) []
     (outerHeightEvent PrInnerTail.K2 0) = 0 := by
   change (Measure.dirac _) _ = 0
   rw [Measure.dirac_apply' _ (Set.to_countable _).measurableSet]
-  simp only [outerHeightEvent, Set.mem_setOf_eq, resumeSeed_empty, Set.Subset.refl,
+  simp only [outerHeightEvent, Set.mem_ofPred_eq, resumeSeed_empty, Set.Subset.refl,
     not_true_eq_false, Set.indicator_of_notMem, not_false_eq_true]
 
 end

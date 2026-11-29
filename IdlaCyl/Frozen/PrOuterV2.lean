@@ -27,7 +27,7 @@ theorem pr_outer_v2_fill_subset (B : Base) (h : ℤ) (T : ℕ) :
     {ω : TrajSeq B | ω ∉ outerFill B h T} ⊆
       {ω : TrajSeq B | ¬ R B (h : ℝ) ⊆ stoppedCluster B h ω T} := by
   intro ω hω
-  simp only [Set.mem_setOf_eq, outerFill] at hω ⊢
+  simp only [Set.mem_ofPred_eq, outerFill] at hω ⊢
   intro hR
   have hle : ((h - 1 : ℤ) : ℝ) ≤ (h : ℝ) := by push_cast; linarith
   exact hω ((R_mono hle).trans hR)

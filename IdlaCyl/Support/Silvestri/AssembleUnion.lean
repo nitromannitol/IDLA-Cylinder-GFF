@@ -38,7 +38,7 @@ theorem silvestriJ_diag_ge (B : Base)
     (hF : R B H ⊆ resumeSeed B F) (ε : ℝ≥0∞)
     (hε : ∀ t < T, silvestriPairLaw B Q T s s' t {x | ¬ pairGood B H x.1 x.2} ≤ ε) :
     1 - (T : ℝ≥0∞) * ε ≤ silvestriJ B Q hQ T F s s' {p | p.1 = p.2} := by
-  haveI : ∀ j, IsProbabilityMeasure (silvestriPairLaw B Q T s s' j) :=
+  have : ∀ j, IsProbabilityMeasure (silvestriPairLaw B Q T s s' j) :=
     fun j => silvestriPairLaw_isProbability B Q hQ T s s' j
   unfold silvestriJ
   generalize hP : Measure.infinitePi (fun j => silvestriPairLaw B Q T s s' j) = P

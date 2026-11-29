@@ -44,7 +44,7 @@ theorem measurableSet_outer_height_bad (B : Base) (h : ℤ) (T m : ℕ) :
       ω ∉ outerFill B h T ∨ ∃ x : B.V, m < frozenCount B h T ω x} =
       (outerFill B h T)ᶜ ∪ ⋃ x : B.V, {ω : TrajSeq B | m < frozenCount B h T ω x} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_compl_iff, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_compl_iff, Set.mem_iUnion]
   rw [heq]
   exact (measurableSet_outerFill B h T).compl.union (MeasurableSet.iUnion hx)
 

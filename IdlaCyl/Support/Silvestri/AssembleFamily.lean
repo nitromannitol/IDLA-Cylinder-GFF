@@ -126,7 +126,7 @@ theorem silvestriJ_map_fst (B : Base)
       (Q x x').map Prod.fst = walkPathLaw B x)
     (T : ℕ) (F : ResumeFinite B) (s s' : Fin T → Site B) :
     (silvestriJ B Q hQ T F s s').map Prod.fst = silvestriProcessLaw B T F s := by
-  haveI : ∀ j, IsProbabilityMeasure (silvestriPairLaw B Q T s s' j) :=
+  have : ∀ j, IsProbabilityMeasure (silvestriPairLaw B Q T s s' j) :=
     fun j => silvestriPairLaw_isProbability B Q hQ T s s' j
   have hfam : (fun j => (silvestriPairLaw B Q T s s' j).map Prod.fst) =
       fun j => walkPathLaw B (silvestriStarts B T s j) :=
@@ -163,7 +163,7 @@ theorem silvestriJ_map_snd (B : Base)
       (Q x x').map Prod.snd = walkPathLaw B x')
     (T : ℕ) (F : ResumeFinite B) (s s' : Fin T → Site B) :
     (silvestriJ B Q hQ T F s s').map Prod.snd = silvestriProcessLaw B T F s' := by
-  haveI : ∀ j, IsProbabilityMeasure (silvestriPairLaw B Q T s s' j) :=
+  have : ∀ j, IsProbabilityMeasure (silvestriPairLaw B Q T s s' j) :=
     fun j => silvestriPairLaw_isProbability B Q hQ T s s' j
   have hfam : (fun j => (silvestriPairLaw B Q T s s' j).map Prod.snd) =
       fun j => walkPathLaw B (silvestriStarts B T s' j) :=

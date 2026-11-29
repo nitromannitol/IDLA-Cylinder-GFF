@@ -110,7 +110,7 @@ theorem reduce_measure_shape_le (B : Base) (T T' k : ℕ)
       (p.1 ∈ eventAt B T d ↔ p.2 ∈ eventAt B T' d) := by
     intro p hp
     have hp' : clusterTraj B p.1 T = Reduction.shiftCluster B k (clusterTraj B p.2 T') := hp
-    simp only [eventAt, Set.mem_setOf_eq]
+    simp only [eventAt, Set.mem_ofPred_eq]
     rw [hp']
     exact reduce_shape_shift_iff B T T' k hT d (clusterTraj B p.2 T')
   have hsub : Prod.fst ⁻¹' (eventAt B T d)ᶜ ⊆

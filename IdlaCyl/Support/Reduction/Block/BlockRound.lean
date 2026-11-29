@@ -116,10 +116,10 @@ theorem block_round_of_ledger (hsil : External.silvestri_prop2)
   let V := fun (s : ResumeState B × ℕ) (c : ResumeFinite B) => if s ∈ A then
     (resumeRun B c (shallowQ s)).bind (fun d => layerGrowthLaw B d 0 ρ)
     else finishUniform B s.1 s.2
-  haveI (s : ResumeState B × ℕ) : IsProbabilityMeasure (U s) := by
+  have (s : ResumeState B × ℕ) : IsProbabilityMeasure (U s) := by
     dsimp only [U]
     split <;> infer_instance
-  haveI (s : ResumeState B × ℕ) (c : ResumeFinite B) : IsProbabilityMeasure (V s c) := by
+  have (s : ResumeState B × ℕ) (c : ResumeFinite B) : IsProbabilityMeasure (V s c) := by
     dsimp only [V]
     split <;> infer_instance
   let J := fun s : ResumeState B × ℕ => if hs : s ∈ A then
@@ -132,7 +132,7 @@ theorem block_round_of_ledger (hsil : External.silvestri_prop2)
       exact ⟨by simpa only [U, ite_eq_left hs] using hj.1, hj.2.1⟩
     · simp only [Measure.map_fst_prod, Measure.map_snd_prod, measure_univ, one_smul,
         and_self]
-  haveI (s : ResumeState B × ℕ) : IsProbabilityMeasure (J s) :=
+  have (s : ResumeState B × ℕ) : IsProbabilityMeasure (J s) :=
     probability_of_first_marginal (J s) (U s) (hJ s).1
   let K := fun (s : ResumeState B × ℕ) (c d : ResumeFinite B) =>
     if hs : s ∈ A ∧ c = d ∧ d ∈ C then
@@ -146,7 +146,7 @@ theorem block_round_of_ledger (hsil : External.silvestri_prop2)
       exact ⟨by simpa only [V, ite_eq_left hs.1] using hk.1, hk.2.1.trans (congrArg G hs.2.1)⟩
     · simp only [Measure.map_fst_prod, Measure.map_snd_prod, measure_univ, one_smul,
         and_self]
-  haveI (s : ResumeState B × ℕ) (c d : ResumeFinite B) : IsProbabilityMeasure (K s c d) :=
+  have (s : ResumeState B × ℕ) (c d : ResumeFinite B) : IsProbabilityMeasure (K s c d) :=
     probability_of_first_marginal (K s c d) (V s c) (hK s c d).1
   let η := π.bind (fun s => (J s).bind (fun cd => K s cd.1 cd.2))
   have hmarg := bind_coupling_marginals π U Fd J V G K

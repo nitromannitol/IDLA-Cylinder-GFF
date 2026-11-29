@@ -43,7 +43,7 @@ theorem silvestri_endpoint (hsil : External.silvestri_prop2)
   refine ⟨b, hb, N₀, fun B hN T hT hTm F s s' hconn hs hs' hF => ?_⟩
   let μ := J B T F s s'
   have hmarg := hJ B T hT hTm F s s' hconn hs hs'
-  haveI : IsProbabilityMeasure μ := probability_of_first_marginal μ _ hmarg.1
+  have : IsProbabilityMeasure μ := probability_of_first_marginal μ _ hmarg.1
   let e : External.SilvestriHistory B T × External.SilvestriHistory B T →
       ResumeFinite B × ResumeFinite B := fun p => (p.1 (Fin.last T), p.2 (Fin.last T))
   have he : Measurable e := (measurable_pi_apply (Fin.last T) |>.comp measurable_fst).prodMk
