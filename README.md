@@ -180,8 +180,7 @@ unchanged (entry E21).
   on the size of the base, which makes it weaker than the source. The initial cluster is connected,
   as in the source.
 - **Versions of a statement.** A statement that had to change was stated again under a new name,
-  with the suffix `_v2` or `_v3`. The main theorems are the `_v3` forms. The `_v2` forms of the four
-  main theorems take McLeish's theorem or Silvestri's Proposition 2 as a hypothesis.
+  with the suffix `_v2` or `_v3`. The main theorems are the `_v3` forms.
 - **Total definitions.** Lean gives conventional values to division by zero, `Real.log 0`, `sInf ∅`
   in `ℕ`, non-integrable integrals and non-summable series. The statements carry the positivity,
   finiteness and integrability hypotheses that rule these values out.
