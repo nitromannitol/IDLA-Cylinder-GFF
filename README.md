@@ -176,9 +176,8 @@ unchanged (entry E21).
 
 ## Scope
 
-- **Silvestri's Proposition 2** is stated for the paper's vertex-transitive bases and with a cutoff
-  on the size of the base, which makes it weaker than the source. The initial cluster is connected,
-  as in the source.
+- **Silvestri's Proposition 2** is proved for every finite connected vertex-transitive base in the
+  paper, including bases of size two. The initial cluster is connected, as in the source.
 - **Versions of a statement.** A statement that had to change was stated again under a new name,
   with the suffix `_v2` or `_v3`. The main theorems are the `_v3` forms.
 - **Total definitions.** Lean gives conventional values to division by zero, `Real.log 0`, `sInf ∅`
