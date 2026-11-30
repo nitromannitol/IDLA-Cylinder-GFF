@@ -128,7 +128,7 @@ in the namespace `IdlaCyl.External`:
 
 | Result | Lean declaration |
 | --- | --- |
-| Silvestri, Proposition 2 [Sil20] | `silvestri_prop2_proved` |
+| Silvestri, Proposition 2 [Sil20] | `silvestri_prop2_all_bases` for every vertex-transitive base of the manuscript, with `silvestri_prop2_proved` supplying the registered form |
 | Freedman's martingale inequality | `freedman_of_latticeProb` |
 | Bernstein's inequality | `bernstein_of_latticeProb` |
 | A Chernoff bound | `chernoff_of_latticeProb` |
