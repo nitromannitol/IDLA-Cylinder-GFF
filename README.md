@@ -9,12 +9,10 @@ A Lean 4 formalization of the paper
 > [*Gaussian fluctuations for Internal DLA on cylinders*](https://arxiv.org/abs/2604.21142),
 > arXiv:2604.21142.
 
-The paper studies internal DLA, a random growth model, on a cylinder whose base is a finite
-vertex-transitive graph. It bounds how far the cluster is from a flat profile, and shows that its
-fluctuations converge to a Gaussian limit, with the cycle and the torus as examples. Every numbered
-result of the paper is proved in Lean with only the standard axioms, and so is every result of other
-works that the proofs use. The main theorems therefore hold with no assumption beyond the hypotheses
-of the paper.
+Internal DLA grows by one site for each particle, which performs a random walk and settles when it first leaves the cluster.
+On a cylinder with finite vertex-transitive base, the paper bounds the departure of the cluster from a flat profile.
+Under hypotheses on the limiting eigenvalues of the walk on the base, it proves Gaussian fluctuations, with the cycle and torus as examples.
+Lean proves every numbered result under the paper's hypotheses.
 
 ## The paper
 
