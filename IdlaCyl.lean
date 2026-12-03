@@ -11,6 +11,7 @@ import IdlaCyl.Support.FiniteComplex
 import IdlaCyl.Support.CharacteristicExpansion
 import IdlaCyl.Support.ArcoshAsymptotic
 import IdlaCyl.Support.Cylinder
+import IdlaCyl.Support.Cycle.IndexedRealBasis
 import IdlaCyl.Support.Exit
 import IdlaCyl.Support.Stopping
 import IdlaCyl.Support.StrongMarkov
