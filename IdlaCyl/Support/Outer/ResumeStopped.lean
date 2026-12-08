@@ -85,7 +85,7 @@ private theorem resumeTail_splice (B : Base) (S : Set (Site B)) (k : ℕ)
   · simp only [ghostSplicePath, ite_eq_right (by omega : ¬ k + n ≤ k),
       Nat.add_sub_cancel_left]
 
-private def resumeContinuationKernel (B : Base) (S : Set (Site B)) :
+def resumeContinuationKernel (B : Base) (S : Set (Site B)) :
     Kernel (ℕ → Site B) (ℕ → Site B) where
   toFun X := walkPathLaw B (exitSite' B S X)
   measurable' := (measurable_of_countable (walkPathLaw B)).comp (measurable_exitSite' B S)

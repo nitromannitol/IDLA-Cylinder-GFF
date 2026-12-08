@@ -164,7 +164,7 @@ theorem walkPathLaw_restrict_pathCyl_splice (B : Base) (p : Site B) (k : ℕ)
         exact hne (heq.symm.trans h)
       simp only [hleft, hright, measure_empty, mul_zero]
 
-private def ghostExitContinuationKernel (B : Base) (S : Set (Site B)) :
+def ghostExitContinuationKernel (B : Base) (S : Set (Site B)) :
     Kernel (ℕ → Site B) (ℕ → Site B) where
   toFun X := walkPathLaw B (exitSite' B S X)
   measurable' := (measurable_of_countable (walkPathLaw B)).comp (measurable_exitSite' B S)

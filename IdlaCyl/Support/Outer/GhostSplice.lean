@@ -451,7 +451,7 @@ theorem ghostSpliceTraj_succ (B : Base) (h : ℤ) (T : ℕ) (ω : TrajSeq B) (U 
       exact hne j hj
     · exact hne j hj
 
-private def ghostSwapLocal (B : Base) (h : ℤ) (j : ℕ) (ω : TrajSeq B)
+def ghostSwapLocal (B : Base) (h : ℤ) (j : ℕ) (ω : TrajSeq B)
     (q : (ℕ → Site B) × GhostDriver B h) : (ℕ → Site B) × GhostDriver B h :=
   ghostExitSwap B h (stoppedCluster B h ω j ∩ R B ((h : ℝ) - 1)) q
 
@@ -487,7 +487,7 @@ private theorem measurable_ghostSwapLocal (B : Base) (h : ℤ) (j : ℕ) :
   rw [heq]
   exact hm
 
-private def ghostSwapSelected (B : Base) (h : ℤ) (j : ℕ)
+def ghostSwapSelected (B : Base) (h : ℤ) (j : ℕ)
     (p : TrajSeq B × GhostDriver B h) : (ℕ → Site B) × GhostDriver B h :=
   ghostSwapLocal B h j p.1 (p.1 j, p.2)
 
