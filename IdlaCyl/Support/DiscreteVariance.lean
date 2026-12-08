@@ -12,7 +12,11 @@ nodes; only the finite algebra is here.  All sums are finite; `varianceDiagonal`
 has the branch `γ = 0` where Lean reads `x/0 = 0`, so every consumer carries
 `0 < γ`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace IdlaCyl
 

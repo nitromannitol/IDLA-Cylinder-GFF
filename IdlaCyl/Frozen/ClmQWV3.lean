@@ -16,11 +16,15 @@ does not depend on `ν` or on `N`. The width constant `C > 0` is quantified afte
 The Lean statement is the one frozen below; the proof is `clm_q_w_v2`'s body,
 with the witness introduced first.
 -/
-import IdlaCyl.Definitions.ShapeEvent
-import IdlaCyl.Support.ClmQWFinal
-import IdlaCyl.Support.HarmonicExtension
-import IdlaCyl.Support.PsiSlab
-import IdlaCyl.Support.SpectralLimit
+module
+
+public import IdlaCyl.Definitions.ShapeEvent
+public import IdlaCyl.Support.ClmQWFinal
+public import IdlaCyl.Support.HarmonicExtension
+public import IdlaCyl.Support.PsiSlab
+public import IdlaCyl.Support.SpectralLimit
+
+@[expose] public section
 
 namespace IdlaCyl.Frozen
 

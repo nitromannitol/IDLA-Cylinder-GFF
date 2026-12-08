@@ -1,5 +1,9 @@
-import IdlaCyl.Support.Cycle.RealModes
-import IdlaCyl.Support.Cycle.ExceptionalModes
+module
+
+public import IdlaCyl.Support.Cycle.RealModes
+public import IdlaCyl.Support.Cycle.ExceptionalModes
+
+@[expose] public section
 
 /-! The eigenvalue of the alternating mode of the lazy cycle kernel. -/
 

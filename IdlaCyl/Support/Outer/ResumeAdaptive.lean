@@ -4,8 +4,12 @@ Source: paper/idla-cylinder-gff.tex, tex:1385-1396.
 Both the chronological paused state and the whole current stopped record are
 retained. The fresh continuation is sampled at that record's actual exit.
 -/
-import IdlaCyl.Support.Outer.ResumePaused
-import IdlaCyl.Support.Outer.ResumeStopped
+module
+
+public import IdlaCyl.Support.Outer.ResumePaused
+public import IdlaCyl.Support.Outer.ResumeStopped
+
+@[expose] public section
 
 attribute [local instance] Classical.propDecidable
 
@@ -76,7 +80,6 @@ theorem idlaMeasure_map_adaptive_resumeRecord_tail (B : Base) (h : ℤ)
               (fun r => (s, r)) :=
           (Measure.map_map (measurable_prodMk_left (x := s)) hm).symm
         _ = _ := by rw [walkLawUniform_map_resumeRecord_tail B _ h hs]
-
 
 example : (walkLawUniform PrInnerTail.K2).map
       (fun X => (resumeRecord PrInnerTail.K2 (R PrInnerTail.K2 0) X,

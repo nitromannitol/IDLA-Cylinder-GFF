@@ -6,7 +6,11 @@ The per-site estimate of `PrInnerStopped/BoundaryMeasure.lean` is applied at the
 of each site, the monotonicity in the stopping height lifts it to the top layer, and a union
 bound over the `N H` sites of the block closes the estimate.
 -/
-import IdlaCyl.Support.PrInnerStopped.BoundaryMeasure
+module
+
+public import IdlaCyl.Support.PrInnerStopped.BoundaryMeasure
+
+@[expose] public section
 
 /-!
 # Block filling of the stopped cluster

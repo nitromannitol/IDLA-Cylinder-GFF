@@ -1,7 +1,11 @@
 /-
 Source: paper/idla-cylinder-gff.tex, tex:915-918; proof tex:919-998.
 -/
-import IdlaCyl.Support.QOnEc.Estimate
+module
+
+public import IdlaCyl.Support.QOnEc.Estimate
+
+@[expose] public section
 
 namespace IdlaCyl.Frozen
 

@@ -6,8 +6,12 @@ Each declaration is the printed formula.  The paper's symbols are read as
 follows: `a_N = U.a N`, `T = N ⌊y₀ a_N⌋`, and `q_k = (U.S N).qk k` is the
 un-rescaled rate, so that the paper's `q_k^N = a_N q_k` (`tex:750-752`).
 -/
-import IdlaCyl.Support.Spectral
-import IdlaCyl.Support.Discrepancy
+module
+
+public import IdlaCyl.Support.Spectral
+public import IdlaCyl.Support.Discrepancy
+
+@[expose] public section
 
 namespace IdlaCyl.Defs
 

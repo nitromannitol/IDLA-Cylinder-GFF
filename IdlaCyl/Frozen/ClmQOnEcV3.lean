@@ -7,7 +7,11 @@ probability bound `ℙ(E^c) ≤ N^{-ν}` for that `C`, eventually, as the hypoth
 `hP`. The constant enters the proof only through `hP`: tex:933 and tex:977 are
 the only places the paper's proof uses it.
 -/
-import IdlaCyl.Support.QOnEc.Estimate
+module
+
+public import IdlaCyl.Support.QOnEc.Estimate
+
+@[expose] public section
 
 namespace IdlaCyl.Frozen
 

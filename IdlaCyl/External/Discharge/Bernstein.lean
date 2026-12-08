@@ -13,8 +13,12 @@ and `0 < B`:
 * `∑ᵢ ∫ Yᵢ² = 0`: each `pᵢ(1 − pᵢ) = 0`, so `pᵢ ∈ {0,1}` and `Xᵢ =ᵐ pᵢ`;
   the event is then `P`-null and the bound is `0 ≤ RHS`.
 -/
-import IdlaCyl.External.Basic
-import LatticeProb.Prob.BernsteinMomentBounds.Bernstein
+module
+
+public import IdlaCyl.External.Basic
+public import LatticeProb.Prob.BernsteinMomentBounds.Bernstein
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

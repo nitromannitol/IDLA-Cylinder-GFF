@@ -20,7 +20,11 @@ Everything is a finite sum; there is no `tsum` or `finsum` and hence no junk
 branch.  The integral form `∫ ψ d(cylMeasure p) = ψ p` is proved in
 `Support/HarmonicIntegral.lean`.
 -/
-import IdlaCyl.Support.Cylinder
+module
+
+public import IdlaCyl.Support.Cylinder
+
+@[expose] public section
 
 namespace IdlaCyl
 

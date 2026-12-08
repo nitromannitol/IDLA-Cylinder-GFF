@@ -22,7 +22,11 @@ The route is the paper's (`tex:585-619`, `eq:mu-recurrence` + `LBG_up`):
 Everything is on the canonical carrier; no `Driver` / `driverLaw` / `cluster`.
 -/
 
-import IdlaCyl.Support.CanonicalApriori
+module
+
+public import IdlaCyl.Support.CanonicalApriori
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

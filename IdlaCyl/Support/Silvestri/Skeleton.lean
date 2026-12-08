@@ -1,7 +1,11 @@
-import IdlaCyl.Support.Cylinder
-import IdlaCyl.Support.FirstHit
-import IdlaCyl.Support.Silvestri.Bridge
-import Mathlib
+module
+
+public import IdlaCyl.Support.Cylinder
+public import IdlaCyl.Support.FirstHit
+public import IdlaCyl.Support.Silvestri.Bridge
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Skeletons of cylinder paths and their weights
@@ -192,7 +196,6 @@ theorem fst_getLast_assemble (τ : List ℤ) : ∀ (p : Site B) (ws : List B.V),
     · have hws' : ws.length = τ.count 0 := by simpa [hd] using hws
       have := ih (p.1, p.2 + d) ws hws'
       simpa [assemble, hd] using this
-
 
 /-! ### Weights -/
 

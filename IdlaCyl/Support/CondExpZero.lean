@@ -19,8 +19,12 @@ expectation with the integral.  When `ψ (settleSite B · k)` is *not* integrabl
 `condExp` is `0` by definition (`condExp_of_not_integrable`), so the identity
 holds trivially; the case split below records this.
 -/
-import IdlaCyl.Support.CondDistrib
-import IdlaCyl.Support.Idla
+module
+
+public import IdlaCyl.Support.CondDistrib
+public import IdlaCyl.Support.Idla
+
+@[expose] public section
 
 namespace IdlaCyl
 

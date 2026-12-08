@@ -7,8 +7,12 @@ Each declaration is the printed formula.  The paper's `N` is `(U.B N).card`, and
 the time `T = N ⌊y₀ a_N⌋` (`tex:335`) enters through `IdlaCyl.Defs.time` of
 `RectangularMass.lean`.
 -/
-import IdlaCyl.Definitions.RectangularMass
-import IdlaCyl.Support.ClmQWAnalytic
+module
+
+public import IdlaCyl.Definitions.RectangularMass
+public import IdlaCyl.Support.ClmQWAnalytic
+
+@[expose] public section
 
 namespace IdlaCyl.Defs
 

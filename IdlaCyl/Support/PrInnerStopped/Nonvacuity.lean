@@ -11,9 +11,13 @@ The two-vertex base does not satisfy the threshold `256 C_1⁴ + 1 ≤ N` of
 `pr_inner_probability_bound`, so the `K2` facts are sub-lemma checks only.  The large-`N`
 instance of that theorem is `pr_inner_probability_bound_completeBase_102401` below.
 -/
-import IdlaCyl.Support.PrInnerStopped.Composition
-import IdlaCyl.Support.PrInnerStopped.Martingale
-import IdlaCyl.Support.PrInnerTail.Nonvacuity
+module
+
+public import IdlaCyl.Support.PrInnerStopped.Composition
+public import IdlaCyl.Support.PrInnerStopped.Martingale
+public import IdlaCyl.Support.PrInnerTail.Nonvacuity
+
+@[expose] public section
 
 namespace IdlaCyl.PrInnerStopped
 

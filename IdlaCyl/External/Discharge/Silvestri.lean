@@ -1,4 +1,8 @@
-import IdlaCyl.Support.Silvestri.SeedSizedLadder
+module
+
+public import IdlaCyl.Support.Silvestri.SeedSizedLadder
+
+@[expose] public section
 
 /-!
 # Discharge of Silvestri's Proposition 2

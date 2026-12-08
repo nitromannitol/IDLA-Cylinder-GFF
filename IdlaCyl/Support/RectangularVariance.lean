@@ -17,8 +17,12 @@ sums over heights and modes, and sums each geometric series in the ratio
 `e^{-2 q_k}`, which is not `1` because `q_k > 0` for `k ≥ 2`.  Nothing here is
 asymptotic: it is a finite identity valid for every `N ≥ 2` and every `h`.
 -/
-import IdlaCyl.Support.ClmQWAnalytic
-import IdlaCyl.Support.DiscreteVariance
+module
+
+public import IdlaCyl.Support.ClmQWAnalytic
+public import IdlaCyl.Support.DiscreteVariance
+
+@[expose] public section
 
 namespace IdlaCyl
 

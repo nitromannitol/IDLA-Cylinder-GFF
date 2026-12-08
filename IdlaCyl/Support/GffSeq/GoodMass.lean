@@ -9,13 +9,17 @@ The Lean statement takes the width constant as an input `C`, and returns the
 printed constant as `A`; the bound holds for all large `N`, and the right-hand
 side tends to zero.
 -/
-import IdlaCyl.Definitions.ShapeEvent
-import IdlaCyl.Support.ClmQWFinal
-import IdlaCyl.Support.HarmonicExtension
-import IdlaCyl.Support.PsiSlab
-import IdlaCyl.Support.SpectralLimit
-import IdlaCyl.Support.GffSeq.SpectralLimit
-import IdlaCyl.Support.Torus.Sequence
+module
+
+public import IdlaCyl.Definitions.ShapeEvent
+public import IdlaCyl.Support.ClmQWFinal
+public import IdlaCyl.Support.HarmonicExtension
+public import IdlaCyl.Support.PsiSlab
+public import IdlaCyl.Support.SpectralLimit
+public import IdlaCyl.Support.GffSeq.SpectralLimit
+public import IdlaCyl.Support.Torus.Sequence
+
+@[expose] public section
 
 namespace IdlaCyl.GffSeq
 

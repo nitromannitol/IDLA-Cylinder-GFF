@@ -18,7 +18,11 @@ bases; and agreement at every later addition.
 Encoding: as in `PrReduction.lean`; `T^♯ = N √τ_mix (log N)²` is `Defs.sharp B`.
 Proved as `Reduction.pr_reduction_alpha_strong_proof` (`Support/Reduction/Block/QuantFinal.lean`).
 -/
-import IdlaCyl.Support.Reduction.Block.QuantFinal
+module
+
+public import IdlaCyl.Support.Reduction.Block.QuantFinal
+
+@[expose] public section
 
 namespace IdlaCyl.Frozen
 

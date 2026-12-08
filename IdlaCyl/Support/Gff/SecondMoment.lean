@@ -4,9 +4,13 @@ The martingale differences are square integrable because their settling sites
 have a deterministic almost-sure finite height cap. Orthogonality gives
 E[M(T)²] = E[Q_N], including when the limiting variance vanishes.
 -/
-import IdlaCyl.Support.Gff.Product
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+module
+
+public import IdlaCyl.Support.Gff.Product
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+
+@[expose] public section
 
 namespace IdlaCyl.Gff
 

@@ -4,7 +4,11 @@ Source: paper/idla-cylinder-gff.tex, tex:1331-1351,1391-1396.
 The two orders below use the literal addWalk and clusterCode maps. No pathwise
 reordering of labelled walks is asserted.
 -/
-import IdlaCyl.Support.Outer.StoppedBookkeeping
+module
+
+public import IdlaCyl.Support.Outer.StoppedBookkeeping
+
+@[expose] public section
 
 attribute [local instance] Classical.propDecidable
 
@@ -79,7 +83,6 @@ theorem addWalk_commute_measurable (B : Base) (a : ℤ) (F : Finset (Site B)) :
     Measurable (fun XY : (ℕ → Site B) × (ℕ → Site B) => clusterCode B
       (addWalk B (addWalk B (R B (a : ℝ) ∪ (F : Set (Site B))) XY.2) XY.1)) :=
   measurable_addWalk_orders B _
-
 
 example (B : Base) (a : ℤ) (F : Finset (Site B)) (p : Site B) :
     IsProbabilityMeasure (((walkPathLaw B p).prod (walkPathLaw B p)).map

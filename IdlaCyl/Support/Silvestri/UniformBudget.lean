@@ -1,4 +1,8 @@
-import IdlaCyl.Support.Silvestri.FinalArith
+module
+
+public import IdlaCyl.Support.Silvestri.FinalArith
+
+@[expose] public section
 
 /-!
 # Uniform one-round bounds

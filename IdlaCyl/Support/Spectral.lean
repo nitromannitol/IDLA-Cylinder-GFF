@@ -28,8 +28,12 @@ catch.
 diagonalisation and then uses it.  That such data exists for every `Base` is
 the separate obligation `IdlaCyl.spectralData_exists`.
 -/
-import IdlaCyl.Support.Cylinder
-import Mathlib
+module
+
+public import IdlaCyl.Support.Cylinder
+public import Mathlib
+
+@[expose] public section
 
 namespace IdlaCyl
 

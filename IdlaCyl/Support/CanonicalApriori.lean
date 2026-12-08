@@ -14,7 +14,11 @@ The proof has three pieces:
 
 Everything is on the canonical carrier; no `Driver`/`driverLaw`/`cluster`.
 -/
-import IdlaCyl.Support.LayerRecurrence
+module
+
+public import IdlaCyl.Support.LayerRecurrence
+
+@[expose] public section
 
 namespace IdlaCyl
 

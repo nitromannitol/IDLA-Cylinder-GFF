@@ -6,8 +6,12 @@ The paper applies Freedman's inequality to the stopped martingale `M_ζ`, with i
 library theorem `LatticeProb.freedman` gives `exp(-r²/(2(v + b r/3)))`; for `r ≤ 3v` with
 `v = T/N` this is at most `exp(-r² N/(4T))`, which is the paper's bound on `0 ≤ ℓ ≤ T/(2N)`.
 -/
-import IdlaCyl.Support.PrInnerStopped.Martingale
-import LatticeProb.Prob.BernsteinMomentBounds.Freedman
+module
+
+public import IdlaCyl.Support.PrInnerStopped.Martingale
+public import LatticeProb.Prob.BernsteinMomentBounds.Freedman
+
+@[expose] public section
 
 namespace IdlaCyl
 

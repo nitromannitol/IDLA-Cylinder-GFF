@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Nat.Even
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Algebra.Group.Nat.Even
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-!
 # Indices of the real modes on a cycle

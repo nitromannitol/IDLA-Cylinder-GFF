@@ -6,7 +6,11 @@ It is a countable intersection of the events `p ∈ A(t)` (for `p ∈ R_j`) and 
 (for `p ∉ R_k`), each measurable by `measurableSet_mem_clusterTraj`; hence it is measurable and
 its probability under the canonical law is a genuine probability.
 -/
-import IdlaCyl.Support.CanonicalMeas
+module
+
+public import IdlaCyl.Support.CanonicalMeas
+
+@[expose] public section
 
 namespace IdlaCyl
 

@@ -1,6 +1,10 @@
-import LatticeProb.Prob.BrownianExcursions.SubGaussianMaximal
-import IdlaCyl.Support.Silvestri.DrivenTypes
-import Mathlib
+module
+
+public import LatticeProb.Prob.BrownianExcursions.SubGaussianMaximal
+public import IdlaCyl.Support.Silvestri.DrivenTypes
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Tail bounds for the i.i.d. vertical types

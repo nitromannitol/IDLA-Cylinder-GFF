@@ -15,7 +15,11 @@ hold for every setup and every `γ`: the zero sequence refutes `a_spectral`
 (`not_a_spectral_zero`).
 -/
 
-import IdlaCyl.Support.Spectral
+module
+
+public import IdlaCyl.Support.Spectral
+
+@[expose] public section
 
 namespace IdlaCyl.Defs
 

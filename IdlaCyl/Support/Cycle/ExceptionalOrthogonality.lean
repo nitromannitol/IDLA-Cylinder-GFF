@@ -1,6 +1,10 @@
-import IdlaCyl.Support.Cycle.CosineOrthogonality
-import IdlaCyl.Support.Cycle.SineCosineOrthogonality
-import IdlaCyl.Support.Cycle.ExceptionalModes
+module
+
+public import IdlaCyl.Support.Cycle.CosineOrthogonality
+public import IdlaCyl.Support.Cycle.SineCosineOrthogonality
+public import IdlaCyl.Support.Cycle.ExceptionalModes
+
+@[expose] public section
 
 /-! # Orthogonality of the exceptional cycle modes -/
 

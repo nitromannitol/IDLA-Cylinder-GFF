@@ -1,4 +1,8 @@
-import IdlaCyl.Support.Cycle.IndexedRealModes
+module
+
+public import IdlaCyl.Support.Cycle.IndexedRealModes
+
+@[expose] public section
 
 /-! # Completeness of the real cycle modes
 

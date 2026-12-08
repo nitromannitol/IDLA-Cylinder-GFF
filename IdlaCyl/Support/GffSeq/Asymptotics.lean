@@ -1,8 +1,12 @@
 /-
 Replacement asymptotics along rows. Source: paper/idla-cylinder-gff.tex, tex:784-817,846-848.
 -/
-import IdlaCyl.Support.Replace.SlabReduction
-import IdlaCyl.Support.Torus.Sequence
+module
+
+public import IdlaCyl.Support.Replace.SlabReduction
+public import IdlaCyl.Support.Torus.Sequence
+
+@[expose] public section
 
 /-!
 The slab width and reference-height limits in the replacement lemma

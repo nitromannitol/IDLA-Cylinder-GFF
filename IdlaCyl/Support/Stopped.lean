@@ -7,8 +7,12 @@
 `Ā_h(t) ⊆ A(t)` — are all *pathwise*, from `exitSite'_mem_of_subset`, with no
 coupling and no abelian property.
 -/
-import IdlaCyl.Support.Admissible
-import IdlaCyl.Support.Exit
+module
+
+public import IdlaCyl.Support.Admissible
+public import IdlaCyl.Support.Exit
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

@@ -3,7 +3,11 @@ Source: paper/idla-cylinder-gff.tex, tex:882-912,1074-1112.
 McLeish's three conditions for the canonical array and the positive-variance
 conclusion on the common probability space. A finite shift removes empty rows.
 -/
-import IdlaCyl.Support.Gff.Product
+module
+
+public import IdlaCyl.Support.Gff.Product
+
+@[expose] public section
 
 namespace IdlaCyl.Gff
 

@@ -4,7 +4,11 @@ Source: paper/idla-cylinder-gff.tex, tex:1385-1396.
 The proof uses commuting release kernels and the independently sampled resumed
 walks. It never reorders saved labelled trajectories pathwise.
 -/
-import IdlaCyl.Support.Outer.ResumePaused
+module
+
+public import IdlaCyl.Support.Outer.ResumePaused
+
+@[expose] public section
 
 attribute [local instance] Classical.propDecidable
 

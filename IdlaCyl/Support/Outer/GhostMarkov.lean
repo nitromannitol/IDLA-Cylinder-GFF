@@ -7,8 +7,12 @@ finite-cylinder probabilities. No strong Markov assertion is supplied as an
 input. Random stopped cuts and adaptive selection of distinct site ghosts are
 separate steps.
 -/
-import IdlaCyl.Support.FirstHit
-import IdlaCyl.Support.StoppedAe
+module
+
+public import IdlaCyl.Support.FirstHit
+public import IdlaCyl.Support.StoppedAe
+
+@[expose] public section
 
 attribute [local instance] Classical.propDecidable
 
@@ -36,7 +40,6 @@ theorem measurable_ghostSplicePath (B : Base) :
     exact (measurable_pi_apply n).comp measurable_fst
   · simp only [ite_eq_right hn]
     exact (measurable_pi_apply (n - k)).comp measurable_snd
-
 
 theorem measurable_ghostExitIndex (B : Base) (S : Set (Site B)) :
     Measurable (fun X : ℕ → Site B => WithTop.untopA (exitTime' B S X)) := by

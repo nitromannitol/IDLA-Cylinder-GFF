@@ -14,9 +14,13 @@ with `balancedIndex` replaced by `σ` (the existing lemmas are the case `σ = ba
 copy of `outerFlatBalanced_grow` and `outerFlatBalanced_height_law`, then `Equiv.Perm.ofFn_comp_perm`
 and `resumeRun_perm`.
 -/
-import IdlaCyl.Support.Outer.BalancedRelease
-import IdlaCyl.Support.Outer.LeReleasedV2Assembly
-import IdlaCyl.Support.Outer.FlatBalanced
+module
+
+public import IdlaCyl.Support.Outer.BalancedRelease
+public import IdlaCyl.Support.Outer.LeReleasedV2Assembly
+public import IdlaCyl.Support.Outer.FlatBalanced
+
+@[expose] public section
 
 namespace IdlaCyl
 

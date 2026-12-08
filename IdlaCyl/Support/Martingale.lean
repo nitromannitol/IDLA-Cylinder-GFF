@@ -14,7 +14,11 @@ This file defines the statistic and proves the identification.  The martingale
 property itself (`le:martingale`) is proved later; it consumes the optional-stopping core
 `condExp_settleSite_eq_zero` and carries integrability as an explicit binder.
 -/
-import IdlaCyl.Support.Discrepancy
+module
+
+public import IdlaCyl.Support.Discrepancy
+
+@[expose] public section
 
 namespace IdlaCyl
 

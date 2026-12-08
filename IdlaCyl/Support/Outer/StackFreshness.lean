@@ -4,7 +4,11 @@ Source: paper/idla-cylinder-gff.tex, tex:1331-1351,1391-1396.
 Independence is proved from disjoint coordinates of outerStackLaw, including
 all of the infinitely many retained arrows.
 -/
-import IdlaCyl.Support.Outer.StackWalk
+module
+
+public import IdlaCyl.Support.Outer.StackWalk
+
+@[expose] public section
 
 attribute [local instance] Classical.propDecidable
 
@@ -111,7 +115,6 @@ theorem outerStackWalk_prefix_unused (B : Base) (p : Site B) (f : ℕ → Site B
       intro r hr
       exact hp ((outerStackWalk_prefix_iff B p r n f).mp hr).1
     rw [heq, Set.empty_inter, measure_empty, zero_mul]
-
 
 example (B : Base) :
     (outerStackLaw B).map (outerUnused B (fun _ => 1)) = outerStackLaw B :=

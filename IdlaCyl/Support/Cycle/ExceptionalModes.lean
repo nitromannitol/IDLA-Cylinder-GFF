@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Mean-square normalization of the exceptional real modes on a cycle. -/
 

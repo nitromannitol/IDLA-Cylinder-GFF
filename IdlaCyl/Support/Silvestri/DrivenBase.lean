@@ -1,5 +1,9 @@
-import IdlaCyl.Support.Idla
-import LatticeProb.Prob.ProductMeasuresAndResampling.InfinitePiSplit
+module
+
+public import IdlaCyl.Support.Idla
+public import LatticeProb.Prob.ProductMeasuresAndResampling.InfinitePiSplit
+
+@[expose] public section
 
 /-!
 # The driven cylinder path

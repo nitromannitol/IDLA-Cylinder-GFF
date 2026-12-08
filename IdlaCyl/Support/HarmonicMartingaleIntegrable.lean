@@ -11,7 +11,11 @@ the cylinder is countable. Thus every summand, and hence `M(t)`, is integrable.
 The martingale conclusion uses the existing optional-stopping theorem with
 exactly the paper's harmonicity, zero-average and exponential-decay hypotheses.
 -/
-import IdlaCyl.Support.CondExpZeroHonest
+module
+
+public import IdlaCyl.Support.CondExpZeroHonest
+
+@[expose] public section
 
 namespace IdlaCyl
 

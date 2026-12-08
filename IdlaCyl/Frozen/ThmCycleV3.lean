@@ -3,8 +3,12 @@ thm:cycle without the cited martingale central limit theorem: `thm_cycle_v2` app
 `IdlaCyl.External.martingale_clt_v2_of_latticeProb`, the Lattice-Probability proof of McLeish's
 theorem. The statement is the frozen statement of `thm_cycle_v2` with the binder `hclt` removed.
 -/
-import IdlaCyl.Frozen.ThmCycleV2
-import IdlaCyl.External.Discharge.McLeish
+module
+
+public import IdlaCyl.Frozen.ThmCycleV2
+public import IdlaCyl.External.Discharge.McLeish
+
+@[expose] public section
 
 namespace IdlaCyl.Frozen
 

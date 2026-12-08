@@ -30,9 +30,13 @@ kept here.  A statement without it would be false.
 `a` is the paper's positive `a_N` at `N = B.card`; the coefficient argument
 `T/(N a)` is written `(h:ℝ)/a` with `h = T/N`.
 -/
-import IdlaCyl.Support.ClmQWAnalytic
-import IdlaCyl.Support.HarmonicExtension
-import IdlaCyl.Support.LeReplaceInputs
+module
+
+public import IdlaCyl.Support.ClmQWAnalytic
+public import IdlaCyl.Support.HarmonicExtension
+public import IdlaCyl.Support.LeReplaceInputs
+
+@[expose] public section
 
 namespace IdlaCyl
 

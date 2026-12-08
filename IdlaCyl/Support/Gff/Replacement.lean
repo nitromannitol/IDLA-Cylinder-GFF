@@ -4,8 +4,12 @@ The printed width supplies every hypothesis of the replacement lemma. On the
 common probability space the difference between the test-function pairing and
 the harmonic array sum therefore converges in probability to zero.
 -/
-import IdlaCyl.Support.Gff.Positive
-import IdlaCyl.Frozen.LeReplaceV2
+module
+
+public import IdlaCyl.Support.Gff.Positive
+public import IdlaCyl.Frozen.LeReplaceV2
+
+@[expose] public section
 
 namespace IdlaCyl.Gff
 

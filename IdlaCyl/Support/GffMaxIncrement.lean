@@ -8,10 +8,14 @@ Bessel's bound `∑_{k=2}^K f_k(x)² ≤ N`, bounds `ψ(x,y)²/(N a_N)` by
 height `h + d_N` the exponential is at most `e^{2 q_k d_N}`, and `q_k d_N =
 (a_N q_k)(d_N/a_N) → 0`, so the bound tends to zero.
 -/
-import IdlaCyl.Definitions.RectangularMass
-import IdlaCyl.Support.SpectralLimit
-import IdlaCyl.Support.EigenBessel
-import IdlaCyl.Support.Replace.Asymptotics
+module
+
+public import IdlaCyl.Definitions.RectangularMass
+public import IdlaCyl.Support.SpectralLimit
+public import IdlaCyl.Support.EigenBessel
+public import IdlaCyl.Support.Replace.Asymptotics
+
+@[expose] public section
 
 namespace IdlaCyl
 

@@ -18,9 +18,13 @@ The paper's own words:
    \]"
 -/
 
-import IdlaCyl.Support.Base
-import IdlaCyl.Support.Cylinder
-import IdlaCyl.Support.Idla
+module
+
+public import IdlaCyl.Support.Base
+public import IdlaCyl.Support.Cylinder
+public import IdlaCyl.Support.Idla
+
+@[expose] public section
 
 open MeasureTheory
 open IdlaCyl

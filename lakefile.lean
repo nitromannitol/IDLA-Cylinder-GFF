@@ -8,7 +8,7 @@ require mathlib from git
   "https://github.com/leanprover-community/mathlib4" @ "065356127b1dc0016f66b7283ce0ce2c4055aa55"
 
 require «lattice-probability» from git
-  "https://github.com/nitromannitol/Lattice-Probability" @ "4813e841be22ce80bb1ad2d24ba606a63eb98b8a"
+  "https://github.com/nitromannitol/Lattice-Probability" @ "9e680cbbf9967810283d2473930ea9d7c564ab07"
 
 @[default_target]
 lean_lib «IdlaCyl» where

@@ -11,7 +11,11 @@ This is the deterministic core of the paper's bound
 good event `E` (which puts `A(T)` and `R_{T/N}` between `R_{⌊T/N−Δ⌋}` and
 `R_{T/N+Δ}`) is handled where the bound is used.  Finite sums only; no `finsum`/`tsum`.
 -/
-import IdlaCyl.Support.WeightedStability
+module
+
+public import IdlaCyl.Support.WeightedStability
+
+@[expose] public section
 
 namespace IdlaCyl
 

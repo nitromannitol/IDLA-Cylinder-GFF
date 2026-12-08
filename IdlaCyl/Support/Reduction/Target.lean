@@ -7,8 +7,12 @@ Its constants precede the base and the time. The scale is `Defs.sharp` and
 both marginals are the full canonical driving law. No stochastic reduction
 is assumed or proved in this file. The equality event is measurable.
 -/
-import IdlaCyl.Definitions.ShapeEvent
-import IdlaCyl.Support.CanonicalMeas
+module
+
+public import IdlaCyl.Definitions.ShapeEvent
+public import IdlaCyl.Support.CanonicalMeas
+
+@[expose] public section
 
 namespace IdlaCyl
 

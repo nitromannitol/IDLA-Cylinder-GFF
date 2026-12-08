@@ -13,7 +13,11 @@ for the quadratic form `v ↦ ∑ x, ∑ x', v x * P x x' * v x'`:
 
 They are inputs to the obligation `IdlaCyl.spectralData_exists`.
 -/
-import IdlaCyl.Support.Base
+module
+
+public import IdlaCyl.Support.Base
+
+@[expose] public section
 
 namespace IdlaCyl.Obligation
 

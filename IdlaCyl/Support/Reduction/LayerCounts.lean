@@ -4,7 +4,11 @@ Source: paper/idla-cylinder-gff.tex, tex:1385-1396,1440-1453.
 Every duplicate remains a separate list entry. Finite counts
 refer to actual occupied extensions and actual mobile-particle lists.
 -/
-import IdlaCyl.Support.Reduction.PauseAccounting
+module
+
+public import IdlaCyl.Support.Reduction.PauseAccounting
+
+@[expose] public section
 
 attribute [local instance] Classical.propDecidable
 

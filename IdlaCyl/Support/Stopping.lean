@@ -5,8 +5,12 @@ apply to `exitTime'`, which is finite only a.s.; the truncation plus dominated
 convergence is done once, here, instead of being hidden in an inapplicable
 `Prop` binder.
 -/
-import IdlaCyl.Support.Canonical
-import Mathlib.Probability.Martingale.OptionalStopping
+module
+
+public import IdlaCyl.Support.Canonical
+public import Mathlib.Probability.Martingale.OptionalStopping
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

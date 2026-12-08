@@ -19,9 +19,13 @@ We prove it by pushing the invariance through the canonical construction:
 `Measure.infinitePi_map_pi`.  The horizontal-invariance corollary for the law of
 the cluster is recorded at the end.
 -/
-import IdlaCyl.Support.CanonicalIdla
-import IdlaCyl.Support.FirstHit
-import IdlaCyl.Support.CanonicalMeas
+module
+
+public import IdlaCyl.Support.CanonicalIdla
+public import IdlaCyl.Support.FirstHit
+public import IdlaCyl.Support.CanonicalMeas
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal
@@ -94,7 +98,6 @@ theorem idlaMeasure_map_transportTraj (σ : B.graph ≃g B.graph) :
   rw [Measure.infinitePi_map_pi (μ := fun _ : ℕ => walkLawUniform B)
     (f := fun _ : ℕ => walkTransport B σ) (fun _ => walkTransport_measurable B σ)]
   simp_rw [walkLawUniform_map B σ]
-
 
 /-! ### Pathwise equivariance of the canonical cluster and the horizontal-invariance corollary -/
 

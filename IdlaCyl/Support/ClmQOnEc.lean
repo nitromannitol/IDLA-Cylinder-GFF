@@ -37,9 +37,13 @@ Note.  A bound `𝔼(Q_N 1_{E^c}) ≤ C · P(E^c)` with a *constant* `C` is fals
 annulus `E_j \ E_{j-1}` by `qN_psiExt_le_at_height` at `h_j` before multiplying
 by the height tail.
 -/
-import IdlaCyl.Support.ClmQWFinal
-import IdlaCyl.Support.CanonicalApriori
-import IdlaCyl.Support.CanonicalShape
+module
+
+public import IdlaCyl.Support.ClmQWFinal
+public import IdlaCyl.Support.CanonicalApriori
+public import IdlaCyl.Support.CanonicalShape
+
+@[expose] public section
 
 namespace IdlaCyl
 
@@ -85,7 +89,6 @@ theorem qN_le_slabUpTo (a : ℕ → ℝ) (ha : 0 ≤ a B.card) (T : ℕ) (ψ : S
       rw [mem_R] at hR
       exact_mod_cast hR
   · intro p _ _; exact sq_nonneg _
-
 
 /-- The paper's slab up to height `h`: `R_h \ R_0 = V_N × {1, …, h}`, as a `Finset`. -/
 noncomputable def slabUpToFinset (h : ℤ) : Finset (Site B) :=

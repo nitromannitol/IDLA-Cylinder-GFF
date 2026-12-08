@@ -13,8 +13,12 @@ closed form and proves the limit `σ²(φ)`.
 The analytic content is isolated in `tendsto_one_sub_exp_div` and
 `tendsto_varianceFactor`.
 -/
-import IdlaCyl.Support.SpectralLimit
-import IdlaCyl.Support.DiscreteVariance
+module
+
+public import IdlaCyl.Support.SpectralLimit
+public import IdlaCyl.Support.DiscreteVariance
+
+@[expose] public section
 
 namespace IdlaCyl
 

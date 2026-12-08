@@ -40,11 +40,15 @@ Two inputs remain isolated, and neither is currently discharged by the library:
 
 Everything is on the canonical carrier; no `Driver`/`driverLaw`/`cluster`.
 -/
-import IdlaCyl.Support.PrInnerSupport
-import IdlaCyl.Support.Stopped
-import IdlaCyl.Support.HarmonicStoppedMass
-import Mathlib.Probability.Martingale.Basic
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+module
+
+public import IdlaCyl.Support.PrInnerSupport
+public import IdlaCyl.Support.Stopped
+public import IdlaCyl.Support.HarmonicStoppedMass
+public import Mathlib.Probability.Martingale.Basic
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+
+@[expose] public section
 
 namespace IdlaCyl
 

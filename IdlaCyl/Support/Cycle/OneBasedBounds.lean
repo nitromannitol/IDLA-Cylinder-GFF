@@ -1,4 +1,8 @@
-import IdlaCyl.Support.Cycle.Ordering
+module
+
+public import IdlaCyl.Support.Cycle.Ordering
+
+@[expose] public section
 
 /-!
 # Bounds for the one-based cycle eigenvalue order

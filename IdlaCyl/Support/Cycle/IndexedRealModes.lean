@@ -1,6 +1,10 @@
-import IdlaCyl.Support.Cycle.ModeIndex
-import IdlaCyl.Support.Cycle.ExceptionalOrthogonality
-import IdlaCyl.Support.Cycle.SineOrthogonality
+module
+
+public import IdlaCyl.Support.Cycle.ModeIndex
+public import IdlaCyl.Support.Cycle.ExceptionalOrthogonality
+public import IdlaCyl.Support.Cycle.SineOrthogonality
+
+@[expose] public section
 
 /-! # Explicit real modes on a finite cycle -/
 

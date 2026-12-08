@@ -11,8 +11,12 @@ analytic step is the evaluation of the resulting binomial tail sum
 
 Everything is on the canonical carrier; no `Driver`/`driverLaw`/`cluster`.
 -/
-import IdlaCyl.Support.CanonicalApriori
-import Mathlib.Analysis.SpecialFunctions.Stirling
+module
+
+public import IdlaCyl.Support.CanonicalApriori
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+
+@[expose] public section
 
 namespace IdlaCyl
 

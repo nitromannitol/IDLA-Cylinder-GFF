@@ -4,8 +4,12 @@ Source: paper/idla-cylinder-gff.tex, tex:1385-1396,1440-1453.
 Extra seed sites are allowed in the generic step; the initial
 flat experiment has none above its current stopping layer.
 -/
-import IdlaCyl.Support.Reduction.LayeredFilling
-import IdlaCyl.Support.Reduction.PauseAccounting
+module
+
+public import IdlaCyl.Support.Reduction.LayeredFilling
+public import IdlaCyl.Support.Reduction.PauseAccounting
+
+@[expose] public section
 
 namespace IdlaCyl.Reduction
 

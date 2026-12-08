@@ -9,8 +9,12 @@ states the bound for every enumeration `σ` of the N·m releases. The constants 
 `balancedIndex` law by `balancedLaw_cluster_order_invariant`
 (`IdlaCyl/Support/Outer/BalancedReleaseOrder.lean`).
 -/
-import IdlaCyl.Frozen.LeReleasedV2
-import IdlaCyl.Support.Outer.BalancedReleaseOrder
+module
+
+public import IdlaCyl.Frozen.LeReleasedV2
+public import IdlaCyl.Support.Outer.BalancedReleaseOrder
+
+@[expose] public section
 
 namespace IdlaCyl.Frozen
 

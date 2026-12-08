@@ -5,7 +5,11 @@ Source: paper/idla-cylinder-gff.tex, tex:1445-1453; consumer tex:1136.
 These are scalar inequalities for a finite union bound. They do not supply
 couplings or assert any stochastic event estimate.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace IdlaCyl.Reduction
 

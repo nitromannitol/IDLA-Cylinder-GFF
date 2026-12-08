@@ -15,7 +15,11 @@ The cluster-level propositions (`AbelianPerm`, `AbelianMono`,
 because they mention `clusterFrom`/`TrajSeq`, which are built in
 `IdlaCyl/Support/CanonicalIdla.lean`.
 -/
-import IdlaCyl.Support.Canonical
+module
+
+public import IdlaCyl.Support.Canonical
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

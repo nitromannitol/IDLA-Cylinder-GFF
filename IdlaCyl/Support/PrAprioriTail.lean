@@ -19,8 +19,12 @@ enters; its canonical one-step form is
 `IdlaCyl.condExp_settleSite_level_le_layerCount` (`Support/PrAprioriSupport.lean`).
 
 -/
-import IdlaCyl.Support.CanonicalIdla
-import IdlaCyl.Support.BinomialBound
+module
+
+public import IdlaCyl.Support.CanonicalIdla
+public import IdlaCyl.Support.BinomialBound
+
+@[expose] public section
 
 namespace IdlaCyl
 

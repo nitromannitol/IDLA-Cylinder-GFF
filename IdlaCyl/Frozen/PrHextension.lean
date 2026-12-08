@@ -16,11 +16,15 @@
   tex:716-723
 -/
 
-import IdlaCyl.Support.Base
-import IdlaCyl.Support.Cylinder
-import IdlaCyl.Support.Spectral
-import IdlaCyl.Support.HarmonicExtension
-import IdlaCyl.Support.HarmonicIntegral
+module
+
+public import IdlaCyl.Support.Base
+public import IdlaCyl.Support.Cylinder
+public import IdlaCyl.Support.Spectral
+public import IdlaCyl.Support.HarmonicExtension
+public import IdlaCyl.Support.HarmonicIntegral
+
+@[expose] public section
 
 namespace IdlaCyl.Frozen
 

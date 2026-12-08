@@ -4,8 +4,12 @@ Source: paper/idla-cylinder-gff.tex, tex:268-280 (th:max_fluct), proved outright
 coefficient, which suffices (ledger/ERRATA.md E18), and Silvestri's Proposition 2, which is proved
 (`IdlaCyl/External/Discharge/Silvestri.lean`).
 -/
-import IdlaCyl.Frozen.MaxFluctV2
-import IdlaCyl.External.Discharge.Silvestri
+module
+
+public import IdlaCyl.Frozen.MaxFluctV2
+public import IdlaCyl.External.Discharge.Silvestri
+
+@[expose] public section
 
 namespace IdlaCyl.Frozen
 

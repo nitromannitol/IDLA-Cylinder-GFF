@@ -9,8 +9,12 @@ exactly such a set.  The unbounded-`S` hypothesis `hint_zero` of
 `condExp_settleSite_eq_zero` is not the honest interface; this file supplies the
 height cap it needs.
 -/
-import IdlaCyl.Support.CanonicalIdla
-import IdlaCyl.Support.CanonicalGrowth
+module
+
+public import IdlaCyl.Support.CanonicalIdla
+public import IdlaCyl.Support.CanonicalGrowth
+
+@[expose] public section
 
 namespace IdlaCyl
 

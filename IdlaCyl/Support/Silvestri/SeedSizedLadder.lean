@@ -1,6 +1,10 @@
-import IdlaCyl.Support.Silvestri.PairLaw
-import IdlaCyl.Support.Silvestri.BlockPairEnd
-import IdlaCyl.Support.Silvestri.UniformBudget
+module
+
+public import IdlaCyl.Support.Silvestri.PairLaw
+public import IdlaCyl.Support.Silvestri.BlockPairEnd
+public import IdlaCyl.Support.Silvestri.UniformBudget
+
+@[expose] public section
 
 /-!
 # Silvestri's Proposition 2 on every manuscript base

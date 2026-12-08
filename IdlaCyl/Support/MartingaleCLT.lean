@@ -8,9 +8,13 @@ literature and carried here as a `def … : Prop` — never as an axiom or a
 `TendstoInDistribution` and `gaussianReal`, so a downstream consumer cannot satisfy it by
 instantiating the notions with `fun _ _ => False`.
 -/
-import IdlaCyl.Support.Martingale
-import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
-import Mathlib.Probability.Distributions.Gaussian.Real
+module
+
+public import IdlaCyl.Support.Martingale
+public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
+public import Mathlib.Probability.Distributions.Gaussian.Real
+
+@[expose] public section
 
 namespace IdlaCyl
 

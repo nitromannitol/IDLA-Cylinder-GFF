@@ -3,8 +3,12 @@ The sharp lower tail of the stopped score and the block filling it gives with `e
 Source: paper/idla-cylinder-gff.tex, tex:1194-1251 (the lower tail of the stopped score and the
 block filling of the stopped cluster).
 -/
-import IdlaCyl.Support.PrInnerStopped.BoundaryMeasure
-import IdlaCyl.Support.PrInnerStopped.Martingale
+module
+
+public import IdlaCyl.Support.PrInnerStopped.BoundaryMeasure
+public import IdlaCyl.Support.PrInnerStopped.Martingale
+
+@[expose] public section
 
 /-!
 # The sharp lower tail of the stopped score

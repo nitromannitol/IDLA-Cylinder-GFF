@@ -1,4 +1,8 @@
-import IdlaCyl.Support.Cycle.CosineOrthogonality
+module
+
+public import IdlaCyl.Support.Cycle.CosineOrthogonality
+
+@[expose] public section
 
 /-! # Sine orthogonality on a cycle -/
 

@@ -22,8 +22,12 @@ The two ingredients are:
 law `IdlaCyl.condExp_settleSite_eq_integral` into the per-level form of the
 recurrence.
 -/
-import IdlaCyl.Support.CondDistrib
-import IdlaCyl.Support.ExitIntegral
+module
+
+public import IdlaCyl.Support.CondDistrib
+public import IdlaCyl.Support.ExitIntegral
+
+@[expose] public section
 
 namespace IdlaCyl
 

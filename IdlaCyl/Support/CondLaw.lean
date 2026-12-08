@@ -18,8 +18,12 @@ full `TrajSeq`).  No conditional expectation is taken here; the conditional law
 of the next settle site is obtained by disintegrating this independence against
 the law of `ω k`.
 -/
-import IdlaCyl.Support.Independence
-import Mathlib.Probability.Independence.Basic
+module
+
+public import IdlaCyl.Support.Independence
+public import Mathlib.Probability.Independence.Basic
+
+@[expose] public section
 
 namespace IdlaCyl
 

@@ -1,5 +1,9 @@
-import IdlaCyl.Support.CanonicalExchange
-import IdlaCyl.Support.FirstHit
+module
+
+public import IdlaCyl.Support.CanonicalExchange
+public import IdlaCyl.Support.FirstHit
+
+@[expose] public section
 
 set_option autoImplicit false
 

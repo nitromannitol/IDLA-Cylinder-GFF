@@ -8,7 +8,11 @@ The thresholds in part (b) depend only on the lower exponent bound. Applying
 these common thresholds to a base-graph family gives the eventual estimate
 for the varying exponents and times of Remark 2.3.
 -/
-import IdlaCyl.Support.AprioriFinal
+module
+
+public import IdlaCyl.Support.AprioriFinal
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -90,7 +94,6 @@ theorem pr_apriori_part_b_uniform
   exact hmain.trans (ENNReal.ofReal_le_ofReal
     (arith_bound β hβexp B.card hcard
       (β * (T : ℝ) / (B.card : ℝ)) hlogN hK))
-
 
 /- Remark 2.3: tex:657-669. The graph family is standing data; the
 source inputs are ordered β₀, β_N, T_N. No condition is imposed at N = 0.

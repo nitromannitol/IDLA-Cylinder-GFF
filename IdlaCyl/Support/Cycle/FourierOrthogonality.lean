@@ -1,4 +1,8 @@
-import IdlaCyl.Support.Cycle.Spectrum
+module
+
+public import IdlaCyl.Support.Cycle.Spectrum
+
+@[expose] public section
 
 /-! # Finite Fourier orthogonality on a cycle -/
 

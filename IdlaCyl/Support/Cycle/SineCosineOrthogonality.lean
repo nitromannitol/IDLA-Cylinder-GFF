@@ -1,4 +1,8 @@
-import IdlaCyl.Support.Cycle.FourierOrthogonality
+module
+
+public import IdlaCyl.Support.Cycle.FourierOrthogonality
+
+@[expose] public section
 
 /-! # Mixed sine and cosine orthogonality on a cycle -/
 
