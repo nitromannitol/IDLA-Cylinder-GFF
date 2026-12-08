@@ -42,7 +42,8 @@ AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
 
 
 def imports(text: str) -> list[str]:
-    return [line.split()[1] for line in text.splitlines() if line.startswith("import ")]
+    return [line.split()[-1] for line in text.splitlines()
+            if line.startswith(("import ", "public import "))]
 
 
 def block(text: str, where: str, fails: list[str]) -> str | None:
@@ -139,11 +140,11 @@ def check() -> list[str]:
 # replacement would change the elaborated definitions that the comparator certifies, so the files stay
 # byte-identical (decision of 2026-11-29) and these ten warnings are known.  Nothing else is allowed.
 KNOWN_STYLE_WARNINGS = frozenset({
-    ("IdlaCylAudit/SolutionBasic.lean", 139, 4), ("IdlaCylAudit/SolutionBasic.lean", 683, 2),
-    ("IdlaCylAudit/MaxFluct/Challenge.lean", 151, 4), ("IdlaCylAudit/MaxFluct/Challenge.lean", 695, 2),
-    ("IdlaCylAudit/GFF/Challenge.lean", 151, 4), ("IdlaCylAudit/GFF/Challenge.lean", 695, 2),
-    ("IdlaCylAudit/Cycle/Challenge.lean", 150, 4), ("IdlaCylAudit/Cycle/Challenge.lean", 694, 2),
-    ("IdlaCylAudit/Torus/Challenge.lean", 150, 4), ("IdlaCylAudit/Torus/Challenge.lean", 694, 2),
+    ("IdlaCylAudit/SolutionBasic.lean", 143, 4), ("IdlaCylAudit/SolutionBasic.lean", 687, 2),
+    ("IdlaCylAudit/MaxFluct/Challenge.lean", 155, 4), ("IdlaCylAudit/MaxFluct/Challenge.lean", 699, 2),
+    ("IdlaCylAudit/GFF/Challenge.lean", 155, 4), ("IdlaCylAudit/GFF/Challenge.lean", 699, 2),
+    ("IdlaCylAudit/Cycle/Challenge.lean", 154, 4), ("IdlaCylAudit/Cycle/Challenge.lean", 698, 2),
+    ("IdlaCylAudit/Torus/Challenge.lean", 154, 4), ("IdlaCylAudit/Torus/Challenge.lean", 698, 2),
 })
 STYLE_RE = re.compile(r"^warning: (IdlaCylAudit/[A-Za-z/]+\.lean):(\d+):(\d+): Try this:\s*$")
 
