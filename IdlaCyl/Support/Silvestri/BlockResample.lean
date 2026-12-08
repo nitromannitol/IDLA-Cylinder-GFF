@@ -227,6 +227,7 @@ theorem reassemble_self (p : Site B) (c : Block B)
   rw [hw]
   exact assemble_skel_hors p (c : List (Site B)) hc
 
+
 /-- The skeleton of a rebuilt block is the skeleton of the original block. -/
 theorem skel_reassemble (p : Site B) (c : Block B) {s : ℕ} (w : Fin s → B.V) :
     skel p (reassemble B p c w : List (Site B)) = skel p (c : List (Site B)) := by

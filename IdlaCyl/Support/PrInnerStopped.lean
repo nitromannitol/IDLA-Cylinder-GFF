@@ -10,4 +10,3 @@ public import IdlaCyl.Support.PrInnerStopped.Composition
 public import IdlaCyl.Support.PrInnerStopped.Nonvacuity
 
 @[expose] public section
-

@@ -116,6 +116,7 @@ theorem outerStackWalk_prefix_unused (B : Base) (p : Site B) (f : ℕ → Site B
       exact hp ((outerStackWalk_prefix_iff B p r n f).mp hr).1
     rw [heq, Set.empty_inter, measure_empty, zero_mul]
 
+
 example (B : Base) :
     (outerStackLaw B).map (outerUnused B (fun _ => 1)) = outerStackLaw B :=
   outerUnused_law B (fun _ => 1)

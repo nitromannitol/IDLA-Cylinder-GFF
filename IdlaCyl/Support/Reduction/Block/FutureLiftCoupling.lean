@@ -144,6 +144,7 @@ theorem futurePair_splice (B : Base) (k : ℕ) :
 
 section SplitInfinitePi
 
+
 variable {X : Type*} [MeasurableSpace X]
 
 /-- Concatenate a finite prefix and an infinite tail. -/

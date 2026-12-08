@@ -197,6 +197,7 @@ theorem fst_getLast_assemble (τ : List ℤ) : ∀ (p : Site B) (ws : List B.V),
       have := ih (p.1, p.2 + d) ws hws'
       simpa [assemble, hd] using this
 
+
 /-! ### Weights -/
 
 /-- A list read at an index inside its length does not depend on the default value. -/

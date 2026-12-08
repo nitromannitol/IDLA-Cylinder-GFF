@@ -159,6 +159,7 @@ private theorem two_release_abelian (route : Routing V) (A : Set V) (p q : V)
   simp only [Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff]
   split_ifs at hy <;> simp_all
 
+
 /-- Two initially empty sites on a two-site carrier give a concrete finite certificate. -/
 example : (∅ : Set (Fin 2)) ∪ {(0 : Fin 2), (1 : Fin 2)} =
     (∅ : Set (Fin 2)) ∪ {(1 : Fin 2), (0 : Fin 2)} := by
@@ -259,6 +260,7 @@ private def liftRelease (B : Base) (D : Finset (Site B)) (d₀ : ↥D)
     change (encodeSite B D d₀ (X n)).val ∉ A
     rw [encodeSite_val B D d₀ _ (hD n le_rfl)]
     exact hfinish
+
 
 private theorem run_visits (B : Base) (u : Site B → ℕ) (X : ℕ → Site B)
     (n : ℕ) (x : Site B) :

@@ -41,6 +41,7 @@ theorem measurable_ghostSplicePath (B : Base) :
   · simp only [ite_eq_right hn]
     exact (measurable_pi_apply (n - k)).comp measurable_snd
 
+
 theorem measurable_ghostExitIndex (B : Base) (S : Set (Site B)) :
     Measurable (fun X : ℕ → Site B => WithTop.untopA (exitTime' B S X)) := by
   have hu : Adapted

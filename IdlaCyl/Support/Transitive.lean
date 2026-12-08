@@ -99,6 +99,7 @@ theorem idlaMeasure_map_transportTraj (σ : B.graph ≃g B.graph) :
     (f := fun _ : ℕ => walkTransport B σ) (fun _ => walkTransport_measurable B σ)]
   simp_rw [walkLawUniform_map B σ]
 
+
 /-! ### Pathwise equivariance of the canonical cluster and the horizontal-invariance corollary -/
 
 theorem exitTime'_eq_top_iff' (S : Set (Site B)) (X : ℕ → Site B) :

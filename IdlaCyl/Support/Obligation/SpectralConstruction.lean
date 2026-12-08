@@ -119,6 +119,7 @@ theorem spectralData_exists_of_vec_inner (B : Base) (i j : Fin (B.card - 1)) :
       (spectralData_exists_of_finrank B)).orthonormal i j
   simpa [specVec, Submodule.coe_inner] using h
 
+
 theorem spectralData_exists_of_vec_sum_zero (B : Base) (i : Fin (B.card - 1)) :
     ∑ x, WithLp.ofLp (specVec B i) x = 0 :=
   (spectralData_exists_of_mem_W B _).mp (spectralData_exists_of_vec_mem B i)
@@ -190,6 +191,7 @@ theorem spectralData_exists_of_ev_lt_one (B : Base)
     (i : Fin (B.card - 1)) : specEv B i < 1 :=
   lt_of_le_of_ne (spectralData_exists_of_ev_le_one B hle i)
     (spectralData_exists_of_ev_ne_one B hfix i)
+
 
 /-! ### Re-indexing to the paper's `1 ≤ k ≤ N` -/
 
@@ -266,6 +268,7 @@ theorem spectralData_exists_of_orth_idx_idx (B : Base)
     · intro h; ext; omega
     · intro h; rw [h]
   simp only [this]
+
 
 /-! ### Assembly -/
 

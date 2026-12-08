@@ -84,6 +84,7 @@ theorem addWalk_commute_measurable (B : Base) (a : ℤ) (F : Finset (Site B)) :
       (addWalk B (addWalk B (R B (a : ℝ) ∪ (F : Set (Site B))) XY.2) XY.1)) :=
   measurable_addWalk_orders B _
 
+
 example (B : Base) (a : ℤ) (F : Finset (Site B)) (p : Site B) :
     IsProbabilityMeasure (((walkPathLaw B p).prod (walkPathLaw B p)).map
       (fun XY => clusterCode B

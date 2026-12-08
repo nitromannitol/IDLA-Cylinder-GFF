@@ -81,6 +81,7 @@ theorem idlaMeasure_map_adaptive_resumeRecord_tail (B : Base) (h : ℤ)
           (Measure.map_map (measurable_prodMk_left (x := s)) hm).symm
         _ = _ := by rw [walkLawUniform_map_resumeRecord_tail B _ h hs]
 
+
 example : (walkLawUniform PrInnerTail.K2).map
       (fun X => (resumeRecord PrInnerTail.K2 (R PrInnerTail.K2 0) X,
         resumeTail PrInnerTail.K2 (R PrInnerTail.K2 0) X)) =

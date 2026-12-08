@@ -163,6 +163,7 @@ theorem outerStack_coordinate_injective (B : Base) (f : ℕ → Site B) :
   · exact hnot i j hij hsite hcount
   · exact hnot j i hji hsite.symm hcount.symm
 
+
 /-- A fixed arrow has the required row law. -/
 theorem outerStackLaw_map_eval (B : Base) (e : Site B × ℕ) :
     (outerStackLaw B).map (fun r => r e) = cylMeasure B e.1 := by
@@ -228,6 +229,7 @@ theorem addWalk_stack_law (B : Base) (A : Set (Site B)) (p : Site B) :
   rw [← outerStackWalk_law B p,
     Measure.map_map (measurable_clusterCode_addWalk B A) (measurable_outerStackWalk B p)]
   rfl
+
 
 /-- A trajectory visiting every level exits every finite extension of a half-cylinder. -/
 theorem outer_exit_ne_top_of_hits (B : Base) (a : ℤ) (F : Finset (Site B))

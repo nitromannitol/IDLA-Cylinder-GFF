@@ -90,6 +90,7 @@ theorem qN_le_slabUpTo (a : ℕ → ℝ) (ha : 0 ≤ a B.card) (T : ℕ) (ψ : S
       exact_mod_cast hR
   · intro p _ _; exact sq_nonneg _
 
+
 /-- The paper's slab up to height `h`: `R_h \ R_0 = V_N × {1, …, h}`, as a `Finset`. -/
 noncomputable def slabUpToFinset (h : ℤ) : Finset (Site B) :=
   (Finset.univ : Finset B.V).product (Finset.Icc 1 h)

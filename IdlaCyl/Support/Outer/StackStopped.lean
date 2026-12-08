@@ -159,6 +159,7 @@ private theorem outerExitCell_remainder (B : Base) (A : Set (Site B)) (p : Site 
         simp only [outerVisits, ih (by omega), hr.2 n (by omega)]
   rw [hv _ le_rfl]
 
+
 /-- At a genuine release exit, all untouched arrows are fresh and independent of the exit site. -/
 theorem outerStack_exit_remainder_law (B : Base) (a : ℤ) (F : Finset (Site B))
     (p : Site B) :
@@ -254,6 +255,7 @@ theorem outerStack_exit_remainder_law (B : Base) (a : ℤ) (F : Finset (Site B))
   simp_rw [hpiece]
   rw [ENNReal.tsum_mul_right, ← measure_iUnion hdisj hmeas, hμS]
 
+
 /-- Two successive releases driven by one common arrow array, retaining the unused arrows. -/
 def outerStackPair (B : Base) (A : Set (Site B)) (p q : Site B) (r : OuterStacks B) :
     Set (Site B) :=
@@ -313,6 +315,7 @@ theorem outerStackPair_law (B : Base) (a : ℤ) (F : Finset (Site B)) (p q : Sit
         Measure.map_map hout ((measurable_exitSite' B A).prodMap measurable_id),
         Measure.map_id]
       rfl
+
 
 example (B : Base) (a : ℤ) (F : Finset (Site B)) (p q : Site B) :
     IsProbabilityMeasure ((outerStackLaw B).map (fun r => clusterCode B

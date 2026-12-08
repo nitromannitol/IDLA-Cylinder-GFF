@@ -8,6 +8,7 @@ public import IdlaCyl.Support.Stopping
 
 @[expose] public section
 
+
 /-!
 The spectral law of the first hit of a layer for the cylinder walk.
 

@@ -95,6 +95,7 @@ theorem pr_apriori_part_b_uniform
     (arith_bound β hβexp B.card hcard
       (β * (T : ℝ) / (B.card : ℝ)) hlogN hK))
 
+
 /- Remark 2.3: tex:657-669. The graph family is standing data; the
 source inputs are ordered β₀, β_N, T_N. No condition is imposed at N = 0.
 The size and time cutoffs, including positivity of N log N, are proved here.
