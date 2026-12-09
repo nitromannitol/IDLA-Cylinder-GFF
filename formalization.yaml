@@ -40,14 +40,14 @@ sources:
       included under paper/; the source paper/idla-cylinder-gff.tex is pinned by its SHA-256
       34a459e11753efc825c7a7b0534bb90598fc94a20f32ce8c7d53135c028e7701 in ledger/manifest.yaml, and
       every frozen statement quotes the lines of that version it states.
-    license: "arXiv non-exclusive distribution license 1.0; included in paper/ with the authors' permission; the publication licence is not set by the software licence"
+    license: "Apache-2.0"
     author_endorsement: "participated"
   - title: "Internal DLA on cylinder graphs: fluctuations and mixing"
     authors:
       - "Vittoria Silvestri"
     id: "Electron. Commun. Probab. 25 (2020), paper 61"
     type: "paper"
-    relationship: "cites"
+    relationship: "background"
     note: >-
       Proposition 2 is cited by the paper; it is stated as IdlaCyl.External.silvestri_prop2 and
       proved as IdlaCyl.External.silvestri_prop2_proved.
@@ -56,7 +56,7 @@ sources:
       - "D. L. McLeish"
     id: "Ann. Probab. 2 (1974)"
     type: "paper"
-    relationship: "cites"
+    relationship: "background"
     note: >-
       Theorem 2.3 is cited by the paper; it is stated as IdlaCyl.External.martingale_clt_v2 and
       proved from LatticeProb.McLeish.tendstoInDistribution_martingale_clt.

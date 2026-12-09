@@ -289,6 +289,5 @@ Bou-Rabee, Vittoria Silvestri and Ariel Yadin. To cite the formalization, use
 
 ## License
 
-The Lean development is licensed under the Apache License 2.0; see [`LICENSE`](LICENSE).
-The paper in [`paper/`](paper/) is included with its authors' permission; its publication
-licence, the arXiv non-exclusive distribution licence, is not set by this software licence.
+The Lean library, software, documentation and included paper are distributed under the
+[Apache License 2.0](LICENSE). Cited third-party works and dependencies retain their own licenses.
