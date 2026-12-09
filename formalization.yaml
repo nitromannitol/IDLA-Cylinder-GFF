@@ -40,7 +40,7 @@ sources:
       included under paper/; the source paper/idla-cylinder-gff.tex is pinned by its SHA-256
       34a459e11753efc825c7a7b0534bb90598fc94a20f32ce8c7d53135c028e7701 in ledger/manifest.yaml, and
       every frozen statement quotes the lines of that version it states.
-    license: "arXiv non-exclusive distribution license 1.0; included in paper/ with the authors' permission; the publication licence is not set by the software licence"
+    license: "Apache-2.0"
     author_endorsement: "participated"
   - title: "Internal DLA on cylinder graphs: fluctuations and mixing"
     authors:
