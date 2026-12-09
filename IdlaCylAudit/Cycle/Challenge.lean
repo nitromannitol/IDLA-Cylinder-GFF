@@ -218,6 +218,7 @@ weights are the paper's kernel `cylKernel` (`tex:246-255`). -/
 noncomputable def cylMeasure (p : Site B) : Measure (Site B) :=
   Measure.sum (fun q : Site B => ENNReal.ofReal (cylKernel B p q) • Measure.dirac q)
 
+set_option backward.proofsInPublic true in
 /-- Each row of `cylKernel` sums to one (`tex:246-255`): the vertical branch
 contributes `1/4 + 1/4 = 1/2`, and the horizontal branch contributes
 `(1/2) ∑_{x'} P_N(x,x') = 1/2` by `Base.P_row_sum`.  Equivalently, `cylMeasure`
@@ -591,6 +592,7 @@ lemma normSq_single (d : ℕ) (i : Fin d) (a : ℤ) :
   simp only [normSq, Pi.single_apply, apply_ite (fun z : ℤ => z.natAbs ^ 2),
     Int.natAbs_zero, zero_pow (by omega : 2 ≠ 0), Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
+set_option backward.proofsInPublic true in
 lemma latticeBall_card_unbounded (d : ℕ) (hd : 1 ≤ d) (k : ℕ) :
     ∃ R, k ≤ (latticeBall d R).card := by
   let i : Fin d := ⟨0, hd⟩
