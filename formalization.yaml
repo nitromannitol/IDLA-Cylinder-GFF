@@ -47,7 +47,7 @@ sources:
       - "Vittoria Silvestri"
     id: "Electron. Commun. Probab. 25 (2020), paper 61"
     type: "paper"
-    relationship: "cites"
+    relationship: "background"
     note: >-
       Proposition 2 is cited by the paper; it is stated as IdlaCyl.External.silvestri_prop2 and
       proved as IdlaCyl.External.silvestri_prop2_proved.
@@ -56,7 +56,7 @@ sources:
       - "D. L. McLeish"
     id: "Ann. Probab. 2 (1974)"
     type: "paper"
-    relationship: "cites"
+    relationship: "background"
     note: >-
       Theorem 2.3 is cited by the paper; it is stated as IdlaCyl.External.martingale_clt_v2 and
       proved from LatticeProb.McLeish.tendstoInDistribution_martingale_clt.
