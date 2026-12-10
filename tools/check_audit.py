@@ -140,11 +140,11 @@ def check() -> list[str]:
 # replacement would change the elaborated definitions that the comparator certifies, so the files stay
 # byte-identical (decision of 2026-11-29) and these ten warnings are known.  Nothing else is allowed.
 KNOWN_STYLE_WARNINGS = frozenset({
-    ("IdlaCylAudit/SolutionBasic.lean", 143, 4), ("IdlaCylAudit/SolutionBasic.lean", 687, 2),
-    ("IdlaCylAudit/MaxFluct/Challenge.lean", 155, 4), ("IdlaCylAudit/MaxFluct/Challenge.lean", 699, 2),
-    ("IdlaCylAudit/GFF/Challenge.lean", 155, 4), ("IdlaCylAudit/GFF/Challenge.lean", 699, 2),
-    ("IdlaCylAudit/Cycle/Challenge.lean", 154, 4), ("IdlaCylAudit/Cycle/Challenge.lean", 698, 2),
-    ("IdlaCylAudit/Torus/Challenge.lean", 154, 4), ("IdlaCylAudit/Torus/Challenge.lean", 698, 2),
+    ("IdlaCylAudit/SolutionBasic.lean", 145, 4), ("IdlaCylAudit/SolutionBasic.lean", 692, 2),
+    ("IdlaCylAudit/MaxFluct/Challenge.lean", 157, 4), ("IdlaCylAudit/MaxFluct/Challenge.lean", 704, 2),
+    ("IdlaCylAudit/GFF/Challenge.lean", 157, 4), ("IdlaCylAudit/GFF/Challenge.lean", 704, 2),
+    ("IdlaCylAudit/Cycle/Challenge.lean", 156, 4), ("IdlaCylAudit/Cycle/Challenge.lean", 703, 2),
+    ("IdlaCylAudit/Torus/Challenge.lean", 156, 4), ("IdlaCylAudit/Torus/Challenge.lean", 703, 2),
 })
 STYLE_RE = re.compile(r"^warning: (IdlaCylAudit/[A-Za-z/]+\.lean):(\d+):(\d+): Try this:\s*$")
 
