@@ -62,7 +62,7 @@ theorem degree_eq (x : B.V) : B.graph.degree x = B.deg := by
   have h := SimpleGraph.Iso.degree_eq σ x
   rw [hσ] at h
   unfold deg
-  omega
+  linarith
 
 /-- The degree is positive: a connected graph on at least two vertices has no
 isolated vertex.  Needed before `1/(2d)` is anything but a junk value. -/
@@ -97,17 +97,17 @@ theorem P_row_sum (x : B.V) : ∑ x' : B.V, B.P x x' = 1 := by
       ∑ x' : B.V, B.P x x'
         = ∑ x' ∈ B.graph.neighborFinset x, B.P x x' + B.P x x := by
     rw [← Finset.sum_subset (Finset.subset_univ (insert x (B.graph.neighborFinset x)))]
-    · rw [Finset.sum_insert (by simp [SimpleGraph.mem_neighborFinset])]
+    · rw [Finset.sum_insert (by simp [(SimpleGraph.mem_neighborFinset)])]
       ring
     · intro y _ hy
-      simp only [Finset.mem_insert, SimpleGraph.mem_neighborFinset, not_or] at hy
+      simp only [(Finset.mem_insert), (SimpleGraph.mem_neighborFinset), (not_or)] at hy
       unfold P
       simp [hy.2, Ne.symm hy.1]
   have hnb : ∑ x' ∈ B.graph.neighborFinset x, B.P x x'
       = (B.deg : ℝ) * (1 / (2 * B.deg)) := by
     rw [Finset.sum_congr rfl (fun y hy => ?_), Finset.sum_const, nsmul_eq_mul,
       SimpleGraph.card_neighborFinset_eq_degree, B.degree_eq]
-    · simp [SimpleGraph.mem_neighborFinset] at hy
+    · simp [(SimpleGraph.mem_neighborFinset)] at hy
       unfold P
       simp [hy]
   have hd : (B.deg : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr B.deg_pos.ne'
@@ -122,6 +122,7 @@ end IdlaCylAudit
 /-! ### From `IdlaCyl/Support/CycleBase.lean` -/
 namespace IdlaCylAudit
 open SimpleGraph
+set_option backward.proofsInPublic true in
 /-- The rotation `x ↦ x + c` of `Fin N` as a graph automorphism of the cycle `cycleGraph N`.
 Adjacency is `u - v = 1 ∨ v - u = 1`, and this is invariant under a common translation. -/
 def cycleRot {N : ℕ} [NeZero N] (c : Fin N) : cycleGraph N ≃g cycleGraph N where
@@ -130,6 +131,7 @@ def cycleRot {N : ℕ} [NeZero N] (c : Fin N) : cycleGraph N ≃g cycleGraph N w
     intro u v
     simp only [Equiv.coe_addRight, cycleGraph_adj', add_sub_add_right_eq_sub]
 
+set_option backward.proofsInPublic true in
 /-- The cycle base `ℤ_N` for `N ≥ 3` (`tex:474-475`): finite, connected, vertex-transitive, with
 `N` vertices. The paper's `N ≥ 2` is narrowed to `N ≥ 3`, as explained in the header. -/
 def cycleBase (N : ℕ) (hN : 3 ≤ N) : Base where
@@ -207,7 +209,6 @@ weights are the paper's kernel `cylKernel` (`tex:246-255`). -/
 noncomputable def cylMeasure (p : Site B) : Measure (Site B) :=
   Measure.sum (fun q : Site B => ENNReal.ofReal (cylKernel B p q) • Measure.dirac q)
 
-set_option backward.proofsInPublic true in
 /-- Each row of `cylKernel` sums to one (`tex:246-255`): the vertical branch
 contributes `1/4 + 1/4 = 1/2`, and the horizontal branch contributes
 `(1/2) ∑_{x'} P_N(x,x') = 1/2` by `Base.P_row_sum`.  Equivalently, `cylMeasure`
@@ -226,15 +227,17 @@ theorem cylMeasure_isProbability (p : Site B) : IsProbabilityMeasure (cylMeasure
   have hzero : ∀ q ∉ (Finset.univ ×ˢ ({p.2 - 1, p.2, p.2 + 1} : Finset ℤ) : Finset (Site B)),
       ENNReal.ofReal (cylKernel B p q) = 0 := by
     intro q hq
-    simp only [Finset.mem_product, Finset.mem_univ, true_and, Finset.mem_insert,
-      Finset.mem_singleton, not_or] at hq
+    simp only [(Finset.mem_product), (Finset.mem_univ), true_and, (Finset.mem_insert),
+      (Finset.mem_singleton), (not_or)] at hq
     obtain ⟨hq1, hq2, hq3⟩ := hq
     have hk0 : cylKernel B p q = 0 := by
       unfold cylKernel
       split_ifs with h1 h2
       · exfalso
         obtain ⟨-, h1'⟩ := h1
-        rcases Int.natAbs_eq (p.2 - q.2) with hd | hd <;> rw [h1'] at hd <;> omega
+        rcases Int.natAbs_eq (p.2 - q.2) with hd | hd <;> rw [h1'] at hd
+        · exact hq1 (by push_cast at hd; linarith)
+        · exact hq3 (by push_cast at hd; linarith)
       · exact absurd h2.symm hq2
       · rfl
     rw [hk0, ENNReal.ofReal_zero]
@@ -245,17 +248,17 @@ theorem cylMeasure_isProbability (p : Site B) : IsProbabilityMeasure (cylMeasure
         = cylKernel B p (x, p.2 - 1) + cylKernel B p (x, p.2) + cylKernel B p (x, p.2 + 1) := by
       intro x
       have h1 : p.2 - 1 ∉ ({p.2, p.2 + 1} : Finset ℤ) := by
-        simp only [Finset.mem_insert, Finset.mem_singleton]
-        omega
+        simp only [(Finset.mem_insert), (Finset.mem_singleton)]
+        rintro (h | h) <;> linarith
       have h2 : p.2 ∉ ({p.2 + 1} : Finset ℤ) := by
-        simp only [Finset.mem_singleton]
-        omega
+        simp only [(Finset.mem_singleton)]
+        exact fun h => by linarith
       rw [Finset.sum_insert h1, Finset.sum_insert h2, Finset.sum_singleton]
       ring
     have hbot : ∀ x : B.V, cylKernel B p (x, p.2 - 1) = if p.1 = x then (1 / 4 : ℝ) else 0 := by
       intro x
       unfold cylKernel
-      have hne : p.2 ≠ p.2 - 1 := by omega
+      have hne : p.2 ≠ p.2 - 1 := fun h => by linarith
       simp [hne]
     have hmid : ∀ x : B.V, cylKernel B p (x, p.2) = (1 / 2) * B.P p.1 x := by
       intro x
@@ -264,7 +267,7 @@ theorem cylMeasure_isProbability (p : Site B) : IsProbabilityMeasure (cylMeasure
     have htop : ∀ x : B.V, cylKernel B p (x, p.2 + 1) = if p.1 = x then (1 / 4 : ℝ) else 0 := by
       intro x
       unfold cylKernel
-      have hne : p.2 ≠ p.2 + 1 := by omega
+      have hne : p.2 ≠ p.2 + 1 := fun h => by linarith
       simp [hne]
     simp_rw [hT, hbot, hmid, htop]
     rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
@@ -524,6 +527,7 @@ namespace IdlaCylAudit
 open Filter
 open scoped Topology
 namespace CycleSpectrum
+set_option backward.proofsInPublic true in
 /-- The connected two-vertex base used at the finite prefix of `Setup`. -/
 def pairBase : Base where
   V := Fin 2
@@ -557,7 +561,7 @@ lemma coord_natAbs_le (d R : ℕ) (m : Fin d → ℤ) (hm : normSq d m ≤ R) (i
   have hi : (m i).natAbs ^ 2 ≤ normSq d m := by
     unfold normSq
     exact Finset.single_le_sum (fun j _ => Nat.zero_le ((m j).natAbs ^ 2)) (Finset.mem_univ i)
-  have hsq : (m i).natAbs ≤ (m i).natAbs ^ 2 := Nat.le_self_pow (by omega) _
+  have hsq : (m i).natAbs ≤ (m i).natAbs ^ 2 := Nat.le_self_pow two_ne_zero _
   exact hsq.trans (hi.trans hm)
 
 /-- The complete finite sublevel set of the lattice norm; the box is only an implementation. -/
@@ -579,9 +583,8 @@ lemma mem_latticeBall (d R : ℕ) (m : Fin d → ℤ) :
 lemma normSq_single (d : ℕ) (i : Fin d) (a : ℤ) :
     normSq d (Pi.single i a) = a.natAbs ^ 2 := by
   simp only [normSq, Pi.single_apply, apply_ite (fun z : ℤ => z.natAbs ^ 2),
-    Int.natAbs_zero, zero_pow (by omega : 2 ≠ 0), Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    Int.natAbs_zero, zero_pow (by norm_num : 2 ≠ 0), Finset.sum_ite_eq', (Finset.mem_univ), ite_true]
 
-set_option backward.proofsInPublic true in
 lemma latticeBall_card_unbounded (d : ℕ) (hd : 1 ≤ d) (k : ℕ) :
     ∃ R, k ≤ (latticeBall d R).card := by
   let i : Fin d := ⟨0, hd⟩
@@ -589,7 +592,7 @@ lemma latticeBall_card_unbounded (d : ℕ) (hd : 1 ≤ d) (k : ℕ) :
   have hinj : Function.Injective (fun j : ℕ => (Pi.single i (j : ℤ) : Fin d → ℤ)) := by
     intro a b h
     have h' := congrFun h i
-    simpa only [Pi.single_eq_same, Int.natCast_inj] using h'
+    simpa only [Pi.single_eq_same, (Int.natCast_inj)] using h'
   have hs : (Finset.range k).image (fun j : ℕ => (Pi.single i (j : ℤ) : Fin d → ℤ)) ⊆
       latticeBall d (k ^ 2) := by
     intro m hm
@@ -614,7 +617,7 @@ theorem torus_one_ne_zero {N : ℕ} (hN : 3 ≤ N) : (1 : ZMod N) ≠ 0 := by
   have h' : ((1 : ℕ) : ZMod N) = 0 := by exact_mod_cast h
   rw [ZMod.natCast_eq_zero_iff] at h'
   have := Nat.le_of_dvd Nat.one_pos h'
-  omega
+  linarith
 
 /-- Nearest-neighbour adjacency on `(ℤ/N)^d`, the torus `ℤ_n^d` of `tex:502-514`:
 `x ∼ y` iff some coordinate `i` has `y i = x i ± 1` and all other coordinates agree. -/
@@ -681,7 +684,7 @@ theorem torusGraph_transitive (d N : ℕ) (hN : 3 ≤ N) (x y : Fin d → ZMod N
     ∃ σ : torusGraph d N hN ≃g torusGraph d N hN, σ x = y :=
   ⟨torusTranslate d N hN (y - x), by
     show x + (y - x) = y
-    abel⟩
+    exact add_sub_cancel x y⟩
 
 /-- The torus graph is connected: any vertex is reached from `0` by moving one coordinate at a
 time, one unit step at a time (`tex:502-514`). -/
@@ -735,8 +738,9 @@ theorem torus_card (d N : ℕ) [NeZero N] : Fintype.card (Fin d → ZMod N) = N 
 theorem torus_two_le (d N : ℕ) (hd : 1 ≤ d) (hN : 3 ≤ N) [NeZero N] :
     2 ≤ Fintype.card (Fin d → ZMod N) := by
   rw [torus_card]
-  exact le_trans (show 2 ≤ N by omega) (Nat.le_self_pow (by omega) N)
+  exact le_trans (show 2 ≤ N by linarith) (Nat.le_self_pow (Nat.one_le_iff_ne_zero.mp hd) N)
 
+set_option backward.proofsInPublic true in
 /-- The discrete torus `(ℤ/N)^d` as a `Base` (`tex:229`, torus examples `tex:502-514`).
 Here `d ≥ 1` is the dimension and `N ≥ 3` the side length (the paper's `n`), so the vertex
 count is `N ^ d`, the paper's `N = n^d`. -/
@@ -755,6 +759,7 @@ end IdlaCylAudit
 namespace IdlaCylAudit
 open Filter
 open scoped Topology
+set_option backward.proofsInPublic true in
 /-- The torus sequence with the finite inadmissible prefix removed. -/
 abbrev torusSeq (d : ℕ) (hd : 1 ≤ d) (n : ℕ) : Base :=
   torusBase d (n + 3) hd (by omega)
